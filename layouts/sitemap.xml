@@ -5,7 +5,7 @@
 		{{ $include := and
 			(not .Sitemap.Disable)
 			(not (in site.Params.sitemap.excludedKinds .Kind))
-			(.Param "xml" | default true)
+			(ne (.Param "xml") false)
 			(not .Params.excludeFromSearch)
 			(not (partial "functions/is-external.html" (.Params.externalUrl | default "")))
 			(ne .Permalink "")
@@ -13,7 +13,7 @@
 		{{ if $include }}
 			{{ $link := .Permalink }}
 			{{ with .Params.externalUrl }}
-				{{ $link = printf "%s%s" site.BaseURL (substr . 1) }}
+				{{ $link = . | absURL }}
 			{{ end }}
 			<url>
 				<loc>{{ $link }}</loc>

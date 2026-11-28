@@ -24,7 +24,7 @@
 		{{ with site.Params.Author.email }}
 			<webMaster>{{ . }}{{ with site.Params.Author.name }} ({{ . }}){{ end }}</webMaster>
 		{{ end }}
-		{{ if site.Params.footer.showCopyright | default true -}}
+		{{ if site.Params.footer.showCopyright -}}
 			<copyright>{{ with replace site.Params.copyright "{ year }" now.Year }}{{ . }}{{ else }}© {{ now.Format "2006" }} {{ site.Params.Author.name }}{{- end }}</copyright>
 		{{- end }}
 		{{ with $pages.ByLastmod.Reverse }}<lastBuildDate>{{ (index . 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
