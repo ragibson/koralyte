@@ -5,14 +5,9 @@
 {{ range $original, $anchor := .Store.Get "mathHeadingAnchors" }}
 	{{ $toc = replace $toc (printf `href="#%s"` $original) (printf `href="#%s"` $anchor) }}
 {{ end }}
-<details
-	open
+<div
 	id="TOCView"
-	class="toc-right mt-0 overflow-y-auto overscroll-contain kl-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
-	<summary
-		class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
-		{{ i18n "article.table_of_contents" }}
-	</summary>
+	class="mt-0 overflow-y-auto overscroll-contain{{ if site.Params.enableStyledScrollbar }} kl-scrollbar{{ end }} rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
 	<div
 		class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
 		{{ $tocAttributes := printf `id="TableOfContents" aria-label="%s"` (i18n "article.table_of_contents") }}
@@ -21,10 +16,10 @@
 		{{ end }}
 		{{ replace $toc `id="TableOfContents"` $tocAttributes | safeHTML }}
 	</div>
-</details>
+</div>
 <details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
 	<summary
-		class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+		class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100">
 		{{ i18n "article.table_of_contents" }}
 	</summary>
 	<div
