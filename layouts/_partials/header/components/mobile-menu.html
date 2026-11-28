@@ -47,7 +47,7 @@
 	<div class="px-2">
 
 		<div class="flex items-center gap-4">
-			<a class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200" {{ template "menu-link-attributes" (dict "entry" . "focusWithoutURL" false) }}>
+			<a class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200" {{ template "menu-link-attributes" (dict "entry" .) }}>
 				{{ if .Pre }}
 					<span class="flex items-center justify-center h-8 w-8 text-2xl">
 						{{ partial "icon.html" .Pre }}
@@ -80,7 +80,7 @@
 					<div class="ms-7 mt-4">
 						{{ range .Children }}
 
-							<a class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200" {{ template "menu-link-attributes" (dict "entry" . "focusWithoutURL" false) }}>
+							<a class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200" {{ template "menu-link-attributes" (dict "entry" .) }}>
 								{{ if .Pre }}
 									<span class="flex items-center justify-center h-5 w-5">
 										{{ partial "icon.html" .Pre }}

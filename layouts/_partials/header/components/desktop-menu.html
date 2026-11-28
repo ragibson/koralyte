@@ -14,7 +14,11 @@
 	<div class="nested-menu">
 		<div class="cursor-pointer flex items-center">
 
-			<a class="flex items-center text-base font-medium bf-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" . "focusWithoutURL" true) }}>
+			{{ if .URL }}
+			<a class="flex items-center text-base font-medium bf-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" .) }}>
+			{{ else }}
+			<button type="button" class="flex items-center text-base font-medium bf-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" . "button" true) }}>
+			{{ end }}
 				{{ if .Pre }}
 					<span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
 						{{ partial "icon.html" .Pre }}
@@ -26,7 +30,7 @@
 				<span>
 					{{ partial "icon.html" "chevron-down" }}
 				</span>
-			</a>
+			{{ if .URL }}</a>{{ else }}</button>{{ end }}
 
 		</div>
 		<div class="menuhide">
@@ -34,7 +38,7 @@
 				<div class="flex flex-col gap-3">
 					{{ range .Children }}
 
-						<a class="flex items-center bf-icon-color-hover" {{ template "menu-link-attributes" (dict "entry" . "focusWithoutURL" false) }}>
+						<a class="flex items-center bf-icon-color-hover" {{ template "menu-link-attributes" (dict "entry" .) }}>
 							{{ if .Pre }}
 								<span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
 									{{ partial "icon.html" .Pre }}
@@ -52,7 +56,7 @@
 	</div>
 {{ else }}
 
-	<a class="flex items-center bf-icon-color-hover" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" . "focusWithoutURL" false) }}>
+	<a class="flex items-center bf-icon-color-hover" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" .) }}>
 		{{ if .Pre }}
 			<span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
 				{{ partial "icon.html" .Pre }}
