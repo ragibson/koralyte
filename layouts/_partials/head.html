@@ -1,6 +1,9 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	{{ with partialCached "helpers/thumbnail-aspect-ratio.html" site site.Language.Lang }}
+		<style>:root { --thumbnail-aspect-ratio: {{ . | safeCSS }}; }</style>
+	{{ end }}
 	{{/* Matching light mode (--color-white: 255, 255, 255) and dark mode (--color-neutral-800: 30, 41, 59). */}}
 	<meta name="theme-color" content="#ffffff">
 

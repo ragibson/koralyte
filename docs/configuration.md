@@ -50,8 +50,11 @@ TODO: consider moving these into params where possible? Some of these are root-l
 | `smartTOC`                      | `true`      | Use smart table of contents that scrolls with the page.                                                  |
 | `smartTOCHideUnfocusedChildren` | `false`     | Collapse inactive nested table-of-contents entries.                                                      |
 | `showAppearanceSwitcher`        | `true`      | Show light/dark mode toggle in header.                                                                   |
-| `thumbnailAspectRatio`          | `1.5`       | Article card thumbnail aspect ratio.                                                                     |
+| `thumbnailAspectRatio`          | `1.5`       | Article card thumbnail aspect ratio preference (decimal or fraction).                                    |
 | `copyright`                     | -           | Copyright text (where `{ year }` is replaced with the current year).                                     |
+
+Note: `thumbnailAspectRatio` is a preference, but the thumbnail height can grow taller on list pages when article titles
+or summaries are extremely long (most likely on tablet devices).
 
 ## `[params.footer]`
 

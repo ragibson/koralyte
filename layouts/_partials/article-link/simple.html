@@ -14,13 +14,13 @@
 
 <article class="article-link--simple {{ $cardClasses }}">
 	{{ with $featuredURL }}
-		<div class="flex-none relative overflow-hidden {{ $imgWrapperClasses }} thumbnail">
+		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio) w-full md:w-72 {{ $imgWrapperClasses }}">
 			<img
 				src="{{ . }}"
 				role="presentation"
 				decoding="async"
 				fetchpriority="high"
-				class="nozoom not-prose absolute inset-0 w-full h-full object-cover">
+				class="nozoom not-prose absolute inset-0 size-full object-cover">
 		</div>
 	{{ end }}
 	<div class="{{ $cardContentClasses }}">

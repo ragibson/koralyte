@@ -1,6 +1,3 @@
-{{ $thumbnailAspectRatio := site.Params.thumbnailAspectRatio | default "1.5" }}
-{{ $thumbnailAspectRatio = replaceRE "[^0-9.]" "" $thumbnailAspectRatio }}
-{{ if eq $thumbnailAspectRatio "" }}{{ $thumbnailAspectRatio = "1.5" }}{{ end }}
 {{ $page := .page }}
 {{ $lazy := .lazy }}
 {{ $featuredURL := partial "helpers/featured-image-url.html" $page }}
@@ -8,7 +5,7 @@
 <article
 	class="{{ if $lazy }}article-link--related{{ else }}article-link--card{{ end }} relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
 	{{ with $featuredURL }}
-		<div class="flex-none relative overflow-hidden thumbnail-card" style="--thumbnail-aspect-ratio: {{ $thumbnailAspectRatio }}">
+		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio)">
 			<img
 				src="{{ . }}"
 				role="presentation"

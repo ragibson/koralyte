@@ -1,0 +1,6 @@
+{{ $ratio := strings.TrimSpace (printf "%v" .Params.thumbnailAspectRatio) }}
+{{ $positiveNumber := `(?:[1-9][0-9]*(?:\.[0-9]+)?|0?\.0*[1-9][0-9]*)` }}
+{{ if not (findRE (printf `^%s(?:\s*/\s*%s)?$` $positiveNumber $positiveNumber) $ratio) }}
+	{{ $ratio = "" }}
+{{ end }}
+{{ return $ratio }}
