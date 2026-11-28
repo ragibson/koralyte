@@ -28,10 +28,7 @@
 	{{ end }}
 	<link rel="canonical" href="{{ .Permalink }}">
 	{{ range .AlternativeOutputFormats }}
-		{{ printf `
-      <link rel="%s" type="%s" href="%s" title="%s" />`
-			.Rel .MediaType.Type .RelPermalink (site.Title | emojify) | safeHTML
-		}}
+		<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ site.Title }}">
 	{{ end }}
 
 	{{/* Me */}}
