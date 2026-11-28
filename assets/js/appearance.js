@@ -1,104 +1,100 @@
-const sitePreference = document.documentElement.getAttribute("data-default-appearance");
-const userPreference = getSavedAppearance();
+(function () {
+  "use strict";
 
-function getSavedAppearance() {
-  try {
-    return localStorage.getItem("appearance");
-  } catch {
-    return null;
-  }
-}
+  const root = document.documentElement;
+  const sitePreference = root.getAttribute("data-default-appearance");
+  const userPreference = getSavedAppearance();
+  const darkMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+  let transitionRafId = null;
 
-function saveAppearance(appearance) {
-  try {
-    localStorage.setItem("appearance", appearance);
-  } catch {} // switch appearance anyway
-}
-
-function clearAppearance() {
-  try {
-    localStorage.removeItem("appearance");
-  } catch {} // can't clear it anyway
-}
-
-if ((sitePreference === "dark" && userPreference === null) || userPreference === "dark") {
-  document.documentElement.classList.add("dark");
-}
-
-if (document.documentElement.getAttribute("data-auto-appearance") === "true") {
-  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches && userPreference !== "light") {
-    document.documentElement.classList.add("dark");
-  }
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
-    if (getSavedAppearance() !== null) return;
-
-    if (event.matches) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+  function getSavedAppearance() {
+    try {
+      return localStorage.getItem("appearance");
+    } catch {
+      return null;
     }
-  });
-}
+  }
 
-window.addEventListener("DOMContentLoaded", () => {
-  const switchers = document.querySelectorAll("[data-appearance-toggle]");
+  function saveAppearance(appearance) {
+    try {
+      localStorage.setItem("appearance", appearance);
+    } catch {}
+  }
 
-  const darkLabel = document.documentElement.dataset.labelDark;
-  const lightLabel = document.documentElement.dataset.labelLight;
+  function clearAppearance() {
+    try {
+      localStorage.removeItem("appearance");
+    } catch {}
+  }
 
-  updateMeta();
+  function getTargetAppearance() {
+    return root.classList.contains("dark") ? "dark" : "light";
+  }
 
-  const updateTooltip = (targetAppearance) => {
-    const label = targetAppearance === "dark" ? lightLabel : darkLabel;
-    switchers.forEach((switcher) => {
+  function updateMeta() {
+    if (!document.body) return;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.setAttribute("content", getComputedStyle(document.body).backgroundColor);
+    }
+  }
+
+  function updateTooltips() {
+    const label = getTargetAppearance() === "dark" ? root.dataset.labelLight : root.dataset.labelDark;
+    document.querySelectorAll("[data-appearance-toggle]").forEach((switcher) => {
       switcher.setAttribute("aria-label", label);
       switcher.setAttribute("title", label);
     });
-  };
-
-  updateTooltip(getTargetAppearance());
-
-  switchers.forEach((switcher) => {
-    switcher.addEventListener("click", () => {
-      toggleDark();
-      const targetAppearance = getTargetAppearance();
-      saveAppearance(targetAppearance);
-      updateTooltip(targetAppearance);
-    });
-    switcher.addEventListener("contextmenu", (event) => {
-      event.preventDefault();
-      clearAppearance();
-    });
-  });
-});
-
-var updateMeta = () => {
-  var elem, style;
-  elem = document.querySelector("body");
-  style = getComputedStyle(elem);
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", style.backgroundColor);
-};
-
-var getTargetAppearance = () => {
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
-};
-
-let transitionRafId = null;
-
-var toggleDark = () => {
-  if (transitionRafId !== null) {
-    cancelAnimationFrame(transitionRafId);
   }
 
-  document.documentElement.classList.add("no-transitions");
-  document.documentElement.classList.toggle("dark");
+  function toggleDark() {
+    if (transitionRafId !== null) {
+      cancelAnimationFrame(transitionRafId);
+    }
 
-  // Avoid reflows by waiting for theme change to paint before re-enabling transitions.
-  transitionRafId = requestAnimationFrame(() => {
+    root.classList.add("no-transitions");
+    root.classList.toggle("dark");
+
+    // Avoid reflows by waiting for theme change to paint before re-enabling transitions.
     transitionRafId = requestAnimationFrame(() => {
+      transitionRafId = requestAnimationFrame(() => {
+        updateMeta();
+        root.classList.remove("no-transitions");
+        transitionRafId = null;
+      });
+    });
+  }
+
+  if ((sitePreference === "dark" && userPreference === null) || userPreference === "dark") {
+    root.classList.add("dark");
+  }
+
+  if (root.getAttribute("data-auto-appearance") === "true" && darkMedia) {
+    if (darkMedia.matches && userPreference !== "light") {
+      root.classList.add("dark");
+    }
+    darkMedia.addEventListener("change", (event) => {
+      if (getSavedAppearance() !== null) return;
+      root.classList.toggle("dark", event.matches);
       updateMeta();
-      document.documentElement.classList.remove("no-transitions");
-      transitionRafId = null;
+      updateTooltips();
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    updateMeta();
+    updateTooltips();
+
+    document.querySelectorAll("[data-appearance-toggle]").forEach((switcher) => {
+      switcher.addEventListener("click", () => {
+        toggleDark();
+        saveAppearance(getTargetAppearance());
+        updateTooltips();
+      });
+      switcher.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        clearAppearance();
+      });
     });
   });
-};
+})();
