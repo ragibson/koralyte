@@ -9,6 +9,7 @@
 	{{ $youtubeLiteLib := resources.Get "lib/lite-youtube-embed/lite-yt-embed.js" }}
 	{{ $youtubeLiteLib = $youtubeLiteLib | resources.Fingerprint site.Params.fingerprintAlgorithm }}
   <script
+		defer
 		src="{{ $youtubeLiteLib.RelPermalink }}"
 		integrity="{{ $youtubeLiteLib.Data.Integrity }}"></script>
 {{ end }}
