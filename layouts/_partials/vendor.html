@@ -3,14 +3,12 @@
 	{{ $youtubeLiteCSS := resources.Get "lib/lite-youtube-embed/lite-yt-embed.css" }}
 	{{ $youtubeLiteCSS = $youtubeLiteCSS | resources.Fingerprint site.Params.fingerprintAlgorithm }}
 	<link
-		type="text/css"
 		rel="stylesheet"
 		href="{{ $youtubeLiteCSS.RelPermalink }}"
 		integrity="{{ $youtubeLiteCSS.Data.Integrity }}">
 	{{ $youtubeLiteLib := resources.Get "lib/lite-youtube-embed/lite-yt-embed.js" }}
 	{{ $youtubeLiteLib = $youtubeLiteLib | resources.Fingerprint site.Params.fingerprintAlgorithm }}
   <script
-		type="text/javascript"
 		src="{{ $youtubeLiteLib.RelPermalink }}"
 		integrity="{{ $youtubeLiteLib.Data.Integrity }}"></script>
 {{ end }}
@@ -20,7 +18,6 @@
 	{{ $katexCSS := resources.Get "lib/katex/katex.min.css" }}
 	{{ $katexCSS := $katexCSS | resources.Fingerprint site.Params.fingerprintAlgorithm }}
 	<link
-		type="text/css"
 		rel="stylesheet"
 		href="{{ $katexCSS.RelPermalink }}"
 		integrity="{{ $katexCSS.Data.Integrity }}">
@@ -29,7 +26,6 @@
 	{{ $katexJS := slice $katexLib $katexRenderLib | resources.Concat "js/katex.bundle.js" | resources.Fingerprint site.Params.fingerprintAlgorithm }}
   <script
 		defer
-		type="text/javascript"
 		src="{{ $katexJS.RelPermalink }}"
 		integrity="{{ $katexJS.Data.Integrity }}"
 		id="katex-render"></script>

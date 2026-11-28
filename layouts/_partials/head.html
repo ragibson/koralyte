@@ -1,10 +1,6 @@
 <head>
 	<meta charset="utf-8">
-	{{ with site.Language.Params.htmlCode | default site.Language.Locale }}
-		<meta http-equiv="content-language" content="{{ . }}">
-	{{ end }}
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	{{/* Matching light mode (--color-neutral: 255, 255, 255) and dark mode (--color-neutral-800: 30, 41, 59). */}}
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e293b">
@@ -12,10 +8,8 @@
 	{{/* Title */}}
 	{{ if .IsHome }}
 		<title>{{ site.Title | emojify }}</title>
-		<meta name="title" content="{{ site.Title | emojify }}">
 	{{ else }}
 		<title>{{ .Title | plainify | emojify }} &middot; {{ site.Title | emojify }}</title>
-		<meta name="title" content="{{ .Title | plainify | emojify }} &middot; {{ site.Title | emojify }}">
 	{{ end }}
 
 	{{/* Metadata */}}
@@ -71,7 +65,6 @@
 	{{ end }}
 	{{ $bundleCSS := $cssResources | resources.Concat "css/main.bundle.css" | resources.Minify | resources.Fingerprint $alg }}
 	<link
-		type="text/css"
 		rel="stylesheet"
 		href="{{ $bundleCSS.RelPermalink }}"
 		integrity="{{ $bundleCSS.Data.Integrity }}">
@@ -108,7 +101,6 @@
 		{{ $bundleJS := $jsResources | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint $alg }}
     <script
 			defer
-			type="text/javascript"
 			id="script-bundle"
 			src="{{ $bundleJS.RelPermalink }}"
 			integrity="{{ $bundleJS.Data.Integrity }}"
