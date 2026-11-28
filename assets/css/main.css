@@ -225,12 +225,6 @@
     scroll-margin-top: 150px;
   }
 
-  /* Offset scroll position to avoid header overlap */
-  [id^="fn"],
-  [id^="fnref"] {
-    scroll-margin-top: 145px;
-  }
-
   /* patch for skip to main content */
   #main-content {
     scroll-margin-top: -125px;
