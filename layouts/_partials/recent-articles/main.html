@@ -1,6 +1,6 @@
 {{ $showMoreLinkDest := site.Params.homepage.showMoreLinkDest }}
 {{ if site.Params.homepage.showRecent }}
-	<h2 class="mt-8 text-2xl font-extrabold mb-10">{{ i18n "shortcode.recent_articles" | emojify }}</h2>
+	<h2 class="mt-8 text-2xl font-extrabold mb-10">{{ i18n "recent.heading" | emojify }}</h2>
 
 	{{ partial "recent-articles/cardview.html" . }}
 
