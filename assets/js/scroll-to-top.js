@@ -1,15 +1,21 @@
 (function () {
-  function scrollToTop() {
-    const scrollToTopButton = document.getElementById("scroll-to-top");
-    if (window.scrollY > window.innerHeight * 0.5) {
-      scrollToTopButton.classList.remove("translate-y-4", "opacity-0");
-      scrollToTopButton.classList.add("translate-y-0", "opacity-100");
-    } else {
-      scrollToTopButton.classList.remove("translate-y-0", "opacity-100");
-      scrollToTopButton.classList.add("translate-y-4", "opacity-0");
+  "use strict";
+
+  function init() {
+    const button = document.getElementById("scroll-to-top");
+    if (!button) return;
+
+    function updateVisibility() {
+      const visible = window.scrollY > window.innerHeight * 0.5;
+      button.classList.toggle("translate-y-0", visible);
+      button.classList.toggle("opacity-100", visible);
+      button.classList.toggle("translate-y-4", !visible);
+      button.classList.toggle("opacity-0", !visible);
     }
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
   }
 
-  window.addEventListener("scroll", scrollToTop, { passive: true });
-  window.addEventListener("load", scrollToTop);
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();

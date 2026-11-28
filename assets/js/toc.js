@@ -9,30 +9,32 @@
   const ACTIVE_CLASS = "active";
   let isJumpingToAnchor = false;
 
+  function safeDecode(value) {
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return value;
+    }
+  }
+
   function getAnchorScrollTop(anchor) {
-    const scrollMargin = parseFloat(getComputedStyle(anchor).scrollMarginTop);
+    const scrollMargin = parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
     return anchor.getBoundingClientRect().top + window.scrollY - scrollMargin;
   }
 
-  function getActiveAnchorId(anchors, offsetRatio) {
+  function getActiveAnchorId(anchors, tocIds, offsetRatio) {
     // hash fallback for pages that are so short they never scroll
     const canScroll = document.documentElement.scrollHeight > window.innerHeight + 1;
     if (!canScroll) {
-      const fromHash = decodeURIComponent(window.location.hash.substring(1));
-      const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')].map((link) =>
-        decodeURIComponent(link.getAttribute("href").substring(1)),
-      );
-      if (fromHash && known.includes(fromHash)) return fromHash;
+      const fromHash = safeDecode(window.location.hash.slice(1));
+      if (fromHash && tocIds.has(fromHash)) return fromHash;
     }
 
     const threshold = window.scrollY + window.innerHeight * offsetRatio;
-    const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')];
-    const tocIds = new Set(tocLinks.map((link) => link.getAttribute("href").substring(1)));
 
     if (isJumpingToAnchor) {
       for (let i = 0; i < anchors.length; i++) {
         const anchor = anchors[i];
-        if (!tocIds.has(anchor.id)) continue;
         const top = getAnchorScrollTop(anchor);
         if (Math.abs(window.scrollY - top) < 100) {
           return anchor.id;
@@ -42,19 +44,19 @@
 
     for (let i = anchors.length - 1; i >= 0; i--) {
       const top = getAnchorScrollTop(anchors[i]);
-      if (top <= threshold && tocIds.has(anchors[i].id)) {
+      if (top <= threshold) {
         return anchors[i].id;
       }
     }
-    return anchors.find((anchor) => tocIds.has(anchor.id))?.id || "";
+    return anchors[0]?.id || "";
   }
 
-  function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
-    const activeId = getActiveAnchorId(anchors, scrollOffset);
+  function updateTOC({ toc, anchors, links, tocIds, scrollOffset, collapseInactive }) {
+    const activeId = getActiveAnchorId(anchors, tocIds, scrollOffset);
     if (!activeId) return;
 
     links.forEach((link) => {
-      const isActive = link.getAttribute("href") === `#${activeId}`;
+      const isActive = safeDecode(link.getAttribute("href").slice(1)) === activeId;
       link.classList.toggle(ACTIVE_CLASS, isActive);
 
       if (collapseInactive) {
@@ -79,8 +81,9 @@
     if (!toc) return;
 
     const collapseInactive = toc.dataset.collapse === "true";
-    const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)];
     const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)];
+    const tocIds = new Set(links.map((link) => safeDecode(link.getAttribute("href").slice(1))));
+    const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)].filter((anchor) => tocIds.has(anchor.id));
 
     if (collapseInactive) {
       toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach((ul) => (ul.style.display = "none"));
@@ -96,6 +99,7 @@
       toc,
       anchors,
       links,
+      tocIds,
       scrollOffset: SCROLL_OFFSET_RATIO,
       collapseInactive,
     };
