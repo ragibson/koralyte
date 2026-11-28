@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article>
-	<header id="single_header" class="mt-5 max-w-prose">
+	<header id="single_header" class="mt-5 max-w-article">
 		{{ partial "header/title.html" (dict "title" (.Title | emojify) "margin" "mt-0") }}
 		<div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
 			{{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
@@ -24,14 +24,14 @@
 		{{ end }}
 
 		<div class="min-w-0 min-h-0 max-w-fit">
-			<div class="article-content max-w-prose mb-20">
+			<div class="article-content max-w-article mb-20">
 				{{ .Content }}
 			</div>
 			{{ partial "related.html" . }}
 		</div>
 	</section>
 
-	<footer class="pt-8 max-w-prose print:hidden">
+	<footer class="pt-8 max-w-article print:hidden">
 		{{ partial "article-pagination.html" . }}
 	</footer>
 </article>

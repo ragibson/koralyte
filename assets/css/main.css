@@ -59,6 +59,11 @@
   @apply hover:text-primary-600 dark:hover:text-primary-400;
 }
 
+/* Extend default width of pages from 65ch to 88ch */
+@utility max-w-article {
+  max-width: 88ch;
+}
+
 @utility bf-scrollbar {
   &::-webkit-scrollbar-track {
     background-color: var(--scrollbar-track);
@@ -157,13 +162,8 @@
   }
 
   /* Adjust first child within prose */
-  .prose div.min-w-0.max-w-prose > *:first-child {
+  .prose div.min-w-0.max-w-article > *:first-child {
     @apply mt-3;
-  }
-
-  /* Extend default width of pages from 65ch to 88ch */
-  .max-w-prose {
-    max-width: 88ch;
   }
 
   /* Allow a smaller width for images */

@@ -4,12 +4,12 @@
 </header>
 
 {{ if .Content }}
-	<section class="mt-0 prose max-w-prose dark:prose-invert">
+	<section class="mt-0 prose max-w-article dark:prose-invert">
 		{{ .Content }}
 	</section>
 {{ end }}
 
-<section class="flex flex-wrap max-w-prose -mx-2 overflow-hidden">
+<section class="flex flex-wrap max-w-article -mx-2 overflow-hidden">
 	{{ range .Data.Terms }}
 		{{ partial "term-link/text.html" . }}
 	{{ end }}
