@@ -13,7 +13,7 @@
 	{{ if $showHeadingAnchors }}
 		<span
 			class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-			<a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#{{ $anchor }}" aria-label="{{ i18n "article.anchor_label" }}">#</a>
+			<a class="text-primary-300 dark:text-neutral-700 no-underline!" href="#{{ $anchor }}" aria-label="{{ i18n "article.anchor_label" }}">#</a>
 		</span>
 	{{ end }}
 	</h{{ .Level }}>
