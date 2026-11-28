@@ -8,13 +8,13 @@
 		<ul class="flex flex-row mt-8 justify-center">
 			{{ if $paginator.HasPrev }}
 				<li>
-					<a href="{{ $paginator.Prev.URL }}" class="mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-primary-600 hover:text-neutral" rel="prev" aria-label="{{ i18n "nav.previous_page" }}">&larr;</a>
+					<a href="{{ $paginator.Prev.URL }}" class="mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-primary-600 hover:text-white" rel="prev" aria-label="{{ i18n "nav.previous_page" }}">&larr;</a>
 				</li>
 			{{ end }}
 			{{- range $paginator.Pagers -}}
 				{{- if or (le .PageNumber 1) (ge .PageNumber $paginator.TotalPages) (and (ge .PageNumber $min) (le .PageNumber $max)) -}}
 					<li>
-						<a href="{{ .URL }}" class="{{ if eq . $paginator }}bg-primary-200 dark:bg-primary-400 dark:text-neutral-800{{ end }} mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-primary-600 hover:text-neutral"{{ if eq . $paginator }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+						<a href="{{ .URL }}" class="{{ if eq . $paginator }}bg-primary-200 dark:bg-primary-400 dark:text-neutral-800{{ end }} mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-primary-600 hover:text-white"{{ if eq . $paginator }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
 					</li>
 					{{- $showEllipsis = true -}}
 				{{- else if $showEllipsis -}}
@@ -24,7 +24,7 @@
 			{{- end -}}
 			{{ if $paginator.HasNext }}
 				<li>
-					<a href="{{ $paginator.Next.URL }}" class="mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-primary-600 hover:text-neutral" rel="next" aria-label="{{ i18n "nav.next_page" }}">&rarr;</a>
+					<a href="{{ $paginator.Next.URL }}" class="mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-primary-600 hover:text-white" rel="next" aria-label="{{ i18n "nav.next_page" }}">&rarr;</a>
 				</li>
 			{{ end }}
 		</ul>

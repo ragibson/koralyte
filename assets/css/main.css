@@ -10,7 +10,6 @@
 
 @theme {
   /* Gray */
-  --color-neutral: #ffffff;
   --color-neutral-50: #f8fafc;
   --color-neutral-100: #f1f5f9;
   --color-neutral-200: #e2e8f0;
@@ -350,7 +349,7 @@
     --tw-prose-headings: var(--color-neutral-50);
     --tw-prose-lead: var(--color-neutral-500);
     --tw-prose-links: var(--color-primary-400);
-    --tw-prose-bold: var(--color-neutral);
+    --tw-prose-bold: var(--color-white);
     --tw-prose-counters: var(--color-neutral-400);
     --tw-prose-bullets: var(--color-neutral-600);
     --tw-prose-quotes: var(--color-neutral-200);

@@ -15,7 +15,7 @@
 				<span class="flex flex-col">
 					{{ if $prev }}
 						<a
-							class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+							class="flex text-neutral-700 hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
 							href="{{ $prev.RelPermalink }}">
 							<span class="leading-6">
 								&larr;&ensp;{{ $prev.Title | emojify }}
@@ -31,7 +31,7 @@
 				<span class="flex flex-col items-end">
 					{{ if $next }}
 						<a
-							class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+							class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
 							href="{{ $next.RelPermalink }}">
 							<span class="leading-6">
 								{{ $next.Title | emojify }}&ensp;&rarr;
