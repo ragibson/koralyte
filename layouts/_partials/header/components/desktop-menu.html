@@ -1,8 +1,6 @@
 <nav class="flex items-center gap-x-5 h-12">
-	{{ if site.Menus.main }}
-		{{ range site.Menus.main }}
-			{{ template "DesktopMenu" . }}
-		{{ end }}
+	{{ range site.Menus.main }}
+		{{ template "DesktopMenu" . }}
 	{{ end }}
 
 	{{ partial "header/components/search-button.html" "text-base bf-icon-color-hover" }}
