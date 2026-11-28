@@ -289,6 +289,31 @@
   text-underline-offset: 4px;
 }
 
+/* Pop-up footnote styling. Kept outside @layer so that the width and edge margins override the prose defaults. */
+.footnote-popup {
+  @apply pointer-events-none absolute z-50 rounded-lg border border-neutral-300 bg-white px-4 py-3 shadow-lg dark:border-neutral-700 dark:bg-neutral-800 print:hidden;
+  width: max-content;
+  max-width: min(28rem, calc(100% - 2rem));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    visibility 0.15s,
+    opacity 0.15s ease-in-out;
+}
+
+.footnote-popup.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.footnote-popup > :first-child {
+  margin-top: 0;
+}
+
+.footnote-popup > :last-child {
+  margin-bottom: 0;
+}
+
 /* Match the typography plugin’s layer so the theme can override its defaults. */
 @layer utilities {
   .prose {
