@@ -1,3 +1,5 @@
+import Fuse from "../lib/fuse/fuse.min.cjs";
+
 var fuse;
 var hideButton = document.getElementById("close-search-button");
 var wrapper = document.getElementById("search-wrapper");

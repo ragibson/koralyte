@@ -82,9 +82,8 @@
 		{{ $jsResources = $jsResources | append (resources.Get "js/scroll-to-top.js") }}
 	{{ end }}
 	{{ if site.Params.enableSearch }}
-		{{ $fuseRaw := resources.Get "lib/fuse/fuse.min.cjs" }}
-		{{ $fuse := resources.FromString "lib/fuse/fuse.min.js" (replace $fuseRaw.Content "module.exports=" "window.Fuse=") }}
-		{{ $jsResources = $jsResources | append $fuse | append (resources.Get "js/search.js") }}
+		{{ $search := resources.Get "js/search.js" | js.Build (dict "format" "iife") }}
+		{{ $jsResources = $jsResources | append $search }}
 	{{ end }}
 	{{ if site.Params.enableCodeCopy }}
 		{{ $jsResources = $jsResources | append (resources.Get "js/code.js") }}
