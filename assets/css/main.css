@@ -47,420 +47,420 @@
   --color-secondary-900: #164e63;
 }
 
-html:not(.dark) {
-  color-scheme: light;
+@utility bf-border-color {
+  @apply border-neutral-300 dark:border-neutral-700;
 }
 
-html.dark {
-  color-scheme: dark;
+@utility bf-border-color-hover {
+  @apply hover:border-primary-600 dark:hover:border-primary-400;
 }
 
-body a,
-body button {
-  @apply transition-colors;
+@utility bf-icon-color-hover {
+  @apply hover:text-primary-600 dark:hover:text-primary-400;
 }
 
-/* Temporarily disable transitions during light/dark theme switch, adapted from a method by Paco Coursey */
-html.no-transitions *,
-html.no-transitions *::before,
-html.no-transitions *::after {
-  transition: none !important;
-}
-
-button,
-[role="button"] {
-  cursor: pointer;
-}
-
-/* Scale SVG icons to text size */
-.icon svg {
-  @apply h-[1em] w-[1em];
-}
-
-/* Search */
-#search-query::-webkit-search-cancel-button,
-#search-query::-webkit-search-decoration,
-#search-query::-webkit-search-results-button,
-#search-query::-webkit-search-results-decoration {
-  @apply hidden;
-}
-
-/* Adjust first child within prose */
-.prose div.min-w-0.max-w-prose > *:first-child {
-  @apply mt-3;
-}
-
-/* Extend default width of pages from 65ch to 88ch */
-.max-w-prose {
-  max-width: 88ch;
-}
-
-/* Allow a smaller width for images */
-.max-w-65ch {
-  max-width: 65ch;
-  width: 100%;
-}
-
-/* Center figure by adjusting left and right margins */
-.center-figure,
-.center-figure > img {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Table of Contents */
-#TOCView {
-  max-height: calc(100vh - 150px);
-  min-height: 0;
-  overflow-x: hidden;
-}
-
-.toc ul,
-.toc li {
-  @apply list-none px-0 leading-snug;
-}
-
-.toc ul ul {
-  @apply pl-4;
-}
-
-.toc a {
-  @apply font-normal text-neutral-700 dark:text-neutral-300;
-}
-
-/* Code Copy */
-.highlight {
-  @apply relative z-0;
-}
-
-.highlight-wrapper:hover > .copy-button,
-.highlight-wrapper:focus-within > .copy-button,
-.copy-button:focus {
-  @apply opacity-100;
-}
-
-.copy-button {
-  @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-neutral-200 py-1 font-mono text-sm text-neutral-700 opacity-0 dark:bg-neutral-600 dark:text-neutral-200;
-}
-
-.copy-button:hover,
-.copy-button:focus,
-.copy-button:active,
-.copy-button:active:hover {
-  @apply bg-primary-100 dark:bg-primary-600;
-}
-
-.copy-textarea {
-  @apply absolute -z-10 opacity-5;
-}
-
-/* Fix long KaTeX equations on mobile (see https://katex.org/docs/issues.html#css-customization) */
-/* Fix katex overflow */
-.katex-display {
-  overflow: auto hidden;
-  padding: 1em;
-  width: calc(100% - 1em);
-}
-
-/* Fix long inline code sections breaking out of article on mobile */
-code {
-  word-wrap: break-word; /* All browsers since IE 5.5+ */
-  overflow-wrap: break-word; /* Renamed property in CSS3 draft spec */
-}
-
-/* Fix long URLs breaking out of article bounds on mobile */
-a {
-  word-break: break-word;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.prose-invert .highlight pre > code {
-  background-color: unset;
-}
-
-/* Custom */
-
-pre {
-  text-align: left;
-}
-
-/* TODO: consider making the thumbnail aspect ratios consistent across the site */
-.thumbnail_card {
-  aspect-ratio: var(--thumbnail-aspect-ratio, 1.5);
-  height: auto;
-}
-
-.thumbnail {
-  width: 300px;
-  min-height: 180px;
-}
-
-/* TODO: consider a redesign, this could look bad on extremely thin devices */
-@media (width < 48rem) {
-  .thumbnail {
-    width: 100%;
+@utility bf-scrollbar {
+  &::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track);
+    border-radius: var(--scrollbar-track-radius);
   }
-}
-
-.thumbnail-shadow {
-  box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
-}
-
-.anchor {
-  display: block;
-  position: relative;
-  top: -150px;
-  height: 0px;
-  visibility: hidden;
-}
-
-/* Offset scroll position to avoid header overlap */
-[id^="fn"],
-[id^="fnref"] {
-  scroll-margin-top: 145px;
-}
-
-/* patch for skip to main content */
-#main-content {
-  scroll-margin-top: -125px;
-}
-
-.medium-zoom-image--opened {
-  z-index: 100;
-}
-
-@layer utilities {
-  .bf-border-color {
-    @apply border-neutral-300 dark:border-neutral-700;
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: var(--scrollbar-thumb-radius);
   }
-
-  .bf-border-color-hover {
-    @apply hover:border-primary-600 dark:hover:border-primary-400;
+  &::-webkit-scrollbar-corner {
+    background-color: var(--scrollbar-corner);
+    border-radius: var(--scrollbar-corner-radius);
   }
-
-  .bf-icon-color-hover {
-    @apply hover:text-primary-600 dark:hover:text-primary-400;
+  @supports (-moz-appearance: none) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, initial) var(--scrollbar-track, initial);
   }
-
-  .bf-scrollbar {
-    &::-webkit-scrollbar-track {
-      background-color: var(--scrollbar-track);
-      border-radius: var(--scrollbar-track-radius);
-    }
-    &::-webkit-scrollbar-thumb {
-      background-color: var(--scrollbar-thumb);
-      border-radius: var(--scrollbar-thumb-radius);
-    }
-    &::-webkit-scrollbar-corner {
-      background-color: var(--scrollbar-corner);
-      border-radius: var(--scrollbar-corner-radius);
-    }
-    @supports (-moz-appearance: none) {
-      scrollbar-width: thin;
-      scrollbar-color: var(--scrollbar-thumb, initial) var(--scrollbar-track, initial);
-    }
-    &::-webkit-scrollbar {
-      display: block;
-      width: 8px;
-      height: 8px;
-    }
-    --scrollbar-thumb: oklch(70.8% 0 0);
-    --scrollbar-track: oklch(92.2% 0 0);
-    &:is(.dark *) {
-      --scrollbar-thumb: oklch(43.9% 0 0);
-    }
-    &:is(.dark *) {
-      --scrollbar-track: oklch(26.9% 0 0);
-    }
+  &::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+  }
+  --scrollbar-thumb: oklch(70.8% 0 0);
+  --scrollbar-track: oklch(92.2% 0 0);
+  &:is(.dark *) {
+    --scrollbar-thumb: oklch(43.9% 0 0);
+  }
+  &:is(.dark *) {
+    --scrollbar-track: oklch(26.9% 0 0);
   }
 }
 
 @layer base {
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body a,
+  body button {
+    @apply transition-colors;
+  }
+
+  /* Temporarily disable transitions during light/dark theme switch, adapted from a method by Paco Coursey */
+  html.no-transitions *,
+  html.no-transitions *::before,
+  html.no-transitions *::after {
+    transition: none !important;
+  }
+
   * {
     @supports (-moz-appearance: none) {
       scrollbar-color: initial;
       scrollbar-width: initial;
     }
   }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  /* Fix long inline code sections breaking out of article on mobile */
+  code {
+    word-wrap: break-word; /* All browsers since IE 5.5+ */
+    overflow-wrap: break-word; /* Renamed property in CSS3 draft spec */
+  }
+
+  /* Fix long URLs breaking out of article bounds on mobile */
+  a {
+    word-break: break-word;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  pre {
+    text-align: left;
+  }
 }
 
-/* Prevent body scroll when mobile menu is open */
-body:has(#mobile-menu-toggle:checked) {
-  overflow: hidden;
-}
+@layer components {
+  /* Scale SVG icons to text size */
+  .icon svg {
+    @apply h-[1em] w-[1em];
+  }
 
-/* Reset body position for desktop after it was modified on mobile */
-@media (min-width: 48rem) {
+  /* Search */
+  #search-query::-webkit-search-cancel-button,
+  #search-query::-webkit-search-decoration,
+  #search-query::-webkit-search-results-button,
+  #search-query::-webkit-search-results-decoration {
+    @apply hidden;
+  }
+
+  /* Adjust first child within prose */
+  .prose div.min-w-0.max-w-prose > *:first-child {
+    @apply mt-3;
+  }
+
+  /* Extend default width of pages from 65ch to 88ch */
+  .max-w-prose {
+    max-width: 88ch;
+  }
+
+  /* Allow a smaller width for images */
+  .max-w-65ch {
+    max-width: 65ch;
+    width: 100%;
+  }
+
+  /* Center figure by adjusting left and right margins */
+  .center-figure,
+  .center-figure > img {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Table of Contents */
+  #TOCView {
+    max-height: calc(100vh - 150px);
+    min-height: 0;
+    overflow-x: hidden;
+  }
+
+  .toc ul,
+  .toc li {
+    @apply list-none px-0 leading-snug;
+  }
+
+  .toc ul ul {
+    @apply pl-4;
+  }
+
+  .toc a {
+    @apply font-normal text-neutral-700 dark:text-neutral-300;
+  }
+
+  /* Code Copy */
+  .highlight {
+    @apply relative z-0;
+  }
+
+  .highlight-wrapper:hover > .copy-button,
+  .highlight-wrapper:focus-within > .copy-button,
+  .copy-button:focus {
+    @apply opacity-100;
+  }
+
+  .copy-button {
+    @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-neutral-200 py-1 font-mono text-sm text-neutral-700 opacity-0 dark:bg-neutral-600 dark:text-neutral-200;
+  }
+
+  .copy-button:hover,
+  .copy-button:focus,
+  .copy-button:active,
+  .copy-button:active:hover {
+    @apply bg-primary-100 dark:bg-primary-600;
+  }
+
+  .copy-textarea {
+    @apply absolute -z-10 opacity-5;
+  }
+
+  /* Fix long KaTeX equations on mobile (see https://katex.org/docs/issues.html#css-customization) */
+  /* Fix katex overflow */
+  .katex-display {
+    overflow: auto hidden;
+    padding: 1em;
+    width: calc(100% - 1em);
+  }
+
+  .prose-invert .highlight pre > code {
+    background-color: unset;
+  }
+
+  /* TODO: consider making the thumbnail aspect ratios consistent across the site */
+  .thumbnail_card {
+    aspect-ratio: var(--thumbnail-aspect-ratio, 1.5);
+    height: auto;
+  }
+
+  .thumbnail {
+    width: 300px;
+    min-height: 180px;
+  }
+
+  /* TODO: consider a redesign, this could look bad on extremely thin devices */
+  @media (width < 48rem) {
+    .thumbnail {
+      width: 100%;
+    }
+  }
+
+  .thumbnail-shadow {
+    box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
+  }
+
+  .anchor {
+    display: block;
+    position: relative;
+    top: -150px;
+    height: 0px;
+    visibility: hidden;
+  }
+
+  /* Offset scroll position to avoid header overlap */
+  [id^="fn"],
+  [id^="fnref"] {
+    scroll-margin-top: 145px;
+  }
+
+  /* patch for skip to main content */
+  #main-content {
+    scroll-margin-top: -125px;
+  }
+
+  .medium-zoom-image--opened {
+    z-index: 100;
+  }
+
+  /* Prevent body scroll when mobile menu is open */
   body:has(#mobile-menu-toggle:checked) {
-    overflow: visible;
+    overflow: hidden;
+  }
+
+  /* Reset body position for desktop after it was modified on mobile */
+  @media (min-width: 48rem) {
+    body:has(#mobile-menu-toggle:checked) {
+      overflow: visible;
+    }
+  }
+
+  .nested-menu {
+    position: relative;
+  }
+
+  .menuhide {
+    position: absolute;
+    z-index: 1000;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+      visibility 0.3s,
+      opacity 0.3s ease-in-out;
+  }
+
+  .nested-menu:hover .menuhide,
+  .nested-menu:focus-within .menuhide {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .active {
+    text-decoration-line: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
   }
 }
 
-.nested-menu {
-  position: relative;
-}
+/* Match the typography plugin’s layer so the theme can override its defaults. */
+@layer utilities {
+  .prose {
+    --tw-prose-body: var(--color-neutral-700);
+    --tw-prose-headings: var(--color-neutral-800);
+    --tw-prose-lead: var(--color-neutral-500);
+    --tw-prose-links: var(--color-primary-600);
+    --tw-prose-bold: inherit;
+    --tw-prose-counters: var(--color-neutral-800);
+    --tw-prose-bullets: var(--color-neutral-500);
+    --tw-prose-quotes: var(--color-neutral-700);
+    --tw-prose-quote-borders: var(--color-primary-500);
+    --tw-prose-captions: var(--color-neutral-500);
+    --tw-prose-code: var(--color-secondary-700);
+    --tw-prose-pre-code: var(--color-neutral-700);
+    --tw-prose-pre-bg: var(--color-neutral-50);
+    --tw-prose-th-borders: var(--color-neutral-500);
+    --tw-prose-td-borders: var(--color-neutral-300);
+  }
 
-.menuhide {
-  position: absolute;
-  z-index: 1000;
-  white-space: nowrap;
+  .prose-invert,
+  .dark .prose {
+    --tw-prose-body: var(--color-neutral-300);
+    --tw-prose-headings: var(--color-neutral-50);
+    --tw-prose-lead: var(--color-neutral-500);
+    --tw-prose-links: var(--color-primary-400);
+    --tw-prose-bold: var(--color-neutral);
+    --tw-prose-counters: var(--color-neutral-400);
+    --tw-prose-bullets: var(--color-neutral-600);
+    --tw-prose-quotes: var(--color-neutral-200);
+    --tw-prose-quote-borders: var(--color-primary-600);
+    --tw-prose-captions: var(--color-neutral-400);
+    --tw-prose-code: var(--color-secondary-400);
+    --tw-prose-pre-code: var(--color-neutral-200);
+    --tw-prose-pre-bg: var(--color-neutral-700);
+    --tw-prose-th-borders: var(--color-neutral-500);
+    --tw-prose-td-borders: var(--color-neutral-700);
+  }
 
-  opacity: 0;
-  visibility: hidden;
-
-  transition:
-    visibility 0.3s,
-    opacity 0.3s ease-in-out;
-}
-
-.nested-menu:hover .menuhide,
-.nested-menu:focus-within .menuhide {
-  opacity: 1;
-  visibility: visible;
-}
-
-.active {
-  text-decoration-line: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
-}
-
-/* Legacy prose theming from typography plugin */
-.prose {
-  --tw-prose-body: var(--color-neutral-700);
-  --tw-prose-headings: var(--color-neutral-800);
-  --tw-prose-lead: var(--color-neutral-500);
-  --tw-prose-links: var(--color-primary-600);
-  --tw-prose-bold: inherit;
-  --tw-prose-counters: var(--color-neutral-800);
-  --tw-prose-bullets: var(--color-neutral-500);
-  --tw-prose-quotes: var(--color-neutral-700);
-  --tw-prose-quote-borders: var(--color-primary-500);
-  --tw-prose-captions: var(--color-neutral-500);
-  --tw-prose-code: var(--color-secondary-700);
-  --tw-prose-pre-code: var(--color-neutral-700);
-  --tw-prose-pre-bg: var(--color-neutral-50);
-  --tw-prose-th-borders: var(--color-neutral-500);
-  --tw-prose-td-borders: var(--color-neutral-300);
-}
-
-.prose-invert,
-.dark .prose {
-  --tw-prose-body: var(--color-neutral-300);
-  --tw-prose-headings: var(--color-neutral-50);
-  --tw-prose-lead: var(--color-neutral-500);
-  --tw-prose-links: var(--color-primary-400);
-  --tw-prose-bold: var(--color-neutral);
-  --tw-prose-counters: var(--color-neutral-400);
-  --tw-prose-bullets: var(--color-neutral-600);
-  --tw-prose-quotes: var(--color-neutral-200);
-  --tw-prose-quote-borders: var(--color-primary-600);
-  --tw-prose-captions: var(--color-neutral-400);
-  --tw-prose-code: var(--color-secondary-400);
-  --tw-prose-pre-code: var(--color-neutral-200);
-  --tw-prose-pre-bg: var(--color-neutral-700);
-  --tw-prose-th-borders: var(--color-neutral-500);
-  --tw-prose-td-borders: var(--color-neutral-700);
-}
-
-.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  text-decoration: none;
-  text-decoration-color: var(--color-primary-300);
-  font-weight: 500;
-
-  &:hover {
-    color: var(--color-primary-600);
+  .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     text-decoration: none;
-    border-radius: 0.09rem;
+    text-decoration-color: var(--color-primary-300);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--color-primary-600);
+      text-decoration: none;
+      border-radius: 0.09rem;
+    }
   }
-}
 
-.prose :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  text-decoration-line: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--color-primary-600);
-}
-
-.prose :where(a code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--tw-prose-code);
-}
-
-.prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border: 0.8px solid var(--color-neutral-300);
-}
-
-.prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background-color: var(--color-neutral-200);
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--color-neutral-800);
-  background-color: var(--color-primary-600);
-  padding: 0.1rem 0.2rem;
-  border-radius: 0.25rem;
-}
-
-.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  padding-top: 3px;
-  padding-bottom: 3px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-radius: 0.25rem;
-}
-
-.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
-  display: none;
-}
-
-.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
-  display: none;
-}
-
-.prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
-  display: none;
-}
-
-.prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
-  display: none;
-}
-
-.prose-invert :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-.dark .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  text-decoration-color: var(--color-neutral-600);
-
-  &:hover {
-    color: var(--color-primary-400);
+  .prose :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    text-decoration-line: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-primary-600);
   }
-}
 
-.prose-invert :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-.dark .prose :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  text-decoration-color: var(--color-primary-400);
-}
+  .prose :where(a code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--tw-prose-code);
+  }
 
-.prose-invert :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-.dark .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--color-neutral-200);
-  background-color: var(--color-neutral-700);
-}
+  .prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    border: 0.8px solid var(--color-neutral-300);
+  }
 
-.prose-invert :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-.dark .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background-color: var(--color-primary-400);
-}
+  .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background-color: var(--color-neutral-200);
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
 
-.prose-invert :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-.dark .prose :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background-color: color-mix(in srgb, var(--color-neutral-900) 70%, transparent);
-}
+  .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--color-neutral-800);
+    background-color: var(--color-primary-600);
+    padding: 0.1rem 0.2rem;
+    border-radius: 0.25rem;
+  }
 
-.prose-invert :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-.dark .prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border: 0.8px solid var(--color-neutral-500);
+  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 5px;
+    padding-right: 5px;
+    border-radius: 0.25rem;
+  }
+
+  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
+    display: none;
+  }
+
+  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+    display: none;
+  }
+
+  .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
+    display: none;
+  }
+
+  .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+    display: none;
+  }
+
+  .prose-invert :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+  .dark .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    text-decoration-color: var(--color-neutral-600);
+
+    &:hover {
+      color: var(--color-primary-400);
+    }
+  }
+
+  .prose-invert :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+  .dark .prose :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    text-decoration-color: var(--color-primary-400);
+  }
+
+  .prose-invert :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+  .dark .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--color-neutral-200);
+    background-color: var(--color-neutral-700);
+  }
+
+  .prose-invert :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+  .dark .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background-color: var(--color-primary-400);
+  }
+
+  .prose-invert :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+  .dark .prose :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background-color: color-mix(in srgb, var(--color-neutral-900) 70%, transparent);
+  }
+
+  .prose-invert :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+  .dark .prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    border: 0.8px solid var(--color-neutral-500);
+  }
 }
