@@ -1,8 +1,12 @@
 {{- $key := lower .key -}}
+{{- $value := .default -}}
 {{- if isset .page.Params $key -}}
-	{{- return index .page.Params $key -}}
+	{{- $value = index .page.Params $key -}}
+{{- else -}}
+	{{- with index site.Params (lower .section) -}}
+		{{- if isset . $key -}}
+			{{- $value = index . $key -}}
+		{{- end -}}
+	{{- end -}}
 {{- end -}}
-{{- with index site.Params (lower .section) -}}
-	{{- return index . $key -}}
-{{- end -}}
-{{- return nil -}}
+{{- return $value -}}
