@@ -9,47 +9,43 @@
 	{{- $class := .Get "class" }}
 	{{- $figureClass := .Get "figureClass" }}
 	{{- $target := .Get "target" | default "_blank" }}
-	{{- $nozoom := .Get "nozoom" | default false -}}
+	{{- $nozoom := .Get "nozoom" | default false }}
+	{{- $p := $url.String }}
+	{{- $src := $p }}
+	{{- $srcset := "" }}
+	{{- $width := 0 }}
+	{{- $height := 0 }}
+	{{- $zoomSrc := "" }}
+	{{- if not $url.IsAbs }}
+		{{- with or ($.Page.Resources.Get $p) (resources.Get $p) }}
+			{{- $src = .RelPermalink }}
+			{{- if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
+				{{- $zoomSrc = $src }}
+				{{- $width = .Width }}
+				{{- $height = .Height }}
+				{{- $src = (.Resize "800x").RelPermalink }}
+				{{- $srcset = printf "%s 800w, %s 1280w" $src (.Resize "1280x").RelPermalink }}
+			{{- end }}
+		{{- end }}
+	{{- end -}}
 
 	<figure{{ with $figureClass }} class="{{ . }}"{{ end }}>
 		{{- with $href }}<a href="{{ . }}" {{ with $target }}target="{{ . }}"{{ end }} class="inline-block">{{ end -}}
-		{{- if findRE "^https?" $url.Scheme }}
-			<img class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}" src="{{ $url.String }}" alt="{{ $altText }}" />
-		{{- else }}
-			{{- $resource := "" }}
-			{{- if $.Page.Resources.GetMatch ($url.String) }}
-				{{- $resource = $.Page.Resources.GetMatch ($url.String) }}
-			{{- else if resources.GetMatch ($url.String) }}
-				{{- $resource = resources.Get ($url.String) }}
+		<img
+			class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
+			src="{{ $src }}"
+			alt="{{ $altText }}"
+			{{- with $srcset }}
+				loading="lazy"
+				decoding="async"
+				fetchpriority="auto"
+				width="{{ $width }}"
+				height="{{ $height }}"
+				srcset="{{ . }}"
+				sizes="(min-width: 768px) 50vw, 65vw"
+				data-zoom-src="{{ $zoomSrc }}"
 			{{- end }}
-			{{- with $resource }}
-				{{- if or $disableImageOptimization (eq .MediaType.SubType "svg") }}
-					<img
-						class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
-						src="{{ .RelPermalink }}"
-						alt="{{ $altText }}"
-					/>
-				{{- else }}
-					<img
-						class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
-						loading="lazy"
-						decoding="async"
-						fetchpriority="auto"
-						alt="{{ $altText }}"
-						{{ with .Width }}width="{{ . }}"{{ end }}
-						{{ with .Height }}height="{{ . }}"{{ end }}
-						src="{{ (.Resize "800x").RelPermalink }}"
-						srcset="
-					{{- (.Resize "800x").RelPermalink }} 800w,
-					{{- (.Resize "1280x").RelPermalink }} 1280w"
-						sizes="(min-width: 768px) 50vw, 65vw"
-						data-zoom-src="{{ .RelPermalink }}"
-					/>
-				{{- end }}
-			{{- else }}
-				<img class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}" src="{{ $url.String }}" alt="{{ $altText }}" />
-			{{- end }}
-		{{- end }}
+		/>
 		{{ if $href }}</a>{{ end }}
 		{{ with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 {{/* gotmplfmt-ignore-start: formatter indents and causes Markdown processor to render this as a code block. */}}
