@@ -1,8 +1,13 @@
 const sitePreference = document.documentElement.getAttribute("data-default-appearance");
-let userPreference = null;
-try {
-  userPreference = localStorage.getItem("appearance");
-} catch {} // default appearance
+const userPreference = getSavedAppearance();
+
+function getSavedAppearance() {
+  try {
+    return localStorage.getItem("appearance");
+  } catch {
+    return null;
+  }
+}
 
 function saveAppearance(appearance) {
   try {
@@ -25,6 +30,8 @@ if (document.documentElement.getAttribute("data-auto-appearance") === "true") {
     document.documentElement.classList.add("dark");
   }
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    if (getSavedAppearance() !== null) return;
+
     if (event.matches) {
       document.documentElement.classList.add("dark");
     } else {
