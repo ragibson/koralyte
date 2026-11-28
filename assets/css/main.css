@@ -179,26 +179,6 @@
     margin-right: auto;
   }
 
-  /* Table of Contents */
-  #TOCView {
-    max-height: calc(100vh - 150px);
-    min-height: 0;
-    overflow-x: hidden;
-  }
-
-  .toc ul,
-  .toc li {
-    @apply list-none px-0 leading-snug;
-  }
-
-  .toc ul ul {
-    @apply pl-4;
-  }
-
-  .toc a {
-    @apply font-normal text-neutral-700 dark:text-neutral-300;
-  }
-
   /* Code Copy */
   .highlight {
     @apply relative z-0;
@@ -316,12 +296,32 @@
     opacity: 1;
     visibility: visible;
   }
+}
 
-  .active {
-    text-decoration-line: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 4px;
-  }
+/* We have to keep the TOC styling above all the prose defaults so they apply correctly. */
+#TOCView {
+  max-height: calc(100vh - 150px);
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+.toc ul,
+.toc li {
+  @apply list-none px-0 leading-snug;
+}
+
+.toc ul ul {
+  @apply pl-4;
+}
+
+.toc a {
+  @apply font-normal text-neutral-700 dark:text-neutral-300;
+}
+
+.active {
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
 }
 
 /* Match the typography plugin’s layer so the theme can override its defaults. */
