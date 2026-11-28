@@ -160,8 +160,8 @@
     @apply hidden;
   }
 
-  /* Adjust first child within prose */
-  .prose div.min-w-0.max-w-article > *:first-child {
+  /* Adjust spacing above first element of article content */
+  .article-content > :first-child {
     @apply mt-3;
   }
 
