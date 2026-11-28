@@ -68,15 +68,9 @@
 @utility kl-scrollbar {
   &::-webkit-scrollbar-track {
     background-color: var(--scrollbar-track);
-    border-radius: var(--scrollbar-track-radius);
   }
   &::-webkit-scrollbar-thumb {
     background-color: var(--scrollbar-thumb);
-    border-radius: var(--scrollbar-thumb-radius);
-  }
-  &::-webkit-scrollbar-corner {
-    background-color: var(--scrollbar-corner);
-    border-radius: var(--scrollbar-corner-radius);
   }
   @supports (-moz-appearance: none) {
     scrollbar-width: thin;
@@ -91,8 +85,6 @@
   --scrollbar-track: oklch(92.2% 0 0);
   &:is(.dark *) {
     --scrollbar-thumb: oklch(43.9% 0 0);
-  }
-  &:is(.dark *) {
     --scrollbar-track: oklch(26.9% 0 0);
   }
 }
@@ -181,42 +173,12 @@
     margin-right: auto;
   }
 
-  /* Code Copy */
-  .highlight {
-    @apply relative z-0;
-  }
-
-  .highlight-wrapper:hover > .copy-button,
-  .highlight-wrapper:focus-within > .copy-button,
-  .copy-button:focus {
-    @apply opacity-100;
-  }
-
-  .copy-button {
-    @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-neutral-200 py-1 font-mono text-sm text-neutral-700 opacity-0 dark:bg-neutral-600 dark:text-neutral-200;
-  }
-
-  .copy-button:hover,
-  .copy-button:focus,
-  .copy-button:active,
-  .copy-button:active:hover {
-    @apply bg-primary-100 dark:bg-primary-600;
-  }
-
-  .copy-textarea {
-    @apply absolute -z-10 opacity-5;
-  }
-
   /* Fix long KaTeX equations on mobile (see https://katex.org/docs/issues.html#css-customization) */
   /* Fix katex overflow */
   .katex-display {
     overflow: auto hidden;
     padding: 1em;
     width: calc(100% - 1em);
-  }
-
-  .prose-invert .highlight pre > code {
-    background-color: unset;
   }
 
   .thumbnail-shadow {
@@ -334,7 +296,6 @@
     --tw-prose-pre-bg: var(--color-neutral-50);
     --tw-prose-th-borders: var(--color-neutral-500);
     --tw-prose-td-borders: var(--color-neutral-300);
-    --prose-link-decoration: var(--color-primary-300);
     --prose-link-accent: var(--color-primary-600);
     --prose-kbd-color: var(--tw-prose-kbd);
     --prose-kbd-bg: var(--color-neutral-200);
@@ -360,7 +321,6 @@
     --tw-prose-pre-bg: var(--color-neutral-700);
     --tw-prose-th-borders: var(--color-neutral-500);
     --tw-prose-td-borders: var(--color-neutral-700);
-    --prose-link-decoration: var(--color-neutral-600);
     --prose-link-accent: var(--color-primary-400);
     --prose-kbd-color: var(--color-neutral-200);
     --prose-kbd-bg: var(--color-neutral-700);
@@ -371,13 +331,10 @@
 
   .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     text-decoration: none;
-    text-decoration-color: var(--prose-link-decoration);
     font-weight: 500;
 
     &:hover {
       color: var(--prose-link-accent);
-      text-decoration: none;
-      border-radius: 0.09rem;
     }
   }
 

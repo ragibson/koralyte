@@ -48,3 +48,28 @@
   display: block;
   min-width: max-content;
 }
+
+/* Code Copy */
+.highlight {
+  @apply relative z-0;
+}
+
+.highlight-wrapper:hover > .copy-button,
+.highlight-wrapper:focus-within > .copy-button,
+.copy-button:focus {
+  @apply opacity-100;
+}
+
+.copy-button {
+  @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-neutral-200 py-1 font-mono text-sm text-neutral-700 opacity-0 dark:bg-neutral-600 dark:text-neutral-200;
+}
+
+.copy-button:hover,
+.copy-button:focus,
+.copy-button:active {
+  @apply bg-primary-100 dark:bg-primary-600;
+}
+
+.copy-textarea {
+  @apply absolute -z-10 opacity-5;
+}
