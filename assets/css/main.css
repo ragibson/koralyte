@@ -217,7 +217,7 @@
   }
 
   /* TODO: consider making the thumbnail aspect ratios consistent across the site */
-  .thumbnail_card {
+  .thumbnail-card {
     aspect-ratio: var(--thumbnail-aspect-ratio, 1.5);
     height: auto;
   }
@@ -238,7 +238,7 @@
     box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
   }
 
-  .anchor {
+  .heading-anchor-target {
     display: block;
     position: relative;
     top: -150px;
@@ -317,7 +317,7 @@
   @apply font-normal text-neutral-700 dark:text-neutral-300;
 }
 
-.active {
+.toc a.active {
   text-decoration-line: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
@@ -388,10 +388,7 @@
     }
   }
 
-  .prose :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    text-decoration-line: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 4px;
+  .prose :where(.toc a.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     text-decoration-color: var(--prose-link-accent);
   }
 

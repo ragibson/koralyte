@@ -8,7 +8,7 @@
 	{{ end }}
 {{ end }}
 <h{{ .Level }} class="relative group">{{ .Text | safeHTML }}
-	<span id="{{ $anchor }}" class="anchor"></span>
+	<span id="{{ $anchor }}" class="heading-anchor-target"></span>
 	{{ $showHeadingAnchors := partial "functions/page-param.html" (dict "page" .Page "section" "article" "key" "showHeadingAnchors") }}
 	{{ if $showHeadingAnchors }}
 		<span

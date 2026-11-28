@@ -3,7 +3,7 @@
 
   const SCROLL_OFFSET_RATIO = 0.33;
   const TOC_SELECTOR = "#TableOfContents";
-  const ANCHOR_SELECTOR = ".anchor";
+  const ANCHOR_SELECTOR = ".heading-anchor-target";
   const TOC_LINK_SELECTOR = 'a[href^="#"]';
   const NESTED_LIST_SELECTOR = "li ul";
   const ACTIVE_CLASS = "active";
