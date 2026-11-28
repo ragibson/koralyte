@@ -19,11 +19,11 @@
 	{{ end }}
 
 	{{/* Metadata */}}
-	{{ with (.Params.Summary | default .Params.Description) | default site.Params.description }}
+	{{ with (.Params.Summary | default .Description) | default site.Params.description }}
 		<meta name="description" content="{{ . }}">
 	{{ end }}
 	{{ with .Params.Tags | default site.Params.keywords }}
-		<meta name="keywords" content="{{ range . }}{{ . }},{{ end }}">
+		<meta name="keywords" content="{{ delimit . ", " }}">
 	{{ end }}
 	{{ $robots := .Params.robots | default site.Params.robots }}
 	{{ if in (slice "taxonomy" "term") .Kind }}
