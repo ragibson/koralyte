@@ -25,10 +25,10 @@
 		<div class="relative flex flex-col grow">
 			<main id="main-content" class="grow">
 				{{ block "main" . }}{{ end }}
-				{{ if $showScrollToTop }}
-					{{- partialCached "scroll-to-top.html" . "scroll-to-top" -}}
-				{{ end }}
 			</main>
+			{{ if $showScrollToTop }}
+				{{- partialCached "scroll-to-top.html" . "scroll-to-top" -}}
+			{{ end }}
 			{{- partialCached "footer.html" . "footer" site.Language.Lang -}}
 			{{ if site.Params.enableSearch }}
 				{{- partialCached "search.html" . "search" site.Language.Lang -}}
