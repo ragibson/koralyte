@@ -4,11 +4,21 @@ There are a few extra shortcodes available in this theme.
 
 ## figure
 
-This overrides Hugo's default `figure` shortcode with click-to-zoom, captions, and responsive images using `srcset` for
-serving appropriately sized images based on the user's device and screen resolution. Note that `srcset` generation
-requires Hugo's image optimization, which is turned off by default (`disableImageOptimization = true`).
+This overrides Hugo's default `figure` shortcode with captions and responsive images using `srcset` for serving
+appropriately sized images based on the user's device and screen resolution. Note that `srcset` generation requires
+Hugo's image optimization, which is turned off by default (`disableImageOptimization = true`).
 
-You can also pass `default=true` to drop back to Hugo's default version of this shortcode.
+| Parameter     | Description                                                    |
+| ------------- | -------------------------------------------------------------- |
+| `src`         | Image source.                                                  |
+| `alt`         | Alt text for accessibility.                                    |
+| `caption`     | Caption displayed below the image.                             |
+| `nozoom`      | Disable zooming on click.                                      |
+| `href`        | Wrap the image in a link.                                      |
+| `target`      | Link target when `href` is set (defaults to `_blank`).         |
+| `class`       | CSS classes for the `<img>` element.                           |
+| `figureClass` | CSS classes for the `<figure>` element.                        |
+| `default`     | Use Hugo's built-in shortcode (uses `link` instead of `href`). |
 
 ```hugo
 {{< figure src="image.jpg"
@@ -18,8 +28,8 @@ You can also pass `default=true` to drop back to Hugo's default version of this 
 {{< figure src="image.jpg" nozoom=true >}}
 ```
 
-I've created two helper classes to help with figure sizing, which can be applied via the `class` parameter (for the
-`<img>` element) or the `figureClass` parameter (for the `<figure>` element):
+I've created two helper classes to help with figure sizing, which can be applied via the `class` and `figureClass`
+parameters:
 
 - `max-w-65ch` limits the image to 65 characters wide
 - `center-figure` centers the image
