@@ -44,7 +44,7 @@ echo 'theme = "koralyte"' >> hugo.toml
 ### Option 2 - Hugo module
 
 ```bash
-hugo mod init github.com/ragibson/koralyte
+hugo mod init github.com/<your-username>/<your-site>
 ```
 
 Then set the theme in `hugo.toml` and fetch the module.

@@ -28,8 +28,6 @@ Copy these directly into your site configuration. Hugo will not use them by defa
 | `enableEmoji`            | `true`              | Enable emoji shorthand in content.       |
 | `summaryLength`          | `0`                 | Automatic summary length (disabled if 0) |
 
-TODO: consider moving these into params where possible? Some of these are root-level for legacy reasons only.
-
 ## `[params]`
 
 | Key                             | Default     | Description                                                                                              |
@@ -102,7 +100,7 @@ Options marked "Yes" below can be overridden per page in the front matter.
 | `showSummary` | `true`  | Show content summary in list views. |
 | `showCards`   | `true`  | Display list items as cards.        |
 
-## `[params.taxonomy]` / `[params.term]`
+## `[params.taxonomy]`
 
 | Key                      | Default | Description                                     |
 | ------------------------ | ------- | ----------------------------------------------- |
@@ -135,7 +133,7 @@ links = [                      # optional, social media icon links
 
 `links` entries render with the icons in `assets/icons`. You can add more in `assets/icons/`.
 
-- **Social:** `bluesky`, `envelope`, `github`, `google-scholar`, `ko-fi`, `linkedin`, `orcid`, `researchgate`,
+- **Social:** `bluesky`, `envelope`, `github`, `google-scholar`, `ko-fi`, `linkedin`, `orcid`, `researchgate`, `rss`,
   `x-twitter`, `youtube`
 - **UI:** `bars`, `chevron-down`, `moon`, `search`, `sun`, `xmark`
 
@@ -158,7 +156,10 @@ Each page has optional parameters in the front matter:
 | `featureimage`      | Featured image path or URL.                                                  |
 | `hideFeatureImage`  | Hide the page's feature image.                                               |
 | `excludeFromSearch` | Exclude the page from the search index and sitemap.                          |
+| `robots`            | Override the site-level robots meta tag.                                     |
 | `showCards`         | Override whether this page is displayed as a card in lists.                  |
+| `showSummary`       | Override `params.list.showSummary`.                                          |
+| `xml`               | Set to `false` to exclude the page from `sitemap.xml`.                       |
 
 ## Extension hooks
 
