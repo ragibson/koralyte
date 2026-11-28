@@ -28,6 +28,6 @@
 		defer
 		src="{{ $katexJS.RelPermalink }}"
 		integrity="{{ $katexJS.Data.Integrity }}"
-		id="katex-render"></script>
+		onload="renderMathInElement(document.body)"></script>
 	{{ range resources.Match "lib/katex/fonts/*" }}{{ $_ := .Publish }}{{ end }}
 {{ end }}
