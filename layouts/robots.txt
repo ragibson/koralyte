@@ -1,7 +1,3 @@
 User-agent: *
-{{- if hugo.IsProduction | or (eq site.Params.env "production") }}
-	Allow: /
-{{- else }}
-	Disallow: /
-{{- end }}
+{{ if hugo.IsProduction }}Allow: /{{ else }}Disallow: /{{ end }}
 Sitemap: {{ "sitemap.xml" | absLangURL }}
