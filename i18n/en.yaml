@@ -31,6 +31,7 @@ list:
   no_articles: "There are no articles to list here yet."
 
 nav:
+  footer_menu: "Footer menu"
   close_menu: "Close menu"
   main_menu: "Main menu"
   mobile_menu: "Mobile menu"

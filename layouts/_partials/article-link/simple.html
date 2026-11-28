@@ -17,6 +17,7 @@
 		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio) w-full md:w-72 {{ $imgWrapperClasses }}">
 			<img
 				src="{{ . }}"
+				alt=""
 				role="presentation"
 				decoding="async"
 				fetchpriority="high"
@@ -28,7 +29,7 @@
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a
 				{{ with .Params.externalUrl }}
-					href="{{ . }}" target="_blank" rel="external"
+					href="{{ . }}" target="_blank" rel="external noopener noreferrer"
 				{{ else }}
 					href="{{ .RelPermalink }}"
 				{{ end }}

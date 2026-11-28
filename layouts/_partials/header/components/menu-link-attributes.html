@@ -1,7 +1,7 @@
 {{ define "menu-link-attributes" }}
 {{ if not .button }}
 	href="{{ .entry.URL }}"
-	{{ if partial "functions/is-external.html" .entry.URL }} target="_blank" {{ end }}
+	{{ if partial "functions/is-external.html" .entry.URL }} target="_blank" rel="noopener noreferrer" {{ end }}
 {{ end }}
 {{ if not .entry.Name }}
 	{{ with .entry.Pre }} aria-label="{{ . }}" {{ end }}

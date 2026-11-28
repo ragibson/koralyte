@@ -8,6 +8,7 @@
 		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio)">
 			<img
 				src="{{ . }}"
+				alt=""
 				role="presentation"
 				decoding="async"
 				{{ if $lazy }}loading="lazy" fetchpriority="low"{{ else }}fetchpriority="high"{{ end }}
@@ -24,7 +25,7 @@
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a
 				{{ with $page.Params.externalUrl }}
-					href="{{ . }}" target="_blank" rel="external"
+					href="{{ . }}" target="_blank" rel="external noopener noreferrer"
 				{{ else }}
 					href="{{ $page.RelPermalink }}"
 				{{ end }}
