@@ -1,18 +1,18 @@
 import Fuse from "../lib/fuse/fuse.min.cjs";
 
 (function () {
-  var fuse;
-  var hideButton = document.getElementById("close-search-button");
-  var wrapper = document.getElementById("search-wrapper");
-  var modal = document.getElementById("search-modal");
-  var input = document.getElementById("search-query");
-  var output = document.getElementById("search-results");
-  var first = output.firstChild;
-  var last = output.lastChild;
-  var searchVisible = false;
-  var indexed = false;
-  var hasResults = false;
-  var previouslyFocused = null;
+  let fuse;
+  const hideButton = document.getElementById("close-search-button");
+  const wrapper = document.getElementById("search-wrapper");
+  const modal = document.getElementById("search-modal");
+  const input = document.getElementById("search-query");
+  const output = document.getElementById("search-results");
+  let first;
+  let last;
+  let searchVisible = false;
+  let indexing = false;
+  let hasResults = false;
+  let previouslyFocused = null;
 
   // Listen for events
   document.querySelectorAll("[data-search-toggle]").forEach((button) => {
@@ -45,10 +45,10 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
 
     // Keep keyboard focus inside the open modal.
     if (event.key == "Tab" && searchVisible) {
-      var focusable = modal.querySelectorAll('a[href], button, input, [tabindex="0"]');
+      const focusable = modal.querySelectorAll('a[href], button, input, [tabindex="0"]');
       if (focusable.length > 0) {
-        var firstFocusable = focusable[0];
-        var lastFocusable = focusable[focusable.length - 1];
+        const firstFocusable = focusable[0];
+        const lastFocusable = focusable[focusable.length - 1];
         if (!modal.contains(document.activeElement)) {
           event.preventDefault();
           firstFocusable.focus();
@@ -70,8 +70,8 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
           first.focus();
         } else if (document.activeElement == last) {
           last.focus();
-        } else {
-          document.activeElement.parentElement.nextSibling.firstElementChild.focus();
+        } else if (output.contains(document.activeElement)) {
+          document.activeElement.parentElement.nextElementSibling.firstElementChild.focus();
         }
       }
     }
@@ -84,8 +84,8 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
           input.focus();
         } else if (document.activeElement == first) {
           input.focus();
-        } else {
-          document.activeElement.parentElement.previousSibling.firstElementChild.focus();
+        } else if (output.contains(document.activeElement)) {
+          document.activeElement.parentElement.previousElementSibling.firstElementChild.focus();
         }
       }
     }
@@ -103,15 +103,10 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
   });
 
-  // Update search on each keypress
-  input.onkeyup = function (event) {
-    executeQuery(this.value);
-  };
+  input.addEventListener("input", () => executeQuery(input.value));
 
   function displaySearch() {
-    if (!indexed) {
-      buildIndex();
-    }
+    buildIndex();
     if (!searchVisible) {
       previouslyFocused = document.activeElement;
       document.body.style.overflow = "hidden";
@@ -127,6 +122,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
       wrapper.style.visibility = "hidden";
       input.value = "";
       output.innerHTML = "";
+      hasResults = false;
       if (previouslyFocused && typeof previouslyFocused.focus === "function" && document.contains(previouslyFocused)) {
         previouslyFocused.focus();
       } else if (document.activeElement) {
@@ -137,25 +133,17 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
   }
 
-  function fetchJSON(path, callback) {
-    var httpRequest = new XMLHttpRequest();
-    httpRequest.onreadystatechange = function () {
-      if (httpRequest.readyState === 4) {
-        if (httpRequest.status === 200) {
-          var data = JSON.parse(httpRequest.responseText);
-          if (callback) callback(data);
-        }
-      }
-    };
-    httpRequest.open("GET", path);
-    httpRequest.send();
-  }
+  async function buildIndex() {
+    if (fuse || indexing) return;
 
-  function buildIndex() {
-    var baseURL = wrapper.getAttribute("data-url");
-    baseURL = baseURL.replace(/\/?$/, "/");
-    fetchJSON(baseURL + "index.json", function (data) {
-      var options = {
+    indexing = true;
+    try {
+      const baseURL = wrapper.getAttribute("data-url").replace(/\/?$/, "/");
+      const response = await fetch(baseURL + "index.json");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const data = await response.json();
+      const options = {
         shouldSort: true,
         ignoreLocation: true,
         threshold: 0.0,
@@ -168,8 +156,14 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
         ],
       };
       fuse = new Fuse(data, options);
-      indexed = true;
-    });
+    } catch (error) {
+      console.error("Failed to load the search index:", error);
+      return;
+    } finally {
+      indexing = false;
+    }
+
+    if (searchVisible && input.value) executeQuery(input.value);
   }
 
   function escapeHTML(value) {
@@ -177,25 +171,23 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
   }
 
   function executeQuery(term) {
-    if (!indexed) {
-      buildIndex();
-    }
     if (!fuse) {
+      buildIndex();
       return;
     }
-    let results = fuse.search(term);
+    const results = fuse.search(term);
     let resultsHTML = "";
 
     if (results.length > 0) {
       results.forEach(function ({ item }) {
-        var externalUrl = item.externalUrl ? escapeHTML(item.externalUrl) : "";
-        var title = externalUrl
+        const externalUrl = item.externalUrl ? escapeHTML(item.externalUrl) : "";
+        const title = externalUrl
           ? escapeHTML(item.title) +
             '<span class="text-xs ml-2 align-center cursor-default text-neutral-400 dark:text-neutral-500">' +
             externalUrl +
             "</span>"
           : escapeHTML(item.title);
-        var linkconfig = externalUrl
+        const linkconfig = externalUrl
           ? 'target="_blank" rel="noopener" href="' + externalUrl + '"'
           : 'href="' + escapeHTML(item.permalink) + '"';
         resultsHTML =
@@ -221,9 +213,9 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
 
     output.innerHTML = resultsHTML;
-    if (results.length > 0 && output.firstChild) {
-      first = output.firstChild.firstElementChild;
-      last = output.lastChild.firstElementChild;
+    if (hasResults) {
+      first = output.firstElementChild.firstElementChild;
+      last = output.lastElementChild.firstElementChild;
     }
   }
 })();
