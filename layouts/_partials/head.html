@@ -55,8 +55,8 @@
 	{{ end }}
 
 	{{/* Social */}}
-	{{ template "_internal/opengraph.html" . }}
-	{{ template "_internal/twitter_cards.html" . }}
+	{{ partial "opengraph.html" . }}
+	{{ partial "twitter_cards.html" . }}
 	{{ $alg := site.Params.fingerprintAlgorithm }}
 
 	{{/* CSS */}}
