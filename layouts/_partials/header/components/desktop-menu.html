@@ -3,8 +3,8 @@
 		{{ template "DesktopMenu" . }}
 	{{ end }}
 
-	{{ partial "header/components/search-button.html" "text-base bf-icon-color-hover" }}
-	{{ partial "header/components/appearance-switcher.html" "text-base bf-icon-color-hover" }}
+	{{ partial "header/components/search-button.html" "text-base kl-icon-color-hover" }}
+	{{ partial "header/components/appearance-switcher.html" "text-base kl-icon-color-hover" }}
 </nav>
 
 {{ define "DesktopMenu" }}
@@ -13,9 +13,9 @@
 		<div class="cursor-pointer flex items-center">
 
 			{{ if .URL }}
-				<a class="flex items-center text-base font-medium bf-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" .) }}>
+				<a class="flex items-center text-base font-medium kl-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" .) }}>
 			{{ else }}
-				<button type="button" class="flex items-center text-base font-medium bf-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" . "button" true) }}>
+				<button type="button" class="flex items-center text-base font-medium kl-icon-color-hover" aria-haspopup="true" aria-expanded="false" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" . "button" true) }}>
 			{{ end }}
 			{{ if .Pre }}
 				<span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
@@ -36,7 +36,7 @@
 				<div class="flex flex-col gap-3">
 					{{ range .Children }}
 
-						<a class="flex items-center bf-icon-color-hover" {{ template "menu-link-attributes" (dict "entry" .) }}>
+						<a class="flex items-center kl-icon-color-hover" {{ template "menu-link-attributes" (dict "entry" .) }}>
 							{{ if .Pre }}
 								<span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
 									{{ partial "icon.html" .Pre }}
@@ -54,7 +54,7 @@
 	</div>
 {{ else }}
 
-	<a class="flex items-center bf-icon-color-hover" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" .) }}>
+	<a class="flex items-center kl-icon-color-hover" title="{{ .Title }}" {{ template "menu-link-attributes" (dict "entry" .) }}>
 		{{ if .Pre }}
 			<span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
 				{{ partial "icon.html" .Pre }}

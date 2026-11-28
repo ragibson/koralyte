@@ -46,15 +46,15 @@
   --color-secondary-900: #164e63;
 }
 
-@utility bf-border-color {
+@utility kl-border-color {
   @apply border-neutral-300 dark:border-neutral-700;
 }
 
-@utility bf-border-color-hover {
+@utility kl-border-color-hover {
   @apply hover:border-primary-600 dark:hover:border-primary-400;
 }
 
-@utility bf-icon-color-hover {
+@utility kl-icon-color-hover {
   @apply hover:text-primary-600 dark:hover:text-primary-400;
 }
 
@@ -63,7 +63,7 @@
   max-width: 88ch;
 }
 
-@utility bf-scrollbar {
+@utility kl-scrollbar {
   &::-webkit-scrollbar-track {
     background-color: var(--scrollbar-track);
     border-radius: var(--scrollbar-track-radius);
