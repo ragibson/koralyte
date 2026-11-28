@@ -1,4 +1,4 @@
-{{/* Fix broken header anchors including KaTeX content. */}}
+{{/* Rewrite Hugo's TOC links for KaTeX headings to the anchors created in render-heading.html. */}}
 {{/* This content call is needed so Hugo rendering populates .Store for the table of contents to read it. */}}
 {{ $content := .Content }}
 {{ $toc := .TableOfContents | emojify }}

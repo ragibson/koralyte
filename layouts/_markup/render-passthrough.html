@@ -7,5 +7,6 @@
 {{- if eq .Type "block" -}}
 	{{- printf "$$%s$$" $inner | htmlEscape | safeHTML -}}
 {{- else -}}
+	{{- /* Keep inline delimiters in the rendered text since render-heading uses them to detect KaTeX headings. */ -}}
 	{{- printf `\(%s\)` $inner | htmlEscape | safeHTML -}}
 {{- end -}}
