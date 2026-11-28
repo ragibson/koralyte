@@ -11,8 +11,11 @@ function generate(style, wrapper) {
   });
 
   let css = raw
+    // Use white instead of GitHub's off-white (light code blocks).
     .replace(/background-color:#f7f7f7/g, "background-color:#fff")
+    // Lighten line highlights to match theme better.
     .replace(/background-color:#dedede/g, "background-color:#e5e5e5")
+    // Use gray instead of GitHub's blue gray (dark code blocks).
     .replace(/background-color:#6e7681/g, "background-color:#333")
     .replace(/;-webkit-text-size-adjust:none/g, "");
 
