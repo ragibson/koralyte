@@ -5,5 +5,7 @@
 	href="{{ .entry.URL }}"
 	{{ if partial "functions/is-external.html" .entry.URL }} target="_blank" {{ end }}
 {{ end }}
-{{ with or .entry.Name .entry.Pre }} aria-label="{{ . }}" {{ end }}
+{{ if not .entry.Name }}
+	{{ with .entry.Pre }} aria-label="{{ . }}" {{ end }}
+{{ end }}
 {{ end }}
