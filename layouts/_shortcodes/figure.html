@@ -3,8 +3,11 @@
 	{{ partial "hugo-embedded/shortcodes/figure-default.html" . }}
 {{ else }}
 	{{- $url := urls.Parse (.Get "src") }}
-	{{- $altText := .Get "alt" }}
 	{{- $caption := .Get "caption" }}
+	{{- $altText := .Get "alt" }}
+	{{- with $caption }}
+		{{- $altText = $altText | default (. | markdownify | plainify) }}
+	{{- end }}
 	{{- $href := .Get "href" }}
 	{{- $class := .Get "class" }}
 	{{- $figureClass := .Get "figureClass" }}
@@ -19,10 +22,12 @@
 	{{- if not $url.IsAbs }}
 		{{- with or ($.Page.Resources.Get $p) (resources.Get $p) }}
 			{{- $src = .RelPermalink }}
-			{{- if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-				{{- $zoomSrc = $src }}
+			{{- if ne .MediaType.SubType "svg" }}
 				{{- $width = .Width }}
 				{{- $height = .Height }}
+			{{- end }}
+			{{- if and $width (not $disableImageOptimization) }}
+				{{- $zoomSrc = $src }}
 				{{- $src = (.Resize "800x").RelPermalink }}
 				{{- $srcset = printf "%s 800w, %s 1280w" $src (.Resize "1280x").RelPermalink }}
 			{{- end }}
@@ -35,12 +40,14 @@
 			class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
 			src="{{ $src }}"
 			alt="{{ $altText }}"
-			{{- with $srcset }}
-				loading="lazy"
-				decoding="async"
-				fetchpriority="auto"
+			loading="lazy"
+			decoding="async"
+			{{- if $width }}
 				width="{{ $width }}"
 				height="{{ $height }}"
+			{{- end }}
+			{{- with $srcset }}
+				fetchpriority="auto"
 				srcset="{{ . }}"
 				sizes="(min-width: 768px) 50vw, 65vw"
 				data-zoom-src="{{ $zoomSrc }}"
