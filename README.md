@@ -3,12 +3,14 @@
 An elegant, minimalist Hugo theme for creating clean websites and blogs. It is designed to be simple and have a strong
 focus on clean code and maintainability.
 
-This theme was visually inspired by the Blowfish Hugo theme (which is itself a fork of Congo), but Koralyte is ~0.4% the
-size (~225x smaller) and produces smaller, faster pages.
+This theme was visually inspired by the Blowfish Hugo theme (which is itself a fork of Congo), but Koralyte's repository
+is >200x smaller on disk and generates smaller, faster pages. We credit both upstream themes in [LICENSE](LICENSE).
 
-I migrated away from Blowfish as concerns rose over its broken functionality, declining code quality, and questionable
-content practices. Blowfish's license has also omitted Congo's copyright notice since 2024 (maintaining only a reference
-in its `theme.toml`), despite MIT requiring that notice to be preserved, so we credit both projects here.
+I migrated away from Blowfish after frequently experiencing broken features, declining code quality from AI rewrites
+that greatly weakened my trust in the project, a repository
+[bloated by lacking content practices](https://ryanagibson.com/posts/shrink-git-repo/), and its license
+[replacing Congo's copyright notice with its own](https://github.com/nunocoracao/blowfish/commit/10bf07a7b7a5c9cac9e7246de179b9edc46ae4e6),
+despite the MIT license requiring the original notice to be preserved.
 
 This theme powers my personal website: <https://ryanagibson.com/>.
 
