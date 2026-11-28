@@ -1,6 +1,8 @@
 /*! Koralyte | MIT License | https://github.com/ragibson/koralyte */
 
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../../layouts";
+@source "../js";
 @import "../lib/chroma/chroma.css" layer(utilities);
 @import "./components/chroma-layout.css" layer(utilities);
 
