@@ -1,11 +1,11 @@
-const { execSync } = require("node:child_process");
+const { execFileSync } = require("node:child_process");
 const { mkdir, writeFile } = require("node:fs/promises");
 const { join } = require("node:path");
 
 const root = join(__dirname, "..");
 
 function generate(style, wrapper) {
-  const raw = execSync(`hugo gen chromastyles --style=${style}`, {
+  const raw = execFileSync("hugo", ["gen", "chromastyles", `--style=${style}`], {
     cwd: root,
     encoding: "utf-8",
   });
