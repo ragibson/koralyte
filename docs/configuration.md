@@ -50,15 +50,17 @@ TODO: consider moving these into params where possible? Some of these are root-l
 | `smartTOC`                      | `true`      | Use smart table of contents that scrolls with the page.                                                  |
 | `smartTOCHideUnfocusedChildren` | `false`     | Collapse inactive nested table-of-contents entries.                                                      |
 | `showAppearanceSwitcher`        | `true`      | Show light/dark mode toggle in header.                                                                   |
+| `thumbnailAspectRatio`          | `1.5`       | Article card thumbnail aspect ratio.                                                                     |
+| `copyright`                     | -           | Copyright text (where `{ year }` is replaced with the current year).                                     |
 
 ## `[params.footer]`
 
-| Key                    | Default | Description                      |
-| ---------------------- | ------- | -------------------------------- |
-| `showMenu`             | `true`  | Show footer tags link.           |
-| `showCopyright`        | `true`  | Show author copyright notice.    |
-| `showThemeAttribution` | `true`  | Show "Hugo & theme" attribution. |
-| `showScrollToTop`      | `true`  | Show scroll-to-top button.       |
+| Key                    | Default | Description                          |
+| ---------------------- | ------- | ------------------------------------ |
+| `showMenu`             | `true`  | Show the footer menu with tags link. |
+| `showCopyright`        | `true`  | Show author copyright notice.        |
+| `showThemeAttribution` | `true`  | Show "Hugo & theme" attribution.     |
+| `showScrollToTop`      | `true`  | Show scroll-to-top button.           |
 
 ## `[params.homepage]`
 
@@ -71,22 +73,24 @@ TODO: consider moving these into params where possible? Some of these are root-l
 
 ## `[params.article]`
 
-| Key                       | Default | Description                                 |
-| ------------------------- | ------- | ------------------------------------------- |
-| `showDate`                | `true`  | Show publication date.                      |
-| `showDateUpdated`         | `true`  | Show last-updated date.                     |
-| `showAuthor`              | `true`  | Show author info in article.                |
-| `showDraftLabel`          | `true`  | Show "Draft" badge on draft articles.       |
-| `showHeadingAnchors`      | `true`  | Show anchor links on headings.              |
-| `showPagination`          | `true`  | Show previous/next article links.           |
-| `invertPagination`        | `false` | Reverse previous/next order.                |
-| `showReadingTime`         | `true`  | Show estimated reading time.                |
-| `readingSpeed`            | `200`   | Words per minute for reading time estimate. |
-| `showTableOfContents`     | `true`  | Show table of contents in articles.         |
-| `showTaxonomies`          | `true`  | Show taxonomy terms (tags) in articles.     |
-| `showRelatedContent`      | `true`  | Show related articles at end of post.       |
-| `relatedContentLimit`     | `3`     | Max number of related articles to show.     |
-| `externalLinkForceNewTab` | `true`  | Open external links in a new tab.           |
+Options marked "Yes" below can be overridden per page in the front matter.
+
+| Key                       | Default | Description                                  | Per-page |
+| ------------------------- | ------- | -------------------------------------------- | -------- |
+| `showDate`                | `true`  | Show publication date.                       | Yes      |
+| `showDateUpdated`         | `true`  | Show last updated date.                      | Yes      |
+| `showAuthor`              | `true`  | Show author in article.                      | Yes      |
+| `showDraftLabel`          | `true`  | Show "Draft" badge on draft articles.        | -        |
+| `showHeadingAnchors`      | `true`  | Show anchor links on headers.                | Yes      |
+| `showPagination`          | `true`  | Show previous/next article links.            | Yes      |
+| `invertPagination`        | `false` | Reverse previous/next order.                 | Yes      |
+| `showReadingTime`         | `true`  | Show estimated reading time.                 | Yes      |
+| `readingSpeed`            | `200`   | Words per minute for reading time estimate.  | -        |
+| `showTableOfContents`     | `true`  | Show table of contents.                      | Yes      |
+| `showTaxonomies`          | `true`  | Show taxonomy terms (tags).                  | Yes      |
+| `showRelatedContent`      | `true`  | Show related articles at end of post.        | Yes      |
+| `relatedContentLimit`     | `3`     | Max number of related articles to show.      | -        |
+| `externalLinkForceNewTab` | `true`  | Whether to open external links in a new tab. | Yes      |
 
 ## `[params.list]`
 
@@ -112,11 +116,14 @@ TODO: consider moving these into params where possible? Some of these are root-l
 In your site's configuration, you can also set your personal information to be used across the website.
 
 ```toml
-[params.Author]
+[params.author]
 name = "Your Name"
 headline = "A short tagline"   # optional
 image = "img/author.jpg"       # optional, relative to assets/ or a URL
-links = [
+bio = "A short biography"      # optional, can contain Markdown
+imagequality = 96              # optional, author image quality (default: 96)
+email = "...@..."              # optional, included in RSS metadata
+links = [                      # optional, social media icon links
     { github = "https://github.com/..." },
     { envelope = "mailto:...@..." },
     # and so on
@@ -128,6 +135,27 @@ links = [
 - **Social:** `bluesky`, `envelope`, `github`, `google-scholar`, `ko-fi`, `linkedin`, `orcid`, `researchgate`,
   `x-twitter`, `youtube`
 - **UI:** `bars`, `chevron-down`, `moon`, `search`, `sun`, `xmark`
+
+## Language parameters
+
+You can set the following under, e.g., `[languages.en.params]`:
+
+| Key          | Description                             |
+| ------------ | --------------------------------------- |
+| `htmlCode`   | HTML language code.                     |
+| `dateFormat` | Date format (defaults to `:date_long`). |
+
+## Front matter
+
+Each page has optional parameters in the front matter:
+
+| Key                 | Description                                                                  |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `externalUrl`       | External link used in lists and search (excludes the page from the sitemap). |
+| `featureimage`      | Featured image path or URL.                                                  |
+| `hideFeatureImage`  | Hide the page's feature image.                                               |
+| `excludeFromSearch` | Exclude the page from the search index and sitemap.                          |
+| `showCards`         | Override whether this page is displayed as a card in lists.                  |
 
 ## Extension hooks
 
