@@ -130,15 +130,12 @@
 
   /* Fix long inline code sections breaking out of article on mobile */
   code {
-    word-wrap: break-word; /* All browsers since IE 5.5+ */
-    overflow-wrap: break-word; /* Renamed property in CSS3 draft spec */
+    overflow-wrap: anywhere;
   }
 
   /* Fix long URLs breaking out of article bounds on mobile */
   a {
-    word-break: break-word;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
   pre {
