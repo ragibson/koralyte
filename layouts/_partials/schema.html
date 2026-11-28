@@ -11,15 +11,15 @@
 	{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
 	{{ $schema := dict
 		"@context" "https://schema.org"
-		"@type" "Article"
+		"@type" "CollectionPage"
 		"name" .Title
-		"headline" .Title
 		"url" .Permalink
-		"author" (dict "@type" "Person" "name" site.Params.Author.name)
-		"mainEntityOfPage" .Permalink
-		"wordCount" .WordCount
 	}}
-	{{ with site.GetPage .Section }}{{ $schema = merge $schema (dict "articleSection" .Title) }}{{ end }}
+	{{ if .IsPage }}
+		{{ $schema = merge $schema (dict "@type" "Article" "headline" .Title "mainEntityOfPage" .Permalink "wordCount" .WordCount) }}
+		{{ with site.Params.Author.name }}{{ $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) }}{{ end }}
+		{{ with site.GetPage .Section }}{{ $schema = merge $schema (dict "articleSection" .Title) }}{{ end }}
+	{{ end }}
 	{{ with .Description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
 	{{ with site.Language.Locale }}{{ $schema = merge $schema (dict "inLanguage" .) }}{{ end }}
 	{{ with .PublishDate }}{{ $schema = merge $schema (dict "copyrightYear" (.Format "2006") "datePublished" (.Format $iso8601)) }}{{ end }}
@@ -28,6 +28,6 @@
 	{{ with .Lastmod }}{{ $schema = merge $schema (dict "dateModified" (.Format $iso8601)) }}{{ end }}
 	{{ with or .Keywords .Params.tags }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
   <script type="application/ld+json">
-  {{ slice $schema | jsonify | safeJS }}
+   {{ $schema | jsonify | safeJS }}
   </script>
 {{ end }}
