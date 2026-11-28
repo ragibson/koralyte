@@ -85,31 +85,6 @@ button,
   @apply hidden;
 }
 
-/* RTL support */
-.prose blockquote {
-  @apply rtl:border-r-4 rtl:border-l-0 rtl:pr-4;
-}
-
-.prose ul > li,
-.prose ol > li {
-  @apply rtl:mr-7 rtl:pr-2 rtl:pl-0;
-}
-
-.prose ol > li:before,
-.prose ul > li:before {
-  @apply rtl:right-1 rtl:left-auto;
-}
-
-.prose thead td:first-child,
-.prose thead th:first-child {
-  @apply rtl:pr-0;
-}
-
-.prose thead td:last-child,
-.prose thead th:last-child {
-  @apply rtl:pl-0;
-}
-
 /* Adjust first child within prose */
 .prose div.min-w-0.max-w-prose > *:first-child {
   @apply mt-3;
@@ -146,15 +121,11 @@ button,
 }
 
 .toc ul ul {
-  @apply ltr:pl-4 rtl:pr-4;
+  @apply pl-4;
 }
 
 .toc a {
   @apply font-normal text-neutral-700 dark:text-neutral-300;
-}
-
-.toc ul > li {
-  @apply rtl:mr-0;
 }
 
 /* Code Copy */

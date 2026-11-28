@@ -18,7 +18,7 @@
 							class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
 							href="{{ $prev.RelPermalink }}">
 							<span class="leading-6">
-								<span class="inline-block rtl:rotate-180">&larr;</span>&ensp;{{ $prev.Title | emojify }}
+								&larr;&ensp;{{ $prev.Title | emojify }}
 							</span>
 						</a>
 						{{ if $showDate }}
@@ -34,7 +34,7 @@
 							class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
 							href="{{ $next.RelPermalink }}">
 							<span class="leading-6">
-								{{ $next.Title | emojify }}&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+								{{ $next.Title | emojify }}&ensp;&rarr;
 							</span>
 						</a>
 						{{ if $showDate }}

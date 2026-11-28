@@ -209,8 +209,7 @@ function executeQuery(term) {
               <div class="text-sm text-neutral-500 dark:text-neutral-400">${escapeHTML(item.section)}<span class="px-2 text-primary-500">&middot;</span>${escapeHTML(item.date || "")}</div>
               <div class="text-sm italic">${escapeHTML(item.summary || "")}</div>
             </div>
-            <div class="ml-2 ltr:block rtl:hidden text-neutral-500">&rarr;</div>
-            <div class="mr-2 ltr:hidden rtl:block text-neutral-500">&larr;</div>
+            <div class="ml-2 text-neutral-500">&rarr;</div>
           </a>
         </li>`;
     });
