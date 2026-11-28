@@ -16,7 +16,7 @@
 			popover
 			style="scrollbar-gutter: stable;"
 			class="fixed inset-0 m-0 w-full h-dvh overflow-y-auto px-6 py-20 text-inherit bg-neutral-50/97 dark:bg-neutral-900/99
-		{{ $enableStyledScrollbar := partial "functions/param.html" (dict "params" site.Params "key" "enableStyledScrollbar") }}
+		{{ $enableStyledScrollbar := site.Params.enableStyledScrollbar }}
 		{{ if $enableStyledScrollbar }}kl-scrollbar{{ end }}">
 			<button
 				type="button"

@@ -1,6 +1,6 @@
-{{- $autoSwitchAppearance := partial "functions/param.html" (dict "params" site.Params "key" "autoSwitchAppearance") -}}
-{{- $enableStyledScrollbar := partial "functions/param.html" (dict "params" site.Params "key" "enableStyledScrollbar") -}}
-{{- $showScrollToTop := partial "functions/param.html" (dict "params" site.Params.footer "key" "showScrollToTop") -}}
+{{- $autoSwitchAppearance := site.Params.autoSwitchAppearance -}}
+{{- $enableStyledScrollbar := site.Params.enableStyledScrollbar -}}
+{{- $showScrollToTop := site.Params.footer.showScrollToTop -}}
 <!doctype html>
 <html
 	lang="{{ site.Language.Locale | default `en` }}"

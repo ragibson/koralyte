@@ -79,7 +79,7 @@
 		{{ $jsResources = $jsResources | append (resources.Get "lib/zoom/zoom.min.umd.js") }}
 		{{ $jsResources = $jsResources | append (resources.Get "js/zoom.js") }}
 	{{ end }}
-	{{ $showScrollToTop := partial "functions/param.html" (dict "params" site.Params.footer "key" "showScrollToTop") }}
+	{{ $showScrollToTop := site.Params.footer.showScrollToTop }}
 	{{ if $showScrollToTop }}
 		{{ $jsResources = $jsResources | append (resources.Get "js/scroll-to-top.js") }}
 	{{ end }}

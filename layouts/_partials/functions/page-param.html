@@ -1,2 +1,8 @@
-{{- $site := partial "functions/param.html" (dict "params" (index site.Params .section) "key" .key) -}}
-{{- return partial "functions/param.html" (dict "params" .page.Params "key" .key "default" $site) -}}
+{{- $key := lower .key -}}
+{{- if isset .page.Params $key -}}
+	{{- return index .page.Params $key -}}
+{{- end -}}
+{{- with index site.Params (lower .section) -}}
+	{{- return index . $key -}}
+{{- end -}}
+{{- return nil -}}
