@@ -11,7 +11,7 @@
 		{{ $parts := slice }}
 		{{ $showDate := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showDate") }}
 		{{ if $showDate }}
-			{{ $parts = $parts | append (partial "meta/date.html" .Date) }}
+			{{ $parts = $parts | append (partial "meta/date.html" (dict "date" .Date "key" "article.date")) }}
 		{{ end }}
 		{{ $showDateUpdated := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showDateUpdated") }}
 		{{ if and $showDateUpdated (ne (partial
@@ -21,7 +21,7 @@
 		)
 			(gt (.Lastmod | time.Format "2006") 1)
 		}}
-			{{ $parts = $parts | append (partial "meta/date-updated.html" .Lastmod) }}
+			{{ $parts = $parts | append (partial "meta/date.html" (dict "date" .Lastmod "key" "article.date_updated")) }}
 		{{ end }}
 		{{ $showReadingTime := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showReadingTime") }}
 		{{ if and $showReadingTime (ne .ReadingTime 0) }}
