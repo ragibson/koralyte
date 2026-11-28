@@ -1,5 +1,5 @@
 {{ $urls := dict }}
-{{ with site.Params.Author.image }}
+{{ with site.Params.author.image }}
 	{{ $image := "" }}
 	{{ if partial "functions/is-external.html" . }}
 		{{ $image = resources.GetRemote . }}

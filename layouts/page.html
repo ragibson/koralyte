@@ -7,7 +7,7 @@
 		</div>
 		{{ $showAuthor := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showAuthor") }}
 		{{ if $showAuthor }}
-			{{ partial "author.html" . }}
+			{{ partialCached "author.html" . "author" site.Language.Lang }}
 			<div class="mb-5"></div>
 		{{ end }}
 	</header>

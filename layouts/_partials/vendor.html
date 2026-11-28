@@ -1,13 +1,13 @@
 {{/* youtubeLite */}}
 {{ if .Page.HasShortcode "youtubeLite" }}
 	{{ $youtubeLiteCSS := resources.Get "lib/lite-youtube-embed/lite-yt-embed.css" }}
-	{{ $youtubeLiteCSS = $youtubeLiteCSS | resources.Fingerprint site.Params.fingerprintAlgorithm }}
+	{{ $youtubeLiteCSS = $youtubeLiteCSS | resources.Minify | resources.Fingerprint site.Params.fingerprintAlgorithm }}
 	<link
 		rel="stylesheet"
 		href="{{ $youtubeLiteCSS.RelPermalink }}"
 		integrity="{{ $youtubeLiteCSS.Data.Integrity }}">
 	{{ $youtubeLiteLib := resources.Get "lib/lite-youtube-embed/lite-yt-embed.js" }}
-	{{ $youtubeLiteLib = $youtubeLiteLib | resources.Fingerprint site.Params.fingerprintAlgorithm }}
+	{{ $youtubeLiteLib = $youtubeLiteLib | resources.Minify | resources.Fingerprint site.Params.fingerprintAlgorithm }}
   <script
 		defer
 		src="{{ $youtubeLiteLib.RelPermalink }}"

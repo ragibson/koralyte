@@ -3,7 +3,7 @@
 	{{ with site.Params.description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
 	{{ with site.Language.Locale }}{{ $schema = merge $schema (dict "inLanguage" .) }}{{ end }}
 	{{ with site.Params.keywords }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
-	{{ with site.Params.Author.name }}{{ $schema = merge $schema (dict "publisher" (dict "@type" "Person" "name" .)) }}{{ end }}
+	{{ with site.Params.author.name }}{{ $schema = merge $schema (dict "publisher" (dict "@type" "Person" "name" .)) }}{{ end }}
   <script type="application/ld+json">
   {{ $schema | jsonify | safeJS }}
   </script>
@@ -17,7 +17,7 @@
 	}}
 	{{ if .IsPage }}
 		{{ $schema = merge $schema (dict "@type" "Article" "headline" .Title "mainEntityOfPage" .Permalink "wordCount" .WordCount) }}
-		{{ with site.Params.Author.name }}{{ $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) }}{{ end }}
+		{{ with site.Params.author.name }}{{ $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) }}{{ end }}
 		{{ with site.GetPage .Section }}{{ $schema = merge $schema (dict "articleSection" .Title) }}{{ end }}
 	{{ end }}
 	{{ with .Description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}

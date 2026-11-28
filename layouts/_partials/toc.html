@@ -34,6 +34,6 @@
 </details>
 
 {{ if site.Params.smartTOC }}
-	{{ $tocJS := resources.Get "js/toc.js" | resources.Minify | resources.Fingerprint }}
+	{{ $tocJS := resources.Get "js/toc.js" | resources.Minify | resources.Fingerprint site.Params.fingerprintAlgorithm }}
 	<script defer src="{{ $tocJS.RelPermalink }}" integrity="{{ $tocJS.Data.Integrity }}"></script>
 {{ end }}

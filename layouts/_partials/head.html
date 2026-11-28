@@ -34,10 +34,10 @@
 	{{ end }}
 
 	{{/* Me */}}
-	{{ with site.Params.Author.name }}
+	{{ with site.Params.author.name }}
 		<meta name="author" content="{{ . }}">
 	{{ end }}
-	{{ with site.Params.Author.links }}
+	{{ with site.Params.author.links }}
 		{{ range $links := . }}
 			{{ range $name, $url := $links }}
 				{{ if and (ne $name "email") (ne $name "envelope") (not (strings.HasPrefix $url "mailto:")) }}

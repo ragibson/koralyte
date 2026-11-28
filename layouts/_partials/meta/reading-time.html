@@ -1,4 +1,4 @@
-{{ $readingTime := div (float .WordCount) (int .Site.Params.article.readingSpeed) }}
+{{ $readingTime := div (float .WordCount) (int site.Params.article.readingSpeed) }}
 {{ $readingTime = int (math.Ceil $readingTime) }}
 
 <span title="{{ i18n "article.reading_time_title" }}">
