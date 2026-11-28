@@ -63,7 +63,6 @@ window.addEventListener("DOMContentLoaded", () => {
       toggleDark();
       const targetAppearance = getTargetAppearance();
       saveAppearance(targetAppearance);
-      updateMeta();
       updateTooltip(targetAppearance);
     });
     switcher.addEventListener("contextmenu", (event) => {
@@ -84,9 +83,22 @@ var getTargetAppearance = () => {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 };
 
+let transitionRafId = null;
+
 var toggleDark = () => {
+  if (transitionRafId !== null) {
+    cancelAnimationFrame(transitionRafId);
+  }
+
   document.documentElement.classList.add("no-transitions");
   document.documentElement.classList.toggle("dark");
-  void document.documentElement.offsetHeight; // force reflow to guarantee theme switches before transitions return
-  document.documentElement.classList.remove("no-transitions");
+
+  // Avoid reflows by waiting for theme change to paint before re-enabling transitions.
+  transitionRafId = requestAnimationFrame(() => {
+    transitionRafId = requestAnimationFrame(() => {
+      updateMeta();
+      document.documentElement.classList.remove("no-transitions");
+      transitionRafId = null;
+    });
+  });
 };
