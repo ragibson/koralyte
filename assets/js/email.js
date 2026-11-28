@@ -1,7 +1,11 @@
 (function () {
+  "use strict";
+
   const links = document.querySelectorAll(".email-link");
   links.forEach((link) => {
-    let email = atob(link.getAttribute("data-email"));
+    const encoded = link.getAttribute("data-email");
+    if (!encoded) return;
+    const email = atob(encoded);
     const subject = link.getAttribute("data-subject");
     let mailto = email.startsWith("mailto:") ? email : "mailto:" + email;
 

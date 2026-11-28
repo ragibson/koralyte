@@ -1,14 +1,15 @@
 (function () {
-  var scriptBundle = document.getElementById("script-bundle");
-  var copyText = scriptBundle?.getAttribute("data-copy") || "Copy";
-  var copiedText = scriptBundle?.getAttribute("data-copied") || "Copied";
+  "use strict";
+
+  const scriptBundle = document.getElementById("script-bundle");
+  const copyText = scriptBundle?.getAttribute("data-copy") || "Copy";
+  const copiedText = scriptBundle?.getAttribute("data-copied") || "Copied";
 
   function createCopyButton(highlightWrapper) {
     const button = document.createElement("button");
     button.className = "copy-button";
     button.type = "button";
-    button.setAttribute("aria-label", copyText);
-    button.innerText = copyText;
+    button.textContent = copyText;
     button.addEventListener("click", () => copyCodeToClipboard(button, highlightWrapper));
     highlightWrapper.insertBefore(button, highlightWrapper.firstChild);
   }
@@ -17,7 +18,7 @@
     const codeToCopy = getCodeText(highlightWrapper);
 
     function fallback(codeToCopy, highlightWrapper) {
-      const textArea = document.createElement("textArea");
+      const textArea = document.createElement("textarea");
       textArea.contentEditable = "true";
       textArea.readOnly = "false";
       textArea.className = "copy-textarea";
@@ -40,9 +41,9 @@
       fallback(codeToCopy, highlightWrapper);
     } finally {
       button.blur();
-      button.innerText = copiedText;
-      setTimeout(function () {
-        button.innerText = copyText;
+      button.textContent = copiedText;
+      setTimeout(() => {
+        button.textContent = copyText;
       }, 2000);
     }
   }
@@ -69,7 +70,13 @@
     return codeBlock.textContent.trim();
   }
 
-  window.addEventListener("DOMContentLoaded", (event) => {
+  function init() {
     document.querySelectorAll(".highlight-wrapper").forEach((highlightWrapper) => createCopyButton(highlightWrapper));
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

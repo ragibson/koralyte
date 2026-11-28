@@ -2,25 +2,25 @@
   "use strict";
 
   function setupDesktopDropdowns() {
-    document.querySelectorAll(".nested-menu").forEach(function (menu) {
-      var trigger = menu.querySelector("[aria-haspopup]");
+    document.querySelectorAll(".nested-menu").forEach((menu) => {
+      const trigger = menu.querySelector("[aria-haspopup]");
       if (!trigger) return;
-      var setExpanded = function (expanded) {
+      const setExpanded = (expanded) => {
         trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
       };
-      menu.addEventListener("mouseenter", function () {
+      menu.addEventListener("mouseenter", () => {
         setExpanded(true);
       });
-      menu.addEventListener("mouseleave", function () {
+      menu.addEventListener("mouseleave", () => {
         setExpanded(false);
       });
-      menu.addEventListener("focusin", function () {
+      menu.addEventListener("focusin", () => {
         setExpanded(true);
       });
-      menu.addEventListener("focusout", function (event) {
+      menu.addEventListener("focusout", (event) => {
         if (!menu.contains(event.relatedTarget)) setExpanded(false);
       });
-      menu.addEventListener("keydown", function (event) {
+      menu.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
           if (document.activeElement && menu.contains(document.activeElement)) {
             document.activeElement.blur();
