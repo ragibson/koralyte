@@ -36,8 +36,8 @@ if (document.documentElement.getAttribute("data-auto-appearance") === "true") {
 window.addEventListener("DOMContentLoaded", () => {
   const switchers = document.querySelectorAll("[data-appearance-toggle]");
 
-  const darkLabel = {{ i18n "footer.dark_appearance" | jsonify }};
-  const lightLabel = {{ i18n "footer.light_appearance" | jsonify }};
+  const darkLabel = document.documentElement.dataset.labelDark;
+  const lightLabel = document.documentElement.dataset.labelLight;
 
   updateMeta();
 

@@ -67,7 +67,7 @@
 		integrity="{{ $bundleCSS.Data.Integrity }}">
 
 	{{/* Inlined JS to avoid render-blocking request. This must run before paint for dark mode */}}
-	{{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate "js/appearance.js" . | resources.Minify }}
+	{{ $jsAppearance := resources.Get "js/appearance.js" | resources.Minify }}
   <script>{{ $jsAppearance.Content | safeJS }}</script>
 
 	{{/* JS deferred */}}
