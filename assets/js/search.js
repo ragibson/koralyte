@@ -6,6 +6,8 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
   const dialog = document.getElementById("search-wrapper");
   const input = document.getElementById("search-query");
   const output = document.getElementById("search-results");
+  if (!dialog || !hideButton || !input || !output) return;
+
   let first;
   let last;
   let indexing = false;
@@ -21,10 +23,10 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
   });
   document.addEventListener("keydown", function (event) {
     // Forward slash to open search
-    if (event.key == "/") {
+    if (event.key === "/") {
       const active = document.activeElement;
-      const tag = active.tagName;
-      const isInputField = tag === "INPUT" || tag === "TEXTAREA" || active.isContentEditable;
+      const tag = active?.tagName;
+      const isInputField = tag === "INPUT" || tag === "TEXTAREA" || active?.isContentEditable;
 
       if (!dialog.open && !isInputField) {
         event.preventDefault();
@@ -33,12 +35,12 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
 
     // Down arrow to move down results list
-    if (event.key == "ArrowDown") {
+    if (event.key === "ArrowDown") {
       if (dialog.open && hasResults) {
         event.preventDefault();
-        if (document.activeElement == input) {
+        if (document.activeElement === input) {
           first.focus();
-        } else if (document.activeElement == last) {
+        } else if (document.activeElement === last) {
           last.focus();
         } else if (output.contains(document.activeElement)) {
           document.activeElement.parentElement.nextElementSibling.firstElementChild.focus();
@@ -47,12 +49,12 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
 
     // Up arrow to move up results list
-    if (event.key == "ArrowUp") {
+    if (event.key === "ArrowUp") {
       if (dialog.open && hasResults) {
         event.preventDefault();
-        if (document.activeElement == input) {
+        if (document.activeElement === input) {
           input.focus();
-        } else if (document.activeElement == first) {
+        } else if (document.activeElement === first) {
           input.focus();
         } else if (output.contains(document.activeElement)) {
           document.activeElement.parentElement.previousElementSibling.firstElementChild.focus();
@@ -61,10 +63,10 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
 
     // Enter to get to results
-    if (event.key == "Enter") {
+    if (event.key === "Enter") {
       if (dialog.open && hasResults) {
         event.preventDefault();
-        if (document.activeElement == input) {
+        if (document.activeElement === input) {
           first.focus();
         } else {
           document.activeElement.click();
@@ -99,7 +101,6 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
         shouldSort: true,
         ignoreLocation: true,
         threshold: 0.0,
-        includeMatches: true,
         keys: [
           { name: "title", weight: 0.8 },
           { name: "section", weight: 0.2 },
@@ -133,25 +134,29 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     if (results.length > 0) {
       results.forEach(function ({ item }) {
         const externalUrl = item.externalUrl ? escapeHTML(item.externalUrl) : "";
+        const meta = [item.section, item.date]
+          .filter(Boolean)
+          .map(escapeHTML)
+          .join('<span class="px-2 text-primary-500">&middot;</span>');
         const title = externalUrl
           ? escapeHTML(item.title) +
-            '<span class="text-xs ml-2 align-center cursor-default text-neutral-400 dark:text-neutral-500">' +
+            '<span class="text-xs ml-2 align-middle cursor-default text-neutral-400 dark:text-neutral-500">' +
             externalUrl +
             "</span>"
           : escapeHTML(item.title);
         const linkconfig = externalUrl
-          ? 'target="_blank" rel="noopener" href="' + externalUrl + '"'
+          ? 'target="_blank" rel="noopener noreferrer" href="' + externalUrl + '"'
           : 'href="' + escapeHTML(item.permalink) + '"';
         resultsHTML =
           resultsHTML +
           `<li class="mb-2">
           <a class="flex items-center px-3 py-2 rounded-md appearance-none bg-neutral-100 dark:bg-neutral-700 focus:bg-primary-100 hover:bg-primary-100 dark:hover:bg-primary-900 dark:focus:bg-primary-900 focus:outline-dotted focus:outline-transparent focus:outline-2" 
-          ${linkconfig} tabindex="0">
+          ${linkconfig}>
             <div class="grow">
               <div class="-mb-1 text-lg font-bold">
                 ${title}
               </div>
-              <div class="text-sm text-neutral-500 dark:text-neutral-400">${escapeHTML(item.section)}<span class="px-2 text-primary-500">&middot;</span>${escapeHTML(item.date || "")}</div>
+              <div class="text-sm text-neutral-500 dark:text-neutral-400">${meta}</div>
               <div class="text-sm italic">${escapeHTML(item.summary || "")}</div>
             </div>
             <div class="ml-2 text-neutral-500">&rarr;</div>
