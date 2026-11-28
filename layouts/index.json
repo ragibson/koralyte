@@ -1,24 +1,27 @@
 {{- $index := slice -}}
-{{ $pages := site.Pages }}
-{{ range site.Home.Translations }}
-{{ $pages = $pages | lang.Merge .Site.Pages }}
-{{ end }}
+{{- $pages := site.Pages -}}
+{{- range site.Home.Translations -}}
+	{{- $pages = $pages | lang.Merge .Site.Pages -}}
+{{- end -}}
 {{- range $pages -}}
-  {{- if not .Params.excludeFromSearch -}}
-    {{- $section := site.GetPage "section" .Section -}}
-    {{- $entry := dict
-      "title" (.Title | emojify | safeJS)
-      "section" ($section.Title | emojify | safeJS)
-      "summary" (.Summary | plainify | htmlUnescape | safeJS)
-      "content" (.Plain | safeJS)
-      "permalink" .RelPermalink
-      "externalUrl" .Params.externalUrl
-      "type" .Type
-    -}}
-    {{- if .Date -}}
-      {{- $entry = merge $entry (dict "date" (.Date | time.Format (site.Language.Params.dateFormat | default ":date_long"))) -}}
-    {{- end -}}
-    {{- $index = $index | append $entry -}}
-  {{- end -}}
+	{{- if not .Params.excludeFromSearch -}}
+		{{- $sectionTitle := "" -}}
+		{{- with site.GetPage "section" .Section -}}
+			{{- $sectionTitle = .Title | emojify -}}
+		{{- end -}}
+		{{- $entry := dict
+			"title" (.Title | emojify)
+			"section" $sectionTitle
+			"summary" (.Summary | plainify | htmlUnescape)
+			"content" .Plain
+			"permalink" .RelPermalink
+			"externalUrl" .Params.externalUrl
+			"type" .Type
+		-}}
+		{{- if not .Date.IsZero -}}
+			{{- $entry = merge $entry (dict "date" (partial "functions/date.html" .Date)) -}}
+		{{- end -}}
+		{{- $index = $index | append $entry -}}
+	{{- end -}}
 {{- end -}}
 {{- $index | jsonify -}}
