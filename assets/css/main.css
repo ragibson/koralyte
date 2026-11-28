@@ -341,6 +341,13 @@
     --tw-prose-pre-bg: var(--color-neutral-50);
     --tw-prose-th-borders: var(--color-neutral-500);
     --tw-prose-td-borders: var(--color-neutral-300);
+    --prose-link-decoration: var(--color-primary-300);
+    --prose-link-accent: var(--color-primary-600);
+    --prose-kbd-color: var(--tw-prose-kbd);
+    --prose-kbd-bg: var(--color-neutral-200);
+    --prose-mark-bg: var(--color-primary-600);
+    --prose-inline-code-bg: transparent;
+    --prose-hr-border: var(--color-neutral-300);
   }
 
   .prose-invert,
@@ -360,15 +367,22 @@
     --tw-prose-pre-bg: var(--color-neutral-700);
     --tw-prose-th-borders: var(--color-neutral-500);
     --tw-prose-td-borders: var(--color-neutral-700);
+    --prose-link-decoration: var(--color-neutral-600);
+    --prose-link-accent: var(--color-primary-400);
+    --prose-kbd-color: var(--color-neutral-200);
+    --prose-kbd-bg: var(--color-neutral-700);
+    --prose-mark-bg: var(--color-primary-400);
+    --prose-inline-code-bg: color-mix(in srgb, var(--color-neutral-900) 70%, transparent);
+    --prose-hr-border: var(--color-neutral-500);
   }
 
   .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     text-decoration: none;
-    text-decoration-color: var(--color-primary-300);
+    text-decoration-color: var(--prose-link-decoration);
     font-weight: 500;
 
     &:hover {
-      color: var(--color-primary-600);
+      color: var(--prose-link-accent);
       text-decoration: none;
       border-radius: 0.09rem;
     }
@@ -378,7 +392,7 @@
     text-decoration-line: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 4px;
-    text-decoration-color: var(--color-primary-600);
+    text-decoration-color: var(--prose-link-accent);
   }
 
   .prose :where(a code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
@@ -386,11 +400,12 @@
   }
 
   .prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    border: 0.8px solid var(--color-neutral-300);
+    border: 0.8px solid var(--prose-hr-border);
   }
 
   .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    background-color: var(--color-neutral-200);
+    color: var(--prose-kbd-color);
+    background-color: var(--prose-kbd-bg);
     padding: 0.1rem 0.4rem;
     border-radius: 0.25rem;
     font-size: 0.9rem;
@@ -399,7 +414,7 @@
 
   .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     color: var(--color-neutral-800);
-    background-color: var(--color-primary-600);
+    background-color: var(--prose-mark-bg);
     padding: 0.1rem 0.2rem;
     border-radius: 0.25rem;
   }
@@ -428,38 +443,7 @@
     display: none;
   }
 
-  .prose-invert :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-  .dark .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    text-decoration-color: var(--color-neutral-600);
-
-    &:hover {
-      color: var(--color-primary-400);
-    }
-  }
-
-  .prose-invert :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-  .dark .prose :where(a.active, p.active):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    text-decoration-color: var(--color-primary-400);
-  }
-
-  .prose-invert :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-  .dark .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    color: var(--color-neutral-200);
-    background-color: var(--color-neutral-700);
-  }
-
-  .prose-invert :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-  .dark .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    background-color: var(--color-primary-400);
-  }
-
-  .prose-invert :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-  .dark .prose :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    background-color: color-mix(in srgb, var(--color-neutral-900) 70%, transparent);
-  }
-
-  .prose-invert :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)),
-  .dark .prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    border: 0.8px solid var(--color-neutral-500);
+  .prose :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background-color: var(--prose-inline-code-bg);
   }
 }
