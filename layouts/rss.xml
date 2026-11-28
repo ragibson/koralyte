@@ -11,7 +11,7 @@
 	{{- $pages = $pages | first $limit -}}
 {{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
 	<channel>
 		<title>{{ if eq .Title site.Title }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ site.Title }}{{ end }}</title>
 		<link>{{ .Permalink }}</link>
@@ -39,13 +39,8 @@
 				{{ with site.Params.Author.email }}<author>{{ . }}{{ with site.Params.Author.name }} ({{ . }}){{ end }}</author>{{ end }}
 				<guid>{{ .Permalink }}</guid>
 				<description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
-				{{ range (where site.RegularPages ".RelPermalink" .RelPermalink | first 1) }}
-					{{- $images := .Resources.ByType "image" -}}
-					{{- $featured := $images.GetMatch "*feature*" -}}
-					{{- if not $featured }}{{ $featured = $images.GetMatch "{*cover*,*thumbnail*}" }}{{ end -}}
-					{{- with $featured -}}
-						<media:content xmlns:media="http://search.yahoo.com/mrss/" url="{{ $featured.Permalink }}" />
-					{{- end -}}
+				{{ with partial "helpers/featured-image.html" . }}
+					<media:content url="{{ .Permalink }}" />
 				{{ end }}
 			</item>
 		{{ end }}

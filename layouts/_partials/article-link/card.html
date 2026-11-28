@@ -3,7 +3,7 @@
 {{ if eq $thumbnailAspectRatio "" }}{{ $thumbnailAspectRatio = "1.5" }}{{ end }}
 {{ $page := .page }}
 {{ $lazy := .lazy }}
-{{ $featuredURL := partial "helpers/featured-image.html" $page }}
+{{ $featuredURL := partial "helpers/featured-image-url.html" $page }}
 
 <article
 	class="{{ if $lazy }}article-link--related{{ else }}article-link--card{{ end }} relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">

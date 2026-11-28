@@ -1,16 +1,14 @@
-{{/* Returns the featured image URL for a page, or empty string if none.
+{{/* Returns the featured image resource for a page, or empty string if none.
   Called with the page context (.) or a dict with a "page" key.
-  Respects .Params.hideFeatureImage and $disableImageOptimization.
+  Respects .Params.hideFeatureImage.
 */}}
 {{ $page := . }}
 {{ if reflect.IsMap . }}
 	{{ $page = .page }}
 {{ end }}
-{{ $disableImageOptimization := site.Params.disableImageOptimization }}
-{{ $featuredURL := "" }}
+{{ $featured := "" }}
 
 {{ if not $page.Params.hideFeatureImage }}
-	{{ $featured := "" }}
 	{{ with $page.Params.featureimage }}
 		{{ if partial "functions/is-external.html" . }}
 			{{ $featured = resources.GetRemote . }}
@@ -27,14 +25,6 @@
 			{{ if not $featured }}{{ $featured = $images.GetMatch . }}{{ end }}
 		{{ end }}
 	{{ end }}
-	{{ with $featured }}
-		{{ $featuredURL = .RelPermalink }}
-		{{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-			{{ with try (.Resize "600x") }}
-				{{ with .Value }}{{ $featuredURL = .RelPermalink }}{{ end }}
-			{{ end }}
-		{{ end }}
-	{{ end }}
 {{ end }}
 
-{{ return $featuredURL }}
+{{ return $featured }}

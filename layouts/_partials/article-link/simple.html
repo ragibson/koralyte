@@ -10,7 +10,7 @@
 	{{ $cardContentClasses = "mt-3 md:mt-0" }}
 {{ end }}
 
-{{ $featuredURL := partial "helpers/featured-image.html" . }}
+{{ $featuredURL := partial "helpers/featured-image-url.html" . }}
 
 <article class="article-link--simple {{ $cardClasses }}">
 	{{ with $featuredURL }}

@@ -1,0 +1,10 @@
+{{ $featuredURL := "" }}
+{{ with partial "helpers/featured-image.html" . }}
+	{{ $featuredURL = .RelPermalink }}
+	{{ if not (or site.Params.disableImageOptimization (eq .MediaType.SubType "svg")) }}
+		{{ with try (.Resize "600x") }}
+			{{ with .Value }}{{ $featuredURL = .RelPermalink }}{{ end }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+{{ return $featuredURL }}
