@@ -9,6 +9,11 @@
   const ACTIVE_CLASS = "active";
   let isJumpingToAnchor = false;
 
+  function getAnchorScrollTop(anchor) {
+    const scrollMargin = parseFloat(getComputedStyle(anchor).scrollMarginTop);
+    return anchor.getBoundingClientRect().top + window.scrollY - scrollMargin;
+  }
+
   function getActiveAnchorId(anchors, offsetRatio) {
     // hash fallback for pages that are so short they never scroll
     const canScroll = document.documentElement.scrollHeight > window.innerHeight + 1;
@@ -28,7 +33,7 @@
       for (let i = 0; i < anchors.length; i++) {
         const anchor = anchors[i];
         if (!tocIds.has(anchor.id)) continue;
-        const top = anchor.getBoundingClientRect().top + window.scrollY;
+        const top = getAnchorScrollTop(anchor);
         if (Math.abs(window.scrollY - top) < 100) {
           return anchor.id;
         }
@@ -36,7 +41,7 @@
     }
 
     for (let i = anchors.length - 1; i >= 0; i--) {
-      const top = anchors[i].getBoundingClientRect().top + window.scrollY;
+      const top = getAnchorScrollTop(anchors[i]);
       if (top <= threshold && tocIds.has(anchors[i].id)) {
         return anchors[i].id;
       }

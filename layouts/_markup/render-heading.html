@@ -7,8 +7,7 @@
 		{{ .Page.Store.SetInMap "mathHeadingAnchors" .Anchor $anchor }}
 	{{ end }}
 {{ end }}
-<h{{ .Level }} class="relative group">{{ .Text | safeHTML }}
-	<span id="{{ $anchor }}" class="heading-anchor-target"></span>
+<h{{ .Level }} id="{{ $anchor }}" class="relative group heading-anchor-target">{{ .Text | safeHTML }}
 	{{ $showHeadingAnchors := partial "functions/page-param.html" (dict "page" .Page "section" "article" "key" "showHeadingAnchors") }}
 	{{ if $showHeadingAnchors }}
 		<span
