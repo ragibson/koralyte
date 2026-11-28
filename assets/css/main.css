@@ -254,16 +254,9 @@
     z-index: 100;
   }
 
-  /* Prevent body scroll when mobile menu is open */
-  body:has(#mobile-menu-toggle:checked) {
+  body:has(#mobile-menu:popover-open),
+  body:has(#search-wrapper[open]) {
     overflow: hidden;
-  }
-
-  /* Reset body position for desktop after it was modified on mobile */
-  @media (min-width: 48rem) {
-    body:has(#mobile-menu-toggle:checked) {
-      overflow: visible;
-    }
   }
 
   .nested-menu {

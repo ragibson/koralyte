@@ -3,68 +3,38 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
 (function () {
   let fuse;
   const hideButton = document.getElementById("close-search-button");
-  const wrapper = document.getElementById("search-wrapper");
-  const modal = document.getElementById("search-modal");
+  const dialog = document.getElementById("search-wrapper");
   const input = document.getElementById("search-query");
   const output = document.getElementById("search-results");
   let first;
   let last;
-  let searchVisible = false;
   let indexing = false;
   let hasResults = false;
-  let previouslyFocused = null;
 
   // Listen for events
   document.querySelectorAll("[data-search-toggle]").forEach((button) => {
     button.addEventListener("click", displaySearch);
   });
-  hideButton.addEventListener("click", hideSearch);
-  wrapper.addEventListener("click", hideSearch);
-  modal.addEventListener("click", function (event) {
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    return false;
+  hideButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
   });
   document.addEventListener("keydown", function (event) {
-    // Forward slash to open search wrapper
+    // Forward slash to open search
     if (event.key == "/") {
       const active = document.activeElement;
       const tag = active.tagName;
       const isInputField = tag === "INPUT" || tag === "TEXTAREA" || active.isContentEditable;
 
-      if (!searchVisible && !isInputField) {
+      if (!dialog.open && !isInputField) {
         event.preventDefault();
         displaySearch();
       }
     }
 
-    // Esc to close search wrapper
-    if (event.key == "Escape") {
-      hideSearch();
-    }
-
-    // Keep keyboard focus inside the open modal.
-    if (event.key == "Tab" && searchVisible) {
-      const focusable = modal.querySelectorAll('a[href], button, input, [tabindex="0"]');
-      if (focusable.length > 0) {
-        const firstFocusable = focusable[0];
-        const lastFocusable = focusable[focusable.length - 1];
-        if (!modal.contains(document.activeElement)) {
-          event.preventDefault();
-          firstFocusable.focus();
-        } else if (event.shiftKey && document.activeElement == firstFocusable) {
-          event.preventDefault();
-          lastFocusable.focus();
-        } else if (!event.shiftKey && document.activeElement == lastFocusable) {
-          event.preventDefault();
-          firstFocusable.focus();
-        }
-      }
-    }
-
     // Down arrow to move down results list
     if (event.key == "ArrowDown") {
-      if (searchVisible && hasResults) {
+      if (dialog.open && hasResults) {
         event.preventDefault();
         if (document.activeElement == input) {
           first.focus();
@@ -78,7 +48,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
 
     // Up arrow to move up results list
     if (event.key == "ArrowUp") {
-      if (searchVisible && hasResults) {
+      if (dialog.open && hasResults) {
         event.preventDefault();
         if (document.activeElement == input) {
           input.focus();
@@ -92,7 +62,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
 
     // Enter to get to results
     if (event.key == "Enter") {
-      if (searchVisible && hasResults) {
+      if (dialog.open && hasResults) {
         event.preventDefault();
         if (document.activeElement == input) {
           first.focus();
@@ -107,30 +77,12 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
 
   function displaySearch() {
     buildIndex();
-    if (!searchVisible) {
-      previouslyFocused = document.activeElement;
-      document.body.style.overflow = "hidden";
-      wrapper.style.visibility = "visible";
-      input.focus();
-      searchVisible = true;
-    }
-  }
+    if (dialog.open) return;
 
-  function hideSearch() {
-    if (searchVisible) {
-      document.body.style.overflow = "visible";
-      wrapper.style.visibility = "hidden";
-      input.value = "";
-      output.innerHTML = "";
-      hasResults = false;
-      if (previouslyFocused && typeof previouslyFocused.focus === "function" && document.contains(previouslyFocused)) {
-        previouslyFocused.focus();
-      } else if (document.activeElement) {
-        document.activeElement.blur();
-      }
-      previouslyFocused = null;
-      searchVisible = false;
-    }
+    input.value = "";
+    output.innerHTML = "";
+    hasResults = false;
+    dialog.showModal();
   }
 
   async function buildIndex() {
@@ -138,7 +90,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
 
     indexing = true;
     try {
-      const baseURL = wrapper.getAttribute("data-url").replace(/\/?$/, "/");
+      const baseURL = dialog.getAttribute("data-url").replace(/\/?$/, "/");
       const response = await fetch(baseURL + "index.json");
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
@@ -163,7 +115,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
       indexing = false;
     }
 
-    if (searchVisible && input.value) executeQuery(input.value);
+    if (dialog.open && input.value) executeQuery(input.value);
   }
 
   function escapeHTML(value) {

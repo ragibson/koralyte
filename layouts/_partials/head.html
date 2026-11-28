@@ -88,7 +88,7 @@
 		{{ $jsResources = $jsResources | append (resources.Get "js/code.js") }}
 	{{ end }}
 
-	{{ $jsResources = $jsResources | append (resources.Get "js/menu-a11y.js") }}
+	{{ $jsResources = $jsResources | append (resources.Get "js/header-menu.js") }}
 	{{ $jsResources = $jsResources | append (resources.Get "js/print-support.js") }}
 	{{ $jsResources = $jsResources | append (resources.Get "js/email.js") }}
 	{{ if $jsResources }}
