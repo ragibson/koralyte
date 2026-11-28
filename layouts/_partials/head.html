@@ -128,7 +128,7 @@
 
 	{{/* Analytics */}}
 	{{ if hugo.IsProduction }}
-		{{ partialCached "analytics/main.html" . "analytics" }}
+		{{ partialCached "google_analytics.html" . "analytics" }}
 	{{ end }}
 
 	{{/* Extend head */}}
