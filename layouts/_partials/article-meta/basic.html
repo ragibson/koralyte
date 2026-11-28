@@ -1,10 +1,5 @@
-{{/* context can be a page or a dict with "context" and optional "scope" keys */}}
-{{ $page := . }}
-{{ $scope := "" }}
-{{ if reflect.IsMap . }}
-	{{ $page = .context }}
-	{{ with .scope }}{{ $scope = . }}{{ end }}
-{{ end }}
+{{ $page := .context }}
+{{ $scope := .scope | default "" }}
 
 {{ with $page }}
 	<div class="flex flex-row flex-wrap items-center">
