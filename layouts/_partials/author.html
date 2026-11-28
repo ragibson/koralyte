@@ -4,7 +4,7 @@
 			class="!mt-0 !mb-0 h-24 w-24 rounded-full me-4"
 			width="96"
 			height="96"
-			alt="{{ site.Params.Author.name | default "Author" }}"
+			alt="{{ site.Params.Author.name | default (i18n "author.byline_title") }}"
 			src="{{ .src }}"
 			data-zoom-src="{{ .zoom }}">
 	{{ end }}

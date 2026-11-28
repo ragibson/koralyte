@@ -8,7 +8,7 @@
 				class="mb-2 h-36 w-36 rounded-full"
 				width="144"
 				height="144"
-				alt="{{ site.Params.Author.name | default `Author` }}"
+				alt="{{ site.Params.Author.name | default (i18n "author.byline_title") }}"
 				loading="eager"
 				fetchpriority="high"
 				src="{{ .src }}"
