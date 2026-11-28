@@ -13,10 +13,8 @@
 
 {{ if gt .Pages 0 }}
 	<section class="space-y-10 w-full">
-		{{ range (.Paginate (.Pages.GroupByDate "2006")).PageGroups }}
-			{{ range .Pages }}
-				{{ partial "article-link/simple.html" . }}
-			{{ end }}
+		{{ range (.Paginate .Pages).Pages }}
+			{{ partial "article-link/simple.html" . }}
 		{{ end }}
 	</section>
 {{ else }}
