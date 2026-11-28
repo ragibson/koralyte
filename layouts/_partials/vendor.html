@@ -16,7 +16,7 @@
 {{/* Katex */}}
 {{ if .Page.HasShortcode "katex" }}
 	{{ $katexCSS := resources.Get "lib/katex/katex.min.css" }}
-	{{ $katexCSS := $katexCSS | resources.Fingerprint site.Params.fingerprintAlgorithm }}
+	{{ $katexCSS = $katexCSS | resources.Fingerprint site.Params.fingerprintAlgorithm }}
 	<link
 		rel="stylesheet"
 		href="{{ $katexCSS.RelPermalink }}"
@@ -29,8 +29,5 @@
 		src="{{ $katexJS.RelPermalink }}"
 		integrity="{{ $katexJS.Data.Integrity }}"
 		id="katex-render"></script>
-	{{ $katexFonts := resources.Match "lib/katex/fonts/*" }}
-	{{ range $katexFonts }}
-		<!-- {{ .RelPermalink }} -->
-	{{ end }}
+	{{ range resources.Match "lib/katex/fonts/*" }}{{ $_ := .Publish }}{{ end }}
 {{ end }}
