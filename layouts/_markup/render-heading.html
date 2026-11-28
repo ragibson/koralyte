@@ -1,6 +1,6 @@
 {{ $anchor := .Anchor }}
 {{/* KaTeX changes heading text during rendering, so we need to fix Hugo's anchors. */}}
-{{ if in .Text `\(` }}
+{{ if and (in .Text `\(`) .Position.Filename }}
 	{{ $source := index (split (readFile .Position.Filename) "\n") (sub .Position.LineNumber 1) }}
 	{{ if not (findRE `\{[^{}]*(?:#|\bid\s*=)[^{}]*\}` $source) }}
 		{{/* Recompute anchor from rendered plain text and save mapping for the TOC. */}}

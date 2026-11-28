@@ -13,14 +13,14 @@
 	{{- $figureClass := .Get "figureClass" }}
 	{{- $target := .Get "target" | default "_blank" }}
 	{{- $nozoom := .Get "nozoom" | default false }}
-	{{- $p := $url.String }}
-	{{- $src := $p }}
+	{{- $path := strings.TrimPrefix "./" $url.Path }}
+	{{- $src := $url.String }}
 	{{- $srcset := "" }}
 	{{- $width := 0 }}
 	{{- $height := 0 }}
 	{{- $zoomSrc := "" }}
 	{{- if not $url.IsAbs }}
-		{{- with or ($.Page.Resources.Get $p) (resources.Get $p) }}
+		{{- with or ($.Page.Resources.Get $path) (resources.Get $path) }}
 			{{- $src = .RelPermalink }}
 			{{- if ne .MediaType.SubType "svg" }}
 				{{- $width = .Width }}
@@ -28,14 +28,25 @@
 			{{- end }}
 			{{- if and $width (not $disableImageOptimization) }}
 				{{- $zoomSrc = $src }}
-				{{- $src = (.Resize "800x").RelPermalink }}
-				{{- $srcset = printf "%s 800w, %s 1280w" $src (.Resize "1280x").RelPermalink }}
+				{{- $variants := slice -}}
+				{{- if gt $width 800 }}
+					{{- $small := .Resize "800x" }}
+					{{- $src = $small.RelPermalink }}
+					{{- $variants = $variants | append (printf "%s 800w" $small.RelPermalink) }}
+				{{- end }}
+				{{- if gt $width 1280 }}
+					{{- $large := .Resize "1280x" }}
+					{{- $variants = $variants | append (printf "%s 1280w" $large.RelPermalink) }}
+				{{- else if $variants }}
+					{{- $variants = $variants | append (printf "%s %dw" $zoomSrc $width) }}
+				{{- end }}
+				{{- $srcset = delimit $variants ", " }}
 			{{- end }}
 		{{- end }}
 	{{- end -}}
 
 	<figure{{ with $figureClass }} class="{{ . }}"{{ end }}>
-		{{- with $href }}<a href="{{ . }}" {{ with $target }}target="{{ . }}"{{ end }} class="inline-block">{{ end -}}
+		{{- with $href }}<a href="{{ . }}"{{ with $target }} target="{{ . }}"{{ if eq . "_blank" }} rel="noopener noreferrer"{{ end }}{{ end }} class="inline-block">{{ end -}}
 		<img
 			class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
 			src="{{ $src }}"
@@ -47,7 +58,6 @@
 				height="{{ $height }}"
 			{{- end }}
 			{{- with $srcset }}
-				fetchpriority="auto"
 				srcset="{{ . }}"
 				sizes="(min-width: 768px) 50vw, 65vw"
 				data-zoom-src="{{ $zoomSrc }}"
