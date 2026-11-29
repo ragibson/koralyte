@@ -1,0 +1,2 @@
+{{ $enabled := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showDateUpdated") }}
+{{ return (and $enabled (gt (.Lastmod | time.Format "2006") 1) (ne (partial "functions/date.html" .Date) (partial "functions/date.html" .Lastmod))) }}

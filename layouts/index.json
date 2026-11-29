@@ -21,6 +21,9 @@
 		{{- if not .Date.IsZero -}}
 			{{- $entry = merge $entry (dict "date" (partial "functions/date.html" .Date)) -}}
 		{{- end -}}
+		{{- if partial "functions/show-date-updated.html" . -}}
+			{{- $entry = merge $entry (dict "dateUpdated" (i18n "article.date_updated" (dict "Date" (partial "functions/date.html" .Lastmod)))) -}}
+		{{- end -}}
 		{{- $index = $index | append $entry -}}
 	{{- end -}}
 {{- end -}}

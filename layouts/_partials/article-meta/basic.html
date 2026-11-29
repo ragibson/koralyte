@@ -8,14 +8,7 @@
 		{{ if $showDate }}
 			{{ $parts = $parts | append (partial "meta/date.html" (dict "date" .Date "key" "article.date")) }}
 		{{ end }}
-		{{ $showDateUpdated := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showDateUpdated") }}
-		{{ if and $showDateUpdated (ne (partial
-			"functions/date.html" .Date
-		)
-			(partial "functions/date.html" .Lastmod)
-		)
-			(gt (.Lastmod | time.Format "2006") 1)
-		}}
+		{{ if partial "functions/show-date-updated.html" . }}
 			{{ $parts = $parts | append (partial "meta/date.html" (dict "date" .Lastmod "key" "article.date_updated")) }}
 		{{ end }}
 		{{ $showReadingTime := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showReadingTime") }}

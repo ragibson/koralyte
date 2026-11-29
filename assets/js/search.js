@@ -134,7 +134,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     if (results.length > 0) {
       results.forEach(function ({ item }) {
         const externalUrl = item.externalUrl ? escapeHTML(item.externalUrl) : "";
-        const meta = [item.section, item.date]
+        const meta = [item.section, item.date, item.dateUpdated]
           .filter(Boolean)
           .map(escapeHTML)
           .join('<span class="px-2 text-primary-500">&middot;</span>');
