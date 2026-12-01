@@ -1,16 +1,7 @@
 # Koralyte
 
 An elegant, minimalist Hugo theme for creating clean websites and blogs. It is designed to be simple and have a strong
-focus on clean code and maintainability.
-
-This theme was visually inspired by the Blowfish Hugo theme (which is itself a fork of Congo), but Koralyte's repository
-is >200x smaller on disk and generates smaller, faster pages. We credit both upstream themes in [LICENSE](LICENSE).
-
-I migrated away from Blowfish after frequently experiencing broken features, declining code quality from AI rewrites
-that greatly weakened my trust in the project, a repository
-[bloated by lacking content practices](https://ryanagibson.com/posts/shrink-git-repo/), and its license
-[replacing Congo's copyright notice with its own](https://github.com/nunocoracao/blowfish/commit/10bf07a7b7a5c9cac9e7246de179b9edc46ae4e6),
-despite the MIT license requiring the original notice to be preserved.
+focus on clean code, maintainability, and alignment with best practices.
 
 This theme powers my personal website: <https://ryanagibson.com/>.
 
@@ -72,3 +63,19 @@ See [docs/configuration.md](docs/configuration.md) for details on using the them
 
 The repository contains everything needed to build the theme. If you need to rebuild CSS or work on the theme itself,
 see [docs/maintaining.md](docs/maintaining.md).
+
+## Background
+
+This theme was visually inspired by the Blowfish Hugo theme (which is itself a fork of Congo), but Koralyte's repository
+is >200x smaller on disk and generates smaller, faster pages.
+
+I migrated away from Blowfish after frequently experiencing broken features, declining code quality from AI rewrites
+that greatly weakened my trust in the project, a repository
+[bloated by lacking content practices](https://ryanagibson.com/posts/shrink-git-repo/), and its license
+[replacing Congo's copyright notice with its own](https://github.com/nunocoracao/blowfish/commit/10bf07a7b7a5c9cac9e7246de179b9edc46ae4e6),
+despite the MIT license requiring the original notice to be preserved.
+
+Both upstream themes are credited in [LICENSE](LICENSE). Based on a code provenance calculation in November 2026:
+
+- ~5% of the codebase is from Blowfish
+- ~3% of the codebase is from Congo
