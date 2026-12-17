@@ -21,7 +21,7 @@ See [docs/shortcodes.md](docs/shortcodes.md) for a list of available shortcodes.
 
 ## Requirements
 
-- Hugo Extended v0.158.0+
+- Hugo Extended v0.160.0+
 - Node.js 22+ (only if you need to rebuild CSS)
 - pnpm 11+ (only if you need to rebuild CSS)
 
