@@ -7,7 +7,7 @@
   "engines": {
     "node": ">=22",
     "npm": "please-use-pnpm",
-    "pnpm": ">=11"
+    "pnpm": ">=12.26"
   },
   "scripts": {
     "postinstall": "node scripts/vendor-copy.js",

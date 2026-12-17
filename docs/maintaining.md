@@ -4,8 +4,11 @@
 
 - Hugo Extended v0.169.0+
 - Node.js 22+
-- pnpm 11+
+- pnpm 12.26+ (pinned to 12.29.0 via `packageManager` in `package.json`)
 - Go 1.26+
+
+I currently have `pnpm-workspace.yaml` set to pull dependencies for Linux, macOS, and Windows, but you can drop the
+`supportedArchitectures.resolve` setting if you wish to use more exotic platforms.
 
 ## Rebuild process
 
