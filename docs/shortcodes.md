@@ -75,6 +75,8 @@ A lightweight YouTube embed that is significantly faster than the official `<ifr
 
 A collapsible `<details>` element. The `title` parameter sets the summary Markdown text (defaults to "Click to expand").
 
+These get automatically expanded if the user tries to print the page in their browser.
+
 ```hugo
 {{< details title="Click to see details" >}}
 Here is some **Markdown** content.

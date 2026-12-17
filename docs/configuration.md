@@ -16,6 +16,9 @@ and `menus` shallowly by default. For other categories, you would have to explic
   _merge = "shallow"
 ```
 
+You can actually set `_merge` at the root of the configuration to apply to all categories, but Hugo's documentation
+warns that this is insecure.
+
 ## Root-level site settings
 
 Copy these directly into your site configuration. Hugo will not use them by default.
