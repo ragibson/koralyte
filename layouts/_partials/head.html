@@ -15,7 +15,7 @@
 	{{ end }}
 
 	{{/* Metadata */}}
-	{{ with (.Params.Summary | default .Description) | default site.Params.description }}
+	{{ with (.RawSummary | default .Description) | default site.Params.description }}
 		<meta name="description" content="{{ . }}">
 	{{ end }}
 	{{ with .Params.Tags | default site.Params.keywords }}

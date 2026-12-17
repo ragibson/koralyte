@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Hugo Extended v0.160.0+
+- Hugo Extended v0.169.0+
 - Node.js 22+
 - pnpm 11+
 - Go 1.26+
