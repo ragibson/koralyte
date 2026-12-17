@@ -2,7 +2,7 @@
   "name": "koralyte",
   "version": "1.4.4",
   "description": "Koralyte - an elegant, minimalist Hugo theme for creating clean websites and blogs.",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22",
     "npm": "please-use-pnpm",
@@ -40,7 +40,7 @@
     "katex": "^0.19.1",
     "lite-youtube-embed": "^0.4.0",
     "medium-zoom": "^1.1.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "vendor": [
