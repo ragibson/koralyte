@@ -87,6 +87,12 @@
     }
   }
 
+  /* Show finger cursor on all buttons rather than browser default */
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
   /* Fix long inline code sections breaking out of article on mobile */
   code {
     overflow-wrap: anywhere;
@@ -187,7 +193,7 @@
 }
 
 .toc ul ul {
-  @apply pl-4;
+  @apply ps-4;
 }
 
 .toc a {
@@ -225,7 +231,7 @@
   margin-bottom: 0;
 }
 
-/* Match the typography plugin’s layer so the theme can override its defaults. */
+/* This is placed in the utilities layer to override tailwindcss/typography rules. */
 @layer utilities {
   .prose {
     --tw-prose-body: var(--color-slate-700);
@@ -251,6 +257,7 @@
     --prose-hr-border: var(--color-slate-300);
   }
 
+  /* dark palette for any .prose under .dark */
   .prose-invert,
   .dark .prose {
     --tw-prose-body: var(--color-slate-300);
@@ -276,6 +283,7 @@
     --prose-hr-border: var(--color-slate-500);
   }
 
+  /* remove underlines on links */
   .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     text-decoration: none;
     font-weight: 500;
@@ -297,6 +305,7 @@
     border: 0.8px solid var(--prose-hr-border);
   }
 
+  /* add color fill to keyboard input elements (the plugin leaves the background transparent) */
   .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     color: var(--prose-kbd-color);
     background-color: var(--prose-kbd-bg);
@@ -306,6 +315,7 @@
     font-weight: 600;
   }
 
+  /* add color fill to marked/highlighted elements (missing in plugin) */
   .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     color: var(--color-slate-800);
     background-color: var(--prose-mark-bg);
@@ -313,6 +323,7 @@
     border-radius: 0.25rem;
   }
 
+  /* extra padding around code */
   .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     padding-top: 3px;
     padding-bottom: 3px;
@@ -321,6 +332,7 @@
     border-radius: 0.25rem;
   }
 
+  /* hide backticks in inline code */
   .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
     display: none;
   }
@@ -329,6 +341,7 @@
     display: none;
   }
 
+  /* hide quote marks in block quotes */
   .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
     display: none;
   }
@@ -337,6 +350,7 @@
     display: none;
   }
 
+  /* apply background color to inline code */
   .prose :where(code):not(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     background-color: var(--prose-inline-code-bg);
   }
