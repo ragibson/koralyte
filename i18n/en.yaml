@@ -1,5 +1,5 @@
 article:
-  anchor_label: "Anchor"
+  anchor_label: "Link to this section"
   date: "{{ .Date }}"
   date_updated: "Updated: {{ .Date }}"
   draft: "Draft"
@@ -18,14 +18,16 @@ code:
   copied: "Copied"
 
 error:
-  404_title: "Page Not Found :confused:"
+  404_title: "Page not found"
   404_error: "Error 404"
-  404_description: "It seems that the page you've requested does not exist."
+  404_description: "The page you requested doesn't exist."
 
 footer:
   powered_by: "Powered by {{ .Hugo }} &amp; {{ .Theme }}"
-  dark_appearance: "Dark mode switcher"
-  light_appearance: "Light mode switcher"
+
+header:
+  dark_appearance: "Switch to dark mode"
+  light_appearance: "Switch to light mode"
 
 list:
   no_articles: "There are no articles to list here yet."
@@ -49,4 +51,4 @@ search:
 
 recent:
   heading: "Recent"
-  show_more: "Show More"
+  show_more: "Show more"
