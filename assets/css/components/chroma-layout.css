@@ -18,7 +18,7 @@
 }
 
 .codeblock-title {
-  @apply border-b border-neutral-200 px-4 py-2 dark:border-neutral-800;
+  @apply border-b border-slate-200 px-4 py-2 dark:border-slate-800;
   @apply bg-white dark:bg-[#0d1117];
 }
 
@@ -61,13 +61,13 @@
 }
 
 .copy-button {
-  @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-neutral-200 py-1 font-mono text-sm text-neutral-700 opacity-0 dark:bg-neutral-600 dark:text-neutral-200;
+  @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-slate-200 py-1 font-mono text-sm text-slate-700 opacity-0 dark:bg-slate-600 dark:text-slate-200;
 }
 
 .copy-button:hover,
 .copy-button:focus,
 .copy-button:active {
-  @apply bg-primary-100 dark:bg-primary-600;
+  @apply bg-blue-100 dark:bg-blue-600;
 }
 
 .copy-textarea {

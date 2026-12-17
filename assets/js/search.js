@@ -137,10 +137,10 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
         const meta = [item.section, item.date, item.dateUpdated]
           .filter(Boolean)
           .map(escapeHTML)
-          .join('<span class="px-2 text-primary-500">&middot;</span>');
+          .join('<span class="px-2 text-blue-500">&middot;</span>');
         const title = externalUrl
           ? escapeHTML(item.title) +
-            '<span class="text-xs ml-2 align-middle cursor-default text-neutral-400 dark:text-neutral-500">' +
+            '<span class="text-xs ml-2 align-middle cursor-default text-slate-400 dark:text-slate-500">' +
             externalUrl +
             "</span>"
           : escapeHTML(item.title);
@@ -150,16 +150,16 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
         resultsHTML =
           resultsHTML +
           `<li class="mb-2">
-          <a class="flex items-center px-3 py-2 rounded-md appearance-none bg-neutral-100 dark:bg-neutral-700 focus:bg-primary-100 hover:bg-primary-100 dark:hover:bg-primary-900 dark:focus:bg-primary-900 focus:outline-dotted focus:outline-transparent focus:outline-2" 
+          <a class="flex items-center px-3 py-2 rounded-md appearance-none bg-slate-100 dark:bg-slate-700 focus:bg-blue-100 hover:bg-blue-100 dark:hover:bg-blue-900 dark:focus:bg-blue-900 focus:outline-dotted focus:outline-transparent focus:outline-2" 
           ${linkconfig}>
             <div class="grow">
               <div class="-mb-1 text-lg font-bold">
                 ${title}
               </div>
-              <div class="text-sm text-neutral-500 dark:text-neutral-400">${meta}</div>
+              <div class="text-sm text-slate-500 dark:text-slate-400">${meta}</div>
               <div class="text-sm italic">${escapeHTML(item.summary || "")}</div>
             </div>
-            <div class="ml-2 text-neutral-500">&rarr;</div>
+            <div class="ml-2 text-slate-500">&rarr;</div>
           </a>
         </li>`;
       });

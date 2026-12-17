@@ -12,12 +12,12 @@
 	data-label-light="{{ i18n "header.light_appearance" }}">
 	{{- partial "head.html" . -}}
 
-	<body class="flex flex-col min-h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white{{ if $enableStyledScrollbar }} kl-scrollbar{{ end }}">
+	<body class="flex flex-col min-h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-white text-slate-900 dark:bg-slate-800 dark:text-white{{ if $enableStyledScrollbar }} kl-scrollbar{{ end }}">
 		<div id="the-top" class="absolute flex self-center">
 			<a
-				class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+				class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-blue-200 focus:translate-y-0 dark:bg-slate-600"
 				href="#main-content">
-				<span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+				<span class="font-bold text-blue-600 pe-2 dark:text-blue-400">&darr;</span>
 				{{ i18n "nav.skip_to_main" }}
 			</a>
 		</div>

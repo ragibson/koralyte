@@ -10,54 +10,16 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* Gray */
-  --color-neutral-50: #f8fafc;
-  --color-neutral-100: #f1f5f9;
-  --color-neutral-200: #e2e8f0;
-  --color-neutral-300: #cbd5e1;
-  --color-neutral-400: #94a3b8;
-  --color-neutral-500: #64748b;
-  --color-neutral-600: #475569;
-  --color-neutral-700: #334155;
-  --color-neutral-800: #1e293b;
-  --color-neutral-900: #0f172a;
-
-  /* Blue */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
-
-  /* Cyan */
-  --color-secondary-50: #ecfeff;
-  --color-secondary-100: #cffafe;
-  --color-secondary-200: #a5f3fc;
-  --color-secondary-300: #67e8f9;
-  --color-secondary-400: #22d3ee;
-  --color-secondary-500: #06b6d4;
-  --color-secondary-600: #0891b2;
-  --color-secondary-700: #0e7490;
-  --color-secondary-800: #155e75;
-  --color-secondary-900: #164e63;
-}
-
 @utility kl-border-color {
-  @apply border-neutral-300 dark:border-neutral-700;
+  @apply border-slate-300 dark:border-slate-700;
 }
 
 @utility kl-border-color-hover {
-  @apply hover:border-primary-600 dark:hover:border-primary-400;
+  @apply hover:border-blue-600 dark:hover:border-blue-400;
 }
 
 @utility kl-icon-color-hover {
-  @apply hover:text-primary-600 dark:hover:text-primary-400;
+  @apply hover:text-blue-600 dark:hover:text-blue-400;
 }
 
 /* Extend default width of pages from 65ch to 88ch */
@@ -244,7 +206,7 @@
 }
 
 .toc a {
-  @apply font-normal text-neutral-700 dark:text-neutral-300;
+  @apply font-normal text-slate-700 dark:text-slate-300;
 }
 
 .toc a.active {
@@ -255,7 +217,7 @@
 
 /* Pop-up footnote styling. Kept outside @layer so that the width and edge margins override the prose defaults. */
 .footnote-popup {
-  @apply pointer-events-none absolute z-50 rounded-lg border border-neutral-300 bg-white px-4 py-3 shadow-lg dark:border-neutral-700 dark:bg-neutral-800 print:hidden;
+  @apply pointer-events-none absolute z-50 rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-lg dark:border-slate-700 dark:bg-slate-800 print:hidden;
   width: max-content;
   max-width: min(28rem, calc(100% - 2rem));
   opacity: 0;
@@ -281,52 +243,52 @@
 /* Match the typography plugin’s layer so the theme can override its defaults. */
 @layer utilities {
   .prose {
-    --tw-prose-body: var(--color-neutral-700);
-    --tw-prose-headings: var(--color-neutral-800);
-    --tw-prose-lead: var(--color-neutral-500);
-    --tw-prose-links: var(--color-primary-600);
+    --tw-prose-body: var(--color-slate-700);
+    --tw-prose-headings: var(--color-slate-800);
+    --tw-prose-lead: var(--color-slate-500);
+    --tw-prose-links: var(--color-blue-600);
     --tw-prose-bold: inherit;
-    --tw-prose-counters: var(--color-neutral-800);
-    --tw-prose-bullets: var(--color-neutral-500);
-    --tw-prose-quotes: var(--color-neutral-700);
-    --tw-prose-quote-borders: var(--color-primary-500);
-    --tw-prose-captions: var(--color-neutral-500);
-    --tw-prose-code: var(--color-secondary-700);
-    --tw-prose-pre-code: var(--color-neutral-700);
-    --tw-prose-pre-bg: var(--color-neutral-50);
-    --tw-prose-th-borders: var(--color-neutral-500);
-    --tw-prose-td-borders: var(--color-neutral-300);
-    --prose-link-accent: var(--color-primary-600);
+    --tw-prose-counters: var(--color-slate-800);
+    --tw-prose-bullets: var(--color-slate-500);
+    --tw-prose-quotes: var(--color-slate-700);
+    --tw-prose-quote-borders: var(--color-blue-500);
+    --tw-prose-captions: var(--color-slate-500);
+    --tw-prose-code: var(--color-cyan-700);
+    --tw-prose-pre-code: var(--color-slate-700);
+    --tw-prose-pre-bg: var(--color-slate-50);
+    --tw-prose-th-borders: var(--color-slate-500);
+    --tw-prose-td-borders: var(--color-slate-300);
+    --prose-link-accent: var(--color-blue-600);
     --prose-kbd-color: var(--tw-prose-kbd);
-    --prose-kbd-bg: var(--color-neutral-200);
-    --prose-mark-bg: var(--color-primary-600);
+    --prose-kbd-bg: var(--color-slate-200);
+    --prose-mark-bg: var(--color-blue-600);
     --prose-inline-code-bg: transparent;
-    --prose-hr-border: var(--color-neutral-300);
+    --prose-hr-border: var(--color-slate-300);
   }
 
   .prose-invert,
   .dark .prose {
-    --tw-prose-body: var(--color-neutral-300);
-    --tw-prose-headings: var(--color-neutral-50);
-    --tw-prose-lead: var(--color-neutral-500);
-    --tw-prose-links: var(--color-primary-400);
+    --tw-prose-body: var(--color-slate-300);
+    --tw-prose-headings: var(--color-slate-50);
+    --tw-prose-lead: var(--color-slate-500);
+    --tw-prose-links: var(--color-blue-400);
     --tw-prose-bold: var(--color-white);
-    --tw-prose-counters: var(--color-neutral-400);
-    --tw-prose-bullets: var(--color-neutral-600);
-    --tw-prose-quotes: var(--color-neutral-200);
-    --tw-prose-quote-borders: var(--color-primary-600);
-    --tw-prose-captions: var(--color-neutral-400);
-    --tw-prose-code: var(--color-secondary-400);
-    --tw-prose-pre-code: var(--color-neutral-200);
-    --tw-prose-pre-bg: var(--color-neutral-700);
-    --tw-prose-th-borders: var(--color-neutral-500);
-    --tw-prose-td-borders: var(--color-neutral-700);
-    --prose-link-accent: var(--color-primary-400);
-    --prose-kbd-color: var(--color-neutral-200);
-    --prose-kbd-bg: var(--color-neutral-700);
-    --prose-mark-bg: var(--color-primary-400);
-    --prose-inline-code-bg: color-mix(in srgb, var(--color-neutral-900) 70%, transparent);
-    --prose-hr-border: var(--color-neutral-500);
+    --tw-prose-counters: var(--color-slate-400);
+    --tw-prose-bullets: var(--color-slate-600);
+    --tw-prose-quotes: var(--color-slate-200);
+    --tw-prose-quote-borders: var(--color-blue-600);
+    --tw-prose-captions: var(--color-slate-400);
+    --tw-prose-code: var(--color-cyan-400);
+    --tw-prose-pre-code: var(--color-slate-200);
+    --tw-prose-pre-bg: var(--color-slate-700);
+    --tw-prose-th-borders: var(--color-slate-500);
+    --tw-prose-td-borders: var(--color-slate-700);
+    --prose-link-accent: var(--color-blue-400);
+    --prose-kbd-color: var(--color-slate-200);
+    --prose-kbd-bg: var(--color-slate-700);
+    --prose-mark-bg: var(--color-blue-400);
+    --prose-inline-code-bg: color-mix(in srgb, var(--color-slate-900) 70%, transparent);
+    --prose-hr-border: var(--color-slate-500);
   }
 
   .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
@@ -360,7 +322,7 @@
   }
 
   .prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    color: var(--color-neutral-800);
+    color: var(--color-slate-800);
     background-color: var(--prose-mark-bg);
     padding: 0.1rem 0.2rem;
     border-radius: 0.25rem;

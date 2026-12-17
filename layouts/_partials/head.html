@@ -4,7 +4,7 @@
 	{{ with partialCached "helpers/thumbnail-aspect-ratio.html" site site.Language.Lang }}
 		<style>:root { --thumbnail-aspect-ratio: {{ . | safeCSS }}; }</style>
 	{{ end }}
-	{{/* Matching light mode (--color-white: 255, 255, 255) and dark mode (--color-neutral-800: 30, 41, 59). */}}
+	{{/* Matching light mode (--color-white: 255, 255, 255) and dark mode (--color-slate-800: 30, 41, 59). */}}
 	<meta name="theme-color" content="#ffffff">
 
 	{{/* Title */}}

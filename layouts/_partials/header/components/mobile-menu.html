@@ -1,6 +1,6 @@
 <div class="flex items-center h-14 gap-4">
 	{{ partial "header/components/search-button.html" "flex items-center justify-center kl-icon-color-hover" }}
-	{{ partial "header/components/appearance-switcher.html" "flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400" }}
+	{{ partial "header/components/appearance-switcher.html" "flex items-center justify-center text-slate-900 hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400" }}
 
 	{{ if site.Menus.main }}
 		<button
@@ -15,7 +15,7 @@
 			id="mobile-menu"
 			popover
 			style="scrollbar-gutter: stable;"
-			class="fixed inset-0 m-0 w-full h-dvh overflow-y-auto px-6 py-20 text-inherit bg-neutral-50/97 dark:bg-neutral-900/99
+			class="fixed inset-0 m-0 w-full h-dvh overflow-y-auto px-6 py-20 text-inherit bg-slate-50/97 dark:bg-slate-900/99
 		{{ $enableStyledScrollbar := site.Params.enableStyledScrollbar }}
 		{{ if $enableStyledScrollbar }}kl-scrollbar{{ end }}">
 			<button
@@ -23,7 +23,7 @@
 				popovertarget="mobile-menu"
 				popovertargetaction="hide"
 				autofocus
-				class="fixed end-8 top-5 flex items-center justify-center z-50 h-12 w-12 cursor-pointer select-none rounded-full kl-icon-color-hover border kl-border-color kl-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+				class="fixed end-8 top-5 flex items-center justify-center z-50 h-12 w-12 cursor-pointer select-none rounded-full kl-icon-color-hover border kl-border-color kl-border-color-hover bg-slate-50 dark:bg-slate-900">
 				<span class="sr-only">{{ i18n "nav.close_menu" }}</span>
 				{{ partial "icon.html" "xmark" }}
 			</button>
@@ -39,9 +39,9 @@
 	<div class="relative px-2">
 		<div class="flex items-center gap-4{{ if .HasChildren }} min-h-10 pe-12{{ end }}">
 			{{ if .URL }}
-				<a class="flex grow items-center gap-4 group kl-icon-color-hover text-neutral-700 dark:text-neutral-200" {{ template "menu-link-attributes" (dict "entry" .) }}>
+				<a class="flex grow items-center gap-4 group kl-icon-color-hover text-slate-700 dark:text-slate-200" {{ template "menu-link-attributes" (dict "entry" .) }}>
 			{{ else }}
-				<div class="flex grow items-center gap-4 text-neutral-700 dark:text-neutral-200">
+				<div class="flex grow items-center gap-4 text-slate-700 dark:text-slate-200">
 			{{ end }}
 			{{ if .Pre }}
 				<span class="flex items-center justify-center h-8 w-8 text-2xl">
@@ -63,7 +63,7 @@
 				<div class="ms-7 mt-4">
 					{{ range .Children }}
 
-						<a class="flex items-center gap-3 p-2 group kl-icon-color-hover text-neutral-700 dark:text-neutral-200" {{ template "menu-link-attributes" (dict "entry" .) }}>
+						<a class="flex items-center gap-3 p-2 group kl-icon-color-hover text-slate-700 dark:text-slate-200" {{ template "menu-link-attributes" (dict "entry" .) }}>
 							{{ if .Pre }}
 								<span class="flex items-center justify-center h-5 w-5">
 									{{ partial "icon.html" .Pre }}

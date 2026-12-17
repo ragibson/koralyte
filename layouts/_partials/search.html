@@ -1,13 +1,13 @@
 <dialog
 	id="search-wrapper"
 	aria-label="{{ i18n "search.input_placeholder" }}"
-	class="fixed inset-0 m-0 open:flex h-dvh w-full max-h-none max-w-none text-inherit cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm backdrop:bg-transparent dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+	class="fixed inset-0 m-0 open:flex h-dvh w-full max-h-none max-w-none text-inherit cursor-default flex-col bg-slate-500/50 p-4 backdrop-blur-sm backdrop:bg-transparent dark:bg-slate-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
 	data-url="{{ "" | relLangURL }}">
 	<div
-		class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800">
+		class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
 		<header class="relative z-10 flex items-center justify-between flex-none px-2">
 			<div role="search" class="flex items-center flex-auto min-w-0">
-				<div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+				<div class="flex items-center justify-center w-8 h-8 text-slate-400">
 					{{ partial "icon.html" "search" }}
 				</div>
 				<input
@@ -22,7 +22,7 @@
 				id="close-search-button"
 				type="button"
 				aria-label="{{ i18n "search.close_button_title" }}"
-				class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
+				class="flex items-center justify-center w-8 h-8 text-slate-700 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
 				title="{{ i18n "search.close_button_title" }}">
 				{{ partial "icon.html" "xmark" }}
 			</button>

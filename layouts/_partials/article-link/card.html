@@ -3,7 +3,7 @@
 {{ $featuredURL := partial "helpers/featured-image-url.html" $page }}
 
 <article
-	class="{{ if $lazy }}article-link--related{{ else }}article-link--card{{ end }} relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+	class="{{ if $lazy }}article-link--related{{ else }}article-link--card{{ end }} relative min-h-full min-w-full overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
 	{{ with $featuredURL }}
 		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio)">
 			<img
@@ -29,11 +29,11 @@
 				{{ else }}
 					href="{{ $page.RelPermalink }}"
 				{{ end }}
-				class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-white text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+				class="not-prose before:absolute before:inset-0 decoration-blue-500 dark:text-white text-xl font-bold text-slate-800 hover:underline hover:underline-offset-2">
 				<h2>
 					{{ $page.Title | emojify }}
 					{{ if $page.Params.externalUrl }}
-						<span class="cursor-default align-top text-xs text-neutral-400 dark:text-neutral-500">
+						<span class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
 							&#8599;
 						</span>
 					{{ end }}
@@ -41,7 +41,7 @@
 			</a>
 			{{/* gotmplfmt-ignore-end */}}
 		</header>
-		<div class="text-sm text-neutral-500 dark:text-neutral-400">
+		<div class="text-sm text-slate-500 dark:text-slate-400">
 			{{ partial "article-meta/basic.html" (dict "context" $page) }}
 		</div>
 		{{ if partial "functions/page-param.html" (dict "page" $page "section" "list" "key" "showSummary") }}

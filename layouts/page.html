@@ -2,7 +2,7 @@
 <article>
 	<header id="single_header" class="mt-5 max-w-article">
 		{{ partial "header/title.html" (dict "title" (.Title | emojify) "margin" "mt-0") }}
-		<div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+		<div class="mt-1 mb-6 text-base text-slate-500 dark:text-slate-400 print:hidden">
 			{{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
 		</div>
 		{{ $showAuthor := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showAuthor") }}
