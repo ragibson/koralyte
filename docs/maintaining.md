@@ -48,8 +48,8 @@ go install github.com/gohugoio/gotmplfmt@latest
 For local development, this will need to be updated periodically by rerunning this command if newer releases break in CI
 runs.
 
-For now, gotmplfmt does not sort Tailwind classes inside `layouts/` (unlike `prettier-plugin-tailwindcss` in JS/CSS
-files), so we should try keeping class ordering in the templates reasonably consistent by hand.
+For now, no formatter sorts Tailwind classes in `layouts/` templates or JS strings (`prettier-plugin-tailwindcss` only
+sorts `@apply` in CSS files), so we should try keeping class ordering in the templates reasonably consistent by hand.
 
 ## Adding a shortcode
 
@@ -74,7 +74,7 @@ To update a library, change its version in `package.json`'s `devDependencies` an
 `pnpm assets`.
 
 To check for newer versions that would not be automatically selected, run `pnpm outdated`. These would need a manual
-version change in `package.json`.
+version change in `package.json` or running `pnpm update --latest`.
 
 Every entry in `vendor` should point to a library that is still in `devDependencies` (and used somewhere in the theme's
 templates).
@@ -82,8 +82,8 @@ templates).
 ## Updating Tailwind
 
 Tailwind v4 is pulled via the `@tailwindcss/*` packages in `devDependencies` (`@tailwindcss/cli` bundles the matching
-`tailwindcss` release), plus `prettier-plugin-tailwindcss` for class sorting. These should be kept on consistent
-versions and bumped together.
+`tailwindcss` release), plus `prettier-plugin-tailwindcss` for sorting `@apply` classes in CSS files. These should be
+kept on consistent versions and bumped together.
 
 It is worth performing a quick visual sanity check whenever updating Tailwind as it affects the styling across the
 entire theme.
