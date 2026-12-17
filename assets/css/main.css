@@ -10,6 +10,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --shadow-thumbnail: 5px 5px 20px 1px rgb(0 0 0 / 0.3);
+}
+
 @utility kl-border-color {
   @apply border-slate-300 dark:border-slate-700;
 }
@@ -43,11 +47,11 @@
     width: 8px;
     height: 8px;
   }
-  --scrollbar-thumb: oklch(70.8% 0 0);
-  --scrollbar-track: oklch(92.2% 0 0);
+  --scrollbar-thumb: var(--color-neutral-400);
+  --scrollbar-track: var(--color-neutral-200);
   &:is(.dark *) {
-    --scrollbar-thumb: oklch(43.9% 0 0);
-    --scrollbar-track: oklch(26.9% 0 0);
+    --scrollbar-thumb: var(--color-neutral-600);
+    --scrollbar-track: var(--color-neutral-800);
   }
 }
 
@@ -83,11 +87,6 @@
     }
   }
 
-  button,
-  [role="button"] {
-    cursor: pointer;
-  }
-
   /* Fix long inline code sections breaking out of article on mobile */
   code {
     overflow-wrap: anywhere;
@@ -97,10 +96,6 @@
   a {
     overflow-wrap: anywhere;
   }
-
-  pre {
-    text-align: left;
-  }
 }
 
 @layer components {
@@ -109,17 +104,12 @@
     @apply h-[1em] w-[1em];
   }
 
-  /* Search */
+  /* Search (prevent Safari/Chrome choice of icons/buttons) */
   #search-query::-webkit-search-cancel-button,
   #search-query::-webkit-search-decoration,
   #search-query::-webkit-search-results-button,
   #search-query::-webkit-search-results-decoration {
     @apply hidden;
-  }
-
-  /* Adjust spacing above first element of article content */
-  .article-content > :first-child {
-    @apply mt-3;
   }
 
   /* Allow a smaller width for images */
@@ -135,31 +125,24 @@
     margin-right: auto;
   }
 
-  /* Fix long KaTeX equations on mobile (see https://katex.org/docs/issues.html#css-customization) */
-  /* Fix katex overflow */
+  /* Fix long KaTeX equation overflow on mobile (see https://katex.org/docs/issues.html#css-customization) */
   .katex-display {
     overflow: auto hidden;
     padding: 1em;
     width: calc(100% - 1em);
   }
 
-  .thumbnail-shadow {
-    box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
-  }
-
+  /* margin from top of viewport when jumping to an anchor, which is later read in toc.js */
   .heading-anchor-target {
     scroll-margin-top: 150px;
   }
 
-  /* patch for skip to main content */
-  #main-content {
-    scroll-margin-top: -125px;
-  }
-
+  /* always render zoomed images on top */
   .medium-zoom-image--opened {
     z-index: 100;
   }
 
+  /* stop scrolling when search or mobile menu is open */
   body:has(#mobile-menu:popover-open),
   body:has(#search-wrapper[open]) {
     overflow: hidden;
@@ -169,6 +152,7 @@
     position: relative;
   }
 
+  /* put dropdown menus above rest of page content */
   .menuhide {
     position: absolute;
     z-index: 1000;
@@ -182,6 +166,7 @@
       opacity 0.3s ease-in-out;
   }
 
+  /* allow hovering and tabbing in dropdown menus */
   .nested-menu:hover .menuhide,
   .nested-menu:focus-within .menuhide {
     opacity: 1;
