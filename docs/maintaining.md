@@ -36,7 +36,7 @@ pnpm audit --fix
 
 Koralyte uses two formatters:
 
-- Prettier for JS, CSS, JSON, YAML, and Markdown.
+- Prettier for JS, CSS, JSON, YAML, Markdown, and TOML.
 - gotmplfmt for Go/Hugo templates in `layouts/`.
 
 gotmplfmt is a standalone CLI, so it has to be installed separately (it is not managed via package.json/go.mod):
@@ -158,6 +158,7 @@ koralyte/
 ├── go.mod                 # Hugo module path
 ├── hugo.toml              # theme defaults
 ├── theme.toml             # Hugo theme metadata
+├── tombi.toml             # config for TOML formatting
 ├── package.json           # pnpm scripts and setup
 ├── pnpm-workspace.yaml    # pnpm workspace settings
 ├── .npmrc                 # enforces the Node/pnpm engine versions in package.json

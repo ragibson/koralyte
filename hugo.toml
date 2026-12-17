@@ -1,6 +1,6 @@
 # -- Theme Configuration for Koralyte --
 # baseURL = "https://your-domain-and-tld/"
-defaultContentLanguage = 'en'
+defaultContentLanguage = "en"
 enableRobotsTXT = true
 summaryLength = 0
 enableEmoji = true
@@ -8,39 +8,39 @@ enableEmoji = true
 [module]
   [module.hugoVersion]
     extended = true
-    min = '0.169.0'
+    min = "0.169.0"
 
 [pagination]
   pagerSize = 10
 
 [imaging]
-  anchor = 'Center'
+  anchor = "Center"
 
 [taxonomies]
-  tag = 'tags'
+  tag = "tags"
 
 [sitemap]
-  changefreq = 'daily'
-  filename = 'sitemap.xml'
+  changefreq = "daily"
+  filename = "sitemap.xml"
   priority = 0.5
 
 [outputs]
-  home = ['HTML', 'RSS', 'JSON']
-  section  = ['HTML', 'RSS']
-  taxonomy = ['HTML']
-  term     = ['HTML']
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
 
 [related]
   threshold = 0
   includeNewer = true
 
   [[related.indices]]
-    name = 'tags'
+    name = "tags"
     weight = 100
 
   [[related.indices]]
-    name = 'date'
-    pattern = '200601'
+    name = "date"
+    pattern = "200601"
     weight = 5
 
 [markup]
@@ -57,8 +57,9 @@ enableEmoji = true
     [markup.goldmark.extensions]
       [markup.goldmark.extensions.passthrough]
         enable = true
+
         [markup.goldmark.extensions.passthrough.delimiters]
-          block = [['\[', '\]'], ['$$', '$$']]
+          block = [['\[', '\]'], ["$$", "$$"]]
           inline = [['\(', '\)']]
 
   [markup.highlight]
@@ -69,7 +70,7 @@ enableEmoji = true
     endLevel = 4
 
 [params]
-  defaultAppearance = 'light'
+  defaultAppearance = "light"
   autoSwitchAppearance = true
   enableSearch = true
   enableCodeCopy = true
@@ -77,8 +78,8 @@ enableEmoji = true
   disableImageZoom = false
   disableTextInHeader = false
   enableStyledScrollbar = true
-  fingerprintAlgorithm = 'sha512'
-  mainSections = ['posts']
+  fingerprintAlgorithm = "sha512"
+  mainSections = ["posts"]
   showAppearanceSwitcher = true
   smartTOC = true
 
@@ -92,7 +93,7 @@ enableEmoji = true
     showRecent = false
     showRecentItems = 6
     showMoreLink = false
-    showMoreLinkDest = '/posts/'
+    showMoreLinkDest = "/posts/"
 
   [params.article]
     showDate = true
@@ -115,7 +116,7 @@ enableEmoji = true
     showCards = true
 
   [params.sitemap]
-    excludedKinds = ['taxonomy', 'term']
+    excludedKinds = ["taxonomy", "term"]
 
   [params.taxonomy]
     showTermCount = true

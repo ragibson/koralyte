@@ -44,7 +44,7 @@ Then set the theme in `hugo.toml` and fetch the module.
 
 ```toml
 [[module.imports]]
-path = "github.com/ragibson/koralyte"
+  path = "github.com/ragibson/koralyte"
 ```
 
 ```bash

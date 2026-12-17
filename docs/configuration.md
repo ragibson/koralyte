@@ -121,17 +121,17 @@ In your site's configuration, you can also set your personal information to be u
 
 ```toml
 [params.author]
-name = "Your Name"
-headline = "A short tagline"   # optional
-image = "img/author.jpg"       # optional, relative to assets/ or a URL
-bio = "A short biography"      # optional, can contain Markdown
-imagequality = 96              # optional, author image quality (default: 96)
-email = "...@..."              # optional, included in RSS metadata
-links = [                      # optional, social media icon links
+  name = "Your Name"
+  headline = "A short tagline"  # optional
+  image = "img/author.jpg"  # optional, relative to assets/ or a URL
+  bio = "A short biography"  # optional, can contain Markdown
+  imagequality = 96  # optional, author image quality (default: 96)
+  email = "...@..."  # optional, included in RSS metadata
+  links = [  # optional, social media icon links
     { github = "https://github.com/..." },
     { envelope = "mailto:...@..." },
     # and so on
-]
+  ]
 ```
 
 `links` entries render with the icons in `assets/icons`. You can add more in `assets/icons/`.
