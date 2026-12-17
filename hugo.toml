@@ -32,11 +32,16 @@ enableEmoji = true
 
 [related]
   threshold = 0
-  toLower = false
+  includeNewer = true
 
   [[related.indices]]
     name = 'tags'
     weight = 100
+
+  [[related.indices]]
+    name = 'date'
+    pattern = '200601'
+    weight = 5
 
 [markup]
   [markup.goldmark]
@@ -85,7 +90,7 @@ enableEmoji = true
 
   [params.homepage]
     showRecent = false
-    showRecentItems = 5
+    showRecentItems = 6
     showMoreLink = false
     showMoreLinkDest = '/posts/'
 

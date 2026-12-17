@@ -68,7 +68,7 @@ or summaries are extremely long (most likely on tablet devices).
 | Key                | Default     | Description                                |
 | ------------------ | ----------- | ------------------------------------------ |
 | `showRecent`       | `false`     | Show recent articles on homepage.          |
-| `showRecentItems`  | `5`         | Number of recent items to show on homepage |
+| `showRecentItems`  | `6`         | Number of recent items to show on homepage |
 | `showMoreLink`     | `false`     | Include "show more" link on homepage.      |
 | `showMoreLinkDest` | `"/posts/"` | Destination of "show more" link.           |
 
