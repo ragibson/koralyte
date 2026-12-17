@@ -17,6 +17,7 @@ function generate(style, wrapper) {
     .replace(/background-color:#dedede/g, "background-color:#e5e5e5")
     // Use gray instead of GitHub's blue gray (dark code blocks).
     .replace(/background-color:#6e7681/g, "background-color:#333")
+    // Use Tailwind/page text-size-adjust rather than GitHub's.
     .replace(/;-webkit-text-size-adjust:none/g, "");
 
   css = css

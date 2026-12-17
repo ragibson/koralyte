@@ -9,6 +9,7 @@ async function main() {
   for (const { from, to } of vendor) {
     const dest = join(root, to);
     await mkdir(dirname(dest), { recursive: true });
+    // dereference is needed here since pnpm uses symlinks for dependencies
     await cp(join(root, from), dest, { recursive: true, dereference: true });
   }
 }
