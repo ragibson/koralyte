@@ -139,6 +139,7 @@
   }
 
   /* margin from top of viewport when jumping to an anchor, which is later read in toc.js */
+  /* TODO: this doesn't seem to work in all cases (try clicking on a mobile table of contents entry) */
   .heading-anchor-target {
     scroll-margin-top: 150px;
   }
