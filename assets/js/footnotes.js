@@ -26,6 +26,7 @@
       }
       if (!footnote) return;
 
+      // Avoid duplicating IDs since we're copying a footnote that already exists in the file
       const clone = footnote.cloneNode(true);
       clone.querySelectorAll(".footnote-backref").forEach((el) => el.remove());
       clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
@@ -55,6 +56,7 @@
       popup.setAttribute("aria-hidden", "true");
     }
 
+    // Only for hovering and keyboard tabbing/focus. Clicking jumps to the footnote.
     refs.forEach((ref) => {
       ref.addEventListener("pointerenter", (e) => {
         if (e.pointerType !== "touch") show(ref);
