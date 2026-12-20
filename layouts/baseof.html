@@ -27,7 +27,7 @@
 				{{ block "main" . }}{{ end }}
 			</main>
 			{{ if $showScrollToTop }}
-				{{- partialCached "scroll-to-top.html" . "scroll-to-top" -}}
+				{{- partialCached "scroll-to-top.html" . "scroll-to-top" site.Language.Lang -}}
 			{{ end }}
 			{{- partialCached "footer.html" . "footer" site.Language.Lang -}}
 			{{ if site.Params.enableSearch }}
