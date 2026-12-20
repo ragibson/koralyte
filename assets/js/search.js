@@ -35,6 +35,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     }
 
     // Down arrow to move down results list
+    // Note there are special cases before we've selected any results and when the result has no next element
     if (event.key === "ArrowDown") {
       if (dialog.open && hasResults) {
         event.preventDefault();
@@ -48,7 +49,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
       }
     }
 
-    // Up arrow to move up results list
+    // Up arrow to move up results list, similar special cases as the down arrow block
     if (event.key === "ArrowUp") {
       if (dialog.open && hasResults) {
         event.preventDefault();
@@ -119,12 +120,14 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     if (dialog.open && input.value) executeQuery(input.value);
   }
 
+  // Make sure the post titles, summaries, and so on do not get interpreted as HTML when the search results get displayed
   function escapeHTML(value) {
     return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function executeQuery(term) {
     if (!fuse) {
+      // Search index is still building while the query is being typed, so we need to repeat it
       buildIndex();
       return;
     }

@@ -11,6 +11,7 @@
     try {
       return localStorage.getItem("appearance");
     } catch {
+      // browser not allowing localStorage access
       return null;
     }
   }
@@ -40,6 +41,7 @@
   }
 
   function updateTooltips() {
+    // Dark uses "Switch to light mode" and light uses "Switch to dark mode"
     const label = getTargetAppearance() === "dark" ? root.dataset.labelLight : root.dataset.labelDark;
     document.querySelectorAll("[data-appearance-toggle]").forEach((switcher) => {
       switcher.setAttribute("aria-label", label);
@@ -65,6 +67,7 @@
     });
   }
 
+  // User preference from localStorage overrides the site's preference/default
   if ((sitePreference === "dark" && userPreference === null) || userPreference === "dark") {
     root.classList.add("dark");
   }
@@ -74,6 +77,7 @@
       root.classList.add("dark");
     }
     darkMedia.addEventListener("change", (event) => {
+      // Intentionally checking again rather than reusing userPreference
       if (getSavedAppearance() !== null) return;
       root.classList.toggle("dark", event.matches);
       updateMeta();
