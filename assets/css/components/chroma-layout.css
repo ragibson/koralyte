@@ -1,75 +1,100 @@
-/* -- Chroma Highlight -- */
-/* margins for codeblock title */
+/* Outer frame from layouts/_markup/render-codeblock.html */
 .highlight-wrapper {
-  @apply relative z-0 block overflow-hidden rounded-md shadow;
-  margin-top: 1.7142857em;
-  margin-bottom: 1.7142857em;
+  --code-padding-inline: calc(var(--spacing) * 4);
+  --code-copy-width: calc(var(--spacing) * 20);
+
+  /* Matching GitHub palettes from scripts/generate-chroma.js */
+  @apply relative isolate overflow-hidden rounded-md bg-white shadow dark:bg-[#0d1117];
+  margin-block: 1.7142857em;
 }
 
-.highlight-wrapper pre,
-.highlight-wrapper table,
-.highlight-wrapper div {
-  margin-top: 0;
-  margin-bottom: 0;
+/* Override Typography settings for <pre> (preformatted text) block */
+.highlight-wrapper pre {
+  @apply m-0 rounded-none p-0;
 }
 
-.highlight-wrapper:has(.codeblock-title) pre {
-  @apply rounded-none;
+/* Allow code and line numbers to scroll sideways together */
+.highlight-wrapper .highlight > pre,
+.highlight-wrapper .highlight > div.chroma {
+  @apply overflow-x-auto py-3;
+  padding-inline: var(--code-padding-inline);
 }
 
-.codeblock-title {
-  @apply border-b border-slate-200 px-4 py-2 dark:border-slate-800;
-  @apply bg-white dark:bg-[#0d1117];
+/* Force code and line numbers to scroll together */
+.highlight-wrapper .lntd pre {
+  overflow: visible;
 }
 
-/* LineTableTD */
-.chroma .lntd,
-.chroma .lntd pre {
-  @apply m-0 border-none p-0 align-top;
+/* Keep line numbers small width even when code is very wide */
+.highlight-wrapper .lntd:first-child {
+  width: 1%;
 }
 
-/* LineTable */
-.chroma .lntable {
-  @apply block w-auto overflow-hidden px-4 py-3 text-base;
-  border-spacing: 0;
+/* Move outline of code block a bit inward. */
+.highlight-wrapper pre:focus-visible {
+  outline-offset: -2px;
 }
 
-/* LineHighlight */
-.chroma .hl {
-  @apply -mx-4 block w-auto px-4;
-}
-
-.chroma .lntd .hl {
-  @apply m-0 p-0;
-}
-
-/* linenos=inline */
-.chroma:not(:is(table *)) > code {
+/* Expand block to longest line of code */
+.highlight-wrapper .highlight > pre > code {
   display: block;
   min-width: max-content;
 }
 
-/* Code Copy */
-.highlight {
-  @apply relative z-0;
+/* Make sure highlights don't shift the text */
+.highlight-wrapper .highlight > pre .hl {
+  margin-inline: calc(-1 * var(--code-padding-inline));
+  padding-inline: var(--code-padding-inline);
 }
 
-.highlight-wrapper:hover > .copy-button,
-.highlight-wrapper:focus-within > .copy-button,
-.copy-button:focus {
-  @apply opacity-100;
+/* Styling for title of code block */
+.codeblock-title {
+  @apply border-b border-slate-200 py-2 dark:border-slate-800;
+  overflow-wrap: anywhere;
+  padding-inline: var(--code-padding-inline);
 }
 
+/* Leave room for copy button so title does not overlap it */
+.copy-button + .codeblock-title {
+  padding-inline-end: calc(var(--code-copy-width) + var(--code-padding-inline));
+}
+
+/* Styling for fixed copy button in the top corner of the code block (except for touch devices) */
 .copy-button {
-  @apply absolute top-0 right-0 z-10 w-20 cursor-pointer truncate rounded-tr-md rounded-bl-md bg-slate-200 py-1 font-mono text-sm text-slate-700 opacity-0 dark:bg-slate-600 dark:text-slate-200;
+  @apply absolute end-0 top-0 z-10 truncate rounded-es-md bg-slate-200 py-1 font-mono text-sm text-slate-700 dark:bg-slate-600 dark:text-slate-200;
+  inline-size: var(--code-copy-width);
 }
 
+/* Hide copy button until hovering or focusing the code block (except for touch devices) */
+@media (hover: hover) {
+  .highlight-wrapper:not(:hover, :focus-within) > .copy-button {
+    opacity: 0;
+  }
+}
+
+/* On touch screens, put the copy button above the code so it doesn't obstruct the first line */
+@media (hover: none) {
+  .highlight-wrapper:not(:has(> .codeblock-title)) > .copy-button {
+    display: block;
+    position: static;
+    margin-inline-start: auto;
+  }
+}
+
+/* Color change for copy button when hovered, focused, or pressed */
 .copy-button:hover,
-.copy-button:focus,
+.copy-button:focus-visible,
 .copy-button:active {
   @apply bg-blue-100 dark:bg-blue-600;
 }
 
+/* Styling for copy button when tabbed into / focused */
+.copy-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* Styling for a hidden text area used for a fallback when the clipboard API doesn't work */
 .copy-textarea {
-  @apply absolute -z-10 opacity-5;
+  @apply pointer-events-none absolute start-0 top-0 opacity-0;
 }

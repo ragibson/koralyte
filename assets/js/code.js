@@ -14,38 +14,39 @@
     highlightWrapper.insertBefore(button, highlightWrapper.firstChild);
   }
 
+  function copyWithTextarea(codeToCopy, highlightWrapper) {
+    const previousFocus = document.activeElement;
+    const textArea = document.createElement("textarea");
+    textArea.readOnly = true;
+    textArea.className = "copy-textarea";
+    textArea.value = codeToCopy;
+    highlightWrapper.insertBefore(textArea, highlightWrapper.firstChild);
+
+    try {
+      textArea.focus({ preventScroll: true });
+      textArea.select();
+      return document.execCommand("copy");
+    } catch (_) {
+      return false;
+    } finally {
+      textArea.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+
   async function copyCodeToClipboard(button, highlightWrapper) {
     const codeToCopy = getCodeText(highlightWrapper);
-
-    function fallback(codeToCopy, highlightWrapper) {
-      const textArea = document.createElement("textarea");
-      textArea.contentEditable = "true";
-      textArea.readOnly = "false";
-      textArea.className = "copy-textarea";
-      textArea.value = codeToCopy;
-      highlightWrapper.insertBefore(textArea, highlightWrapper.firstChild);
-      const range = document.createRange();
-      range.selectNodeContents(textArea);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      textArea.focus();
-      textArea.setSelectionRange(0, 999999);
-      document.execCommand("copy");
-      highlightWrapper.removeChild(textArea);
-    }
 
     try {
       await navigator.clipboard.writeText(codeToCopy);
     } catch (_) {
-      fallback(codeToCopy, highlightWrapper);
-    } finally {
-      button.blur();
-      button.textContent = copiedText;
-      setTimeout(() => {
-        button.textContent = copyText;
-      }, 2000);
+      if (!copyWithTextarea(codeToCopy, highlightWrapper)) return;
     }
+
+    button.textContent = copiedText;
+    setTimeout(() => {
+      button.textContent = copyText;
+    }, 2000);
   }
 
   function getCodeText(highlightWrapper) {
