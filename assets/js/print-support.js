@@ -9,6 +9,7 @@
     });
   });
   window.addEventListener("afterprint", () => {
+    // We're only closing the <details> blocks that we opened above
     closedDetails.forEach((details) => {
       details.open = false;
     });
