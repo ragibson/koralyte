@@ -20,7 +20,13 @@
 		{{ $schema = merge $schema (dict "@type" "Article" "headline" .Title "mainEntityOfPage" .Permalink "wordCount" .WordCount) }}
 		{{ with partial "helpers/featured-image.html" . }}{{ $schema = merge $schema (dict "image" .Permalink) }}{{ end }}
 		{{ with site.Params.author.name }}{{ $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) }}{{ end }}
-		{{ with .Section }}{{ with site.GetPage "section" . }}{{ $schema = merge $schema (dict "articleSection" .Title) }}{{ end }}{{ end }}
+		{{- $sectionTitle := site.Title -}}
+		{{- with .Section -}}
+			{{- with site.GetPage "section" . -}}
+				{{- $sectionTitle = .Title -}}
+			{{- end -}}
+		{{- end -}}
+		{{ with $sectionTitle }}{{ $schema = merge $schema (dict "articleSection" .) }}{{ end }}
 	{{ end }}
 	{{ with .Description | default (.Summary | plainify | htmlUnescape | strings.TrimSpace) }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
 	{{ with site.Language.Locale }}{{ $schema = merge $schema (dict "inLanguage" .) }}{{ end }}

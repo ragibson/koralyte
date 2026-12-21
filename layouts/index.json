@@ -5,7 +5,7 @@
 {{- end -}}
 {{- range $pages -}}
 	{{- if not .Params.excludeFromSearch -}}
-		{{- $sectionTitle := "" -}}
+		{{- $sectionTitle := site.Title | emojify -}}
 		{{- with .Section -}}
 			{{- with site.GetPage "section" . -}}
 				{{- $sectionTitle = .Title | emojify -}}
