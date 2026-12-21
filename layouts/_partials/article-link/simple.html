@@ -1,9 +1,9 @@
 {{ $featuredURL := partial "helpers/featured-image-url.html" . }}
 
 <article
-	class="article-link--simple flex flex-col md:flex-row relative overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
+	class="flex flex-col md:flex-row relative overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
 	{{ with $featuredURL }}
-		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio) w-full md:w-72">
+		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio) md:w-72">
 			<img
 				src="{{ . }}"
 				alt=""
@@ -14,7 +14,7 @@
 		</div>
 	{{ end }}
 	<div class="p-4">
-		<header class="text-start text-xl font-semibold">
+		<header>
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a
 				{{ with .Params.externalUrl }}
@@ -41,7 +41,7 @@
 			{{ partial "article-meta/basic.html" (dict "context" .) }}
 		</div>
 		{{ if partial "functions/page-param.html" (dict "page" . "section" "list" "key" "showSummary") }}
-			<div class="article-link__summary prose dark:prose-invert max-w-fit mt-1 line-clamp-3">
+			<div class="prose dark:prose-invert max-w-fit mt-1 line-clamp-3">
 				{{ .Summary | plainify }}
 			</div>
 		{{ end }}

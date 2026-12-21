@@ -9,7 +9,7 @@
 {{ end }}
 <div
 	id="TOCView"
-	class="mt-0 overflow-y-auto overscroll-contain{{ if site.Params.enableStyledScrollbar }} kl-scrollbar{{ end }} rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+	class="overflow-y-auto overscroll-contain{{ if site.Params.enableStyledScrollbar }} kl-scrollbar{{ end }} rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
 	<div
 		class="min-w-[220px] py-2 border-dotted border-slate-300 border-s-1 -ms-5 ps-5 dark:border-slate-600">
 		{{/* We have to rewrite the Hugo TableOfContents to add in labels for screenreaders. */}}
@@ -20,7 +20,7 @@
 		{{ replace $toc `id="TableOfContents"` $tocAttributes | safeHTML }}
 	</div>
 </div>
-<details class="mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+<details class="overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
 	<summary
 		class="py-1 text-lg font-semibold cursor-pointer bg-slate-100 text-slate-800 -ms-5 ps-5 dark:bg-slate-700 dark:text-slate-100">
 		{{ $tocLabel }}

@@ -79,7 +79,6 @@
 
   function initTOC() {
     const toc = document.querySelector(TOC_SELECTOR);
-    if (!toc) return;
 
     const collapseInactive = toc.dataset.collapse === "true";
     const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)];

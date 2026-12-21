@@ -6,7 +6,6 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
   const dialog = document.getElementById("search-wrapper");
   const input = document.getElementById("search-query");
   const output = document.getElementById("search-results");
-  if (!dialog || !hideButton || !input || !output) return;
 
   let first;
   let last;
@@ -25,8 +24,8 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     // Forward slash to open search
     if (event.key === "/") {
       const active = document.activeElement;
-      const tag = active?.tagName;
-      const isInputField = tag === "INPUT" || tag === "TEXTAREA" || active?.isContentEditable;
+      const tag = active.tagName;
+      const isInputField = tag === "INPUT" || tag === "TEXTAREA" || active.isContentEditable;
 
       if (!dialog.open && !isInputField) {
         event.preventDefault();
@@ -53,9 +52,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
     if (event.key === "ArrowUp") {
       if (dialog.open && hasResults) {
         event.preventDefault();
-        if (document.activeElement === input) {
-          input.focus();
-        } else if (document.activeElement === first) {
+        if (document.activeElement === first) {
           input.focus();
         } else if (output.contains(document.activeElement)) {
           document.activeElement.parentElement.previousElementSibling.firstElementChild.focus();
@@ -156,7 +153,7 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
           <a class="flex items-center px-3 py-2 rounded-md appearance-none bg-slate-100 dark:bg-slate-700 focus:bg-blue-100 hover:bg-blue-100 dark:hover:bg-blue-900 dark:focus:bg-blue-900 focus:outline-dotted focus:outline-transparent focus:outline-2" 
           ${linkconfig}>
             <div class="grow">
-              <div class="-mb-1 text-lg font-bold">
+              <div class="-mb-1 font-bold">
                 ${title}
               </div>
               <div class="text-sm text-slate-500 dark:text-slate-400">${meta}</div>

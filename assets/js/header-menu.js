@@ -5,7 +5,6 @@
   function setupDesktopDropdowns() {
     document.querySelectorAll(".nested-menu").forEach((menu) => {
       const trigger = menu.querySelector("[aria-haspopup]");
-      if (!trigger) return;
       const setExpanded = (expanded) => {
         trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
       };

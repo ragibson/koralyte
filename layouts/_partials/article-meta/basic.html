@@ -2,7 +2,7 @@
 {{ $scope := .scope | default "" }}
 
 {{ with $page }}
-	<div class="flex flex-row flex-wrap items-center">
+	<div class="flex flex-wrap items-center">
 		{{ $parts := slice }}
 		{{ $showDate := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showDate") }}
 		{{ if $showDate }}
@@ -26,7 +26,7 @@
 
 	{{ $showTaxonomies := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showTaxonomies") }}
 	{{ if $showTaxonomies }}
-		<div class="flex flex-row flex-wrap items-center">
+		<div class="flex flex-wrap items-center">
 			{{ range .GetTerms "tags" }}
 				{{/* relative is needed to keep tags clickable above the link in the card. */}} 
 				<a class="relative mt-[0.5rem] me-2" href="{{ .RelPermalink }}">

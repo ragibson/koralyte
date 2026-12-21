@@ -3,7 +3,6 @@
 
   function init() {
     const button = document.getElementById("scroll-to-top");
-    if (!button) return;
 
     function updateVisibility() {
       const visible = window.scrollY > window.innerHeight * 0.5;

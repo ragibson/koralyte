@@ -69,7 +69,7 @@
 									{{ partial "icon.html" .Pre }}
 								</span>
 							{{ end }}
-							<span {{ with .Title }}title="{{ . }}"{{ end }} class="text-lg">
+							<span {{ with .Title }}title="{{ . }}"{{ end }}>
 								{{ .Name | markdownify }}
 							</span>
 						</a>

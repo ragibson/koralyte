@@ -5,8 +5,7 @@
 			href="{{ .Page.RelPermalink }}"
 		>{{ .Page.Title | emojify }}</a
 		>
-		{{ $showTermCount := site.Params.taxonomy.showTermCount }}
-		{{ if $showTermCount }}
+		{{ if site.Params.taxonomy.showTermCount }}
 			<span class="px-2 text-base text-blue-500">&middot;</span>
 			<span class="text-base text-slate-400">
 				<span class="sr-only">{{ i18n "taxonomy.article_count" }}:</span>{{ .Count }}

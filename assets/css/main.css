@@ -64,8 +64,8 @@
     color-scheme: dark;
   }
 
-  body a,
-  body button {
+  a,
+  button {
     @apply transition-colors;
   }
 
@@ -76,8 +76,8 @@
     transition: none !important;
   }
 
-  * {
-    @supports (-moz-appearance: none) {
+  @supports (-moz-appearance: none) {
+    * {
       scrollbar-color: initial;
       scrollbar-width: initial;
     }
@@ -89,12 +89,8 @@
     cursor: pointer;
   }
 
-  /* Fix long inline code sections breaking out of article on mobile */
-  code {
-    overflow-wrap: anywhere;
-  }
-
-  /* Fix long URLs breaking out of article bounds on mobile */
+  /* Fix long inline code and URLs breaking out of article bounds on mobile */
+  code,
   a {
     overflow-wrap: anywhere;
   }
@@ -123,8 +119,7 @@
   /* Center figure by adjusting left and right margins */
   .center-figure,
   .center-figure > img {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
 
   /* Fix long KaTeX equation overflow on mobile (see https://katex.org/docs/issues.html#css-customization) */
@@ -180,7 +175,6 @@
 /* We have to keep the TOC styling above all the prose defaults so they apply correctly. */
 #TOCView {
   max-height: calc(100vh - 150px);
-  min-height: 0;
   overflow-x: hidden;
 }
 
@@ -329,20 +323,10 @@
     border-radius: 0.25rem;
   }
 
-  /* hide backticks in inline code */
-  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
-    display: none;
-  }
-
-  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
-    display: none;
-  }
-
-  /* hide quote marks in block quotes */
-  .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
-    display: none;
-  }
-
+  /* hide backticks in inline code and quote marks in block quotes */
+  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
+  .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after,
+  .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
   .prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
     display: none;
   }

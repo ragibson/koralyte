@@ -6,11 +6,10 @@
 	{{ else }}
 		{{ $image = resources.Get . }}
 	{{ end }}
-	{{ if not $image }}
-		{{ warnf "author-image: %q missing (params.author.image)" . }}
-	{{ end }}
 	{{ with $image }}
 		{{ $urls = dict "src" .RelPermalink "zoom" .RelPermalink }}
+	{{ else }}
+		{{ warnf "author-image: %q missing (params.author.image)" . }}
 	{{ end }}
 {{ end }}
 {{ return $urls }}

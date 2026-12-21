@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const sitePreference = root.getAttribute("data-default-appearance");
   const userPreference = getSavedAppearance();
-  const darkMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
   let transitionRafId = null;
 
   function getSavedAppearance() {
@@ -72,7 +72,7 @@
     root.classList.add("dark");
   }
 
-  if (root.getAttribute("data-auto-appearance") === "true" && darkMedia) {
+  if (root.getAttribute("data-auto-appearance") === "true") {
     if (darkMedia.matches && userPreference !== "light") {
       root.classList.add("dark");
     }

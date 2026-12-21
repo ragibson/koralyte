@@ -4,13 +4,13 @@
 </header>
 
 {{ if .Content }}
-	<section class="mt-0 mb-5 prose max-w-article dark:prose-invert">
+	<section class="mb-5 prose max-w-article dark:prose-invert">
 		{{ .Content }}
 	</section>
 {{ end }}
 
 {{ if gt .Pages 0 }}
-	<section class="mt-5 space-y-10 w-full">
+	<section class="mt-5 space-y-10">
 		{{ range (.Paginate .Pages).Pages }}
 			{{ partial "article-link/simple.html" . }}
 		{{ end }}

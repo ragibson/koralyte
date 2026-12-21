@@ -3,8 +3,8 @@
 
   // These button words come from head.html, which come from i18n
   const scriptBundle = document.getElementById("script-bundle");
-  const copyText = scriptBundle?.getAttribute("data-copy") || "Copy";
-  const copiedText = scriptBundle?.getAttribute("data-copied") || "Copied";
+  const copyText = scriptBundle.getAttribute("data-copy") || "Copy";
+  const copiedText = scriptBundle.getAttribute("data-copied") || "Copied";
 
   function createCopyButton(highlightWrapper) {
     const button = document.createElement("button");

@@ -6,7 +6,7 @@
 	{{/* showEllipsis will keep track of a range of pages that are not shown in order to render "..." just once. */}}
 	{{ $showEllipsis := false }}
 	<nav aria-label="{{ i18n "nav.pagination" }}">
-		<ul class="flex flex-row mt-8 justify-center">
+		<ul class="flex mt-8 justify-center">
 			{{ if $paginator.HasPrev }}
 				<li>
 					<a href="{{ $paginator.Prev.URL }}" class="mx-1 block min-w-[1.8rem] rounded-sm text-center hover:bg-blue-600 hover:text-white" rel="prev" aria-label="{{ i18n "nav.previous_page" }}">&larr;</a>
