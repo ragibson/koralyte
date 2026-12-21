@@ -1,4 +1,6 @@
-{{ $featuredURL := partial "helpers/featured-image-url.html" . }}
+{{ $page := .page }}
+{{ $lazy := .lazy }}
+{{ $featuredURL := partial "helpers/featured-image-url.html" $page }}
 
 <article
 	class="flex flex-col md:flex-row relative overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
@@ -9,7 +11,7 @@
 				alt=""
 				role="presentation"
 				decoding="async"
-				fetchpriority="high"
+				{{ if $lazy }}loading="lazy" fetchpriority="low"{{ else }}fetchpriority="high"{{ end }}
 				class="nozoom not-prose absolute inset-0 size-full object-cover">
 		</div>
 	{{ end }}
@@ -17,15 +19,15 @@
 		<header>
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a
-				{{ with .Params.externalUrl }}
+				{{ with $page.Params.externalUrl }}
 					href="{{ . }}" target="_blank" rel="external noopener noreferrer"
 				{{ else }}
-					href="{{ .RelPermalink }}"
+					href="{{ $page.RelPermalink }}"
 				{{ end }}
 				class="not-prose before:absolute before:inset-0 decoration-blue-500 dark:text-white text-xl font-bold text-slate-800 hover:underline hover:underline-offset-2">
 				<h2>
-					{{ .Title | emojify }}
-					{{ if .Params.externalUrl }}
+					{{ $page.Title | emojify }}
+					{{ if $page.Params.externalUrl }}
 						<span aria-hidden="true" class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
 							&#8599;
 						</span>
@@ -33,16 +35,16 @@
 				</h2>
 			</a>
 			{{/* gotmplfmt-ignore-end */}}
-			{{ if and .Draft site.Params.article.showDraftLabel }}
+			{{ if and $page.Draft site.Params.article.showDraftLabel }}
 				<div class="ms-2">{{ partial "badge.html" (i18n "article.draft" | emojify) }}</div>
 			{{ end }}
 		</header>
 		<div class="text-sm text-slate-500 dark:text-slate-400">
-			{{ partial "article-meta/basic.html" (dict "context" .) }}
+			{{ partial "article-meta/basic.html" (dict "context" $page) }}
 		</div>
-		{{ if partial "functions/page-param.html" (dict "page" . "section" "list" "key" "showSummary") }}
+		{{ if partial "functions/page-param.html" (dict "page" $page "section" "list" "key" "showSummary") }}
 			<div class="prose dark:prose-invert max-w-fit mt-1 line-clamp-3">
-				{{ .Summary | plainify }}
+				{{ $page.Summary | plainify }}
 			</div>
 		{{ end }}
 	</div>

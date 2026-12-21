@@ -11,8 +11,8 @@
 
 {{ if gt .Pages 0 }}
 	<section class="mt-5 space-y-10">
-		{{ range (.Paginate .Pages).Pages }}
-			{{ partial "article-link/simple.html" . }}
+		{{ range $index, $page := (.Paginate .Pages).Pages }}
+			{{ partial "article-link/simple.html" (dict "page" $page "lazy" (ge $index 2)) }}
 		{{ end }}
 	</section>
 {{ else }}
