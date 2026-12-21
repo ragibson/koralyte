@@ -127,15 +127,19 @@ In your site's configuration, you can also set your personal information to be u
   headline = "A short tagline"  # optional
   image = "img/author.jpg"  # optional, relative to assets/ or a URL
   bio = "A short biography"  # optional, can contain Markdown
-  email = "...@..."  # optional, included in RSS metadata
+  email = "...@..."  # optional, included in RSS metadata in plaintext
   links = [  # optional, social media icon links
     { github = "https://github.com/..." },
-    { envelope = "mailto:...@..." },
+    { envelope = "mailto:...@..." },  # obfuscated in the rendered HTML
     # and so on
   ]
 ```
 
 `links` entries render with the icons in `assets/icons`. You can add more in `assets/icons/`.
+
+Importantly, the `email` setting in the author parameters does NOT get obfuscated since it gets included in RSS feeds
+(managingEditor, webMaster, author). The `envelope` entry in `links` gets obfuscated in the page source so that it
+doesn't appear in the site's plain text to avoid some bot scraping attempts.
 
 - **Social:** `bluesky`, `envelope`, `github`, `google-scholar`, `ko-fi`, `linkedin`, `orcid`, `researchgate`, `rss`,
   `x-twitter`, `youtube`

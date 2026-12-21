@@ -27,7 +27,7 @@
 		{{ if site.Params.footer.showCopyright -}}
 			<copyright>{{ with replace site.Params.copyright "{ year }" now.Year }}{{ . }}{{ else }}© {{ now.Format "2006" }} {{ site.Params.author.name }}{{- end }}</copyright>
 		{{- end }}
-		{{ with $pages.ByLastmod.Reverse }}<lastBuildDate>{{ (index . 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+		{{ with $pages.ByLastmod.Reverse }}{{ if not (index . 0).Lastmod.IsZero }}<lastBuildDate>{{ (index . 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}{{ end }}
 		{{- with .OutputFormats.Get "RSS" -}}
 			{{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
 		{{- end -}}
@@ -35,9 +35,10 @@
 			<item>
 				<title>{{ .Title }}</title>
 				<link>{{ .Permalink }}</link>
-				<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+				{{ if not .Date.IsZero }}<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>{{ end }}
 				{{ with site.Params.author.email }}<author>{{ . }}{{ with site.Params.author.name }} ({{ . }}){{ end }}</author>{{ end }}
 				<guid>{{ .Permalink }}</guid>
+				{{/* safeHTML is needed to avoid Hugo escaping the content we just XMLEscaped (manually). */}}
 				<description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
 				{{ with partial "helpers/featured-image.html" . }}
 					<media:content url="{{ .Permalink }}" />

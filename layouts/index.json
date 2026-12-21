@@ -18,7 +18,6 @@
 			"content" .Plain
 			"permalink" .RelPermalink
 			"externalUrl" .Params.externalUrl
-			"type" .Type
 		-}}
 		{{- if not .Date.IsZero -}}
 			{{- $entry = merge $entry (dict "date" (partial "functions/date.html" .Date)) -}}
