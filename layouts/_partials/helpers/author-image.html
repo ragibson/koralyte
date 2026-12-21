@@ -1,15 +1,25 @@
 {{ $urls := dict }}
 {{ with site.Params.author.image }}
+	{{ $url := . }}
 	{{ $image := "" }}
-	{{ if partial "functions/is-external.html" . }}
-		{{ $image = resources.GetRemote . }}
+	{{ if partial "functions/is-external.html" $url }}
+		{{ with try (resources.GetRemote $url) }}
+			{{ with .Err }}
+				{{ warnf "author-image: failed to fetch %q (params.author.image): %s" $url . }}
+			{{ else with .Value }}
+				{{ $image = . }}
+			{{ else }}
+				{{ warnf "author-image: %q not found (params.author.image)" $url }}
+			{{ end }}
+		{{ end }}
 	{{ else }}
-		{{ $image = resources.Get . }}
+		{{ $image = resources.Get $url }}
+		{{ if not $image }}
+			{{ warnf "author-image: %q missing (params.author.image)" $url }}
+		{{ end }}
 	{{ end }}
 	{{ with $image }}
-		{{ $urls = dict "src" .RelPermalink "zoom" .RelPermalink }}
-	{{ else }}
-		{{ warnf "author-image: %q missing (params.author.image)" . }}
+		{{ $urls = dict "src" .RelPermalink }}
 	{{ end }}
 {{ end }}
 {{ return $urls }}

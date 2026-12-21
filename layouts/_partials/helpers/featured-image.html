@@ -6,17 +6,26 @@
 
 {{ if not $page.Params.hideFeatureImage }}
 	{{ with $page.Params.featureimage }}
-		{{ if partial "functions/is-external.html" . }}
-			{{ $featured = resources.GetRemote . }}
+		{{ $url := . }}
+		{{ if partial "functions/is-external.html" $url }}
+			{{ with try (resources.GetRemote $url) }}
+				{{ with .Err }}
+					{{ warnf "featured-image: failed to fetch %q for %s: %s" $url $page.RelPermalink . }}
+				{{ else with .Value }}
+					{{ $featured = . }}
+				{{ else }}
+					{{ warnf "featured-image: %q not found for %s" $url $page.RelPermalink }}
+				{{ end }}
+			{{ end }}
 		{{ else }}
-			{{ $featured = $page.Resources.Get . }}
+			{{ $featured = $page.Resources.Get $url }}
 			{{ if not $featured }}
-				{{ $featured = resources.Get . }}
+				{{ $featured = resources.Get $url }}
+			{{ end }}
+			{{ if not $featured }}
+				{{ warnf "featured-image: %q missing for %s" $url $page.RelPermalink }}
 			{{ end }}
 		{{ end }}
-	{{ end }}
-	{{ if and $page.Params.featureimage (not $featured) }}
-		{{ warnf "featured-image: %q missing for %s" $page.Params.featureimage $page.RelPermalink }}
 	{{ end }}
 	{{ if not $featured }}
 		{{ $images := $page.Resources.ByType "image" }}

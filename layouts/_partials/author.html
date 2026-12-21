@@ -5,8 +5,7 @@
 			width="96"
 			height="96"
 			alt="{{ site.Params.author.name | default (i18n "author.byline_title") }}"
-			src="{{ .src }}"
-			data-zoom-src="{{ .zoom }}">
+			src="{{ .src }}">
 	{{ end }}
 	<div class="place-self-center">
 		{{ with site.Params.author.name | markdownify }}
