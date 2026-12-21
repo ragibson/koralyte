@@ -4,9 +4,7 @@ There are a few extra shortcodes available in this theme.
 
 ## figure
 
-This overrides Hugo's default `figure` shortcode with captions and responsive images using `srcset` for serving
-appropriately sized images based on the user's device and screen resolution. Note that `srcset` generation requires
-Hugo's image optimization, which is turned off by default (`disableImageOptimization = true`).
+This overrides Hugo's default `figure` shortcode with captions.
 
 | Parameter     | Description                                                    |
 | ------------- | -------------------------------------------------------------- |

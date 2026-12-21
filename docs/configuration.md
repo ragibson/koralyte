@@ -36,26 +36,25 @@ Copy these directly into your site configuration. Hugo will not use them by defa
 
 ## `[params]`
 
-| Key                             | Default     | Description                                                                                              |
-| ------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
-| `defaultAppearance`             | `"light"`   | Default website to `"light"` or `"dark"` mode.                                                           |
-| `autoSwitchAppearance`          | `true`      | Follow OS dark mode preference, if provided by the browser.                                              |
-| `enableSearch`                  | `true`      | Enable client-side search bar.                                                                           |
-| `enableCodeCopy`                | `true`      | Enable copy buttons on code blocks.                                                                      |
-| `disableImageOptimization`      | `true`      | Skip Hugo's build-time image processing (we default to true as the best default for scientific figures). |
-| `disableImageZoom`              | `false`     | Disable zoom-to-click on images.                                                                         |
-| `disableTextInHeader`           | `false`     | Hide site title text in the site header.                                                                 |
-| `enableStyledScrollbar`         | `true`      | Enable custom Tailwind scrollbar.                                                                        |
-| `fingerprintAlgorithm`          | `"sha512"`  | SRI hash algorithm for CSS/JS bundles.                                                                   |
-| `mainSections`                  | `["posts"]` | List of content sections used for recent articles on homepage.                                           |
-| `description`                   | -           | Site meta description and schema description.                                                            |
-| `keywords`                      | -           | Site meta keywords and schema keywords.                                                                  |
-| `robots`                        | -           | Site-level robots meta tag.                                                                              |
-| `smartTOC`                      | `true`      | Use smart table of contents that scrolls with the page.                                                  |
-| `smartTOCHideUnfocusedChildren` | `false`     | Collapse inactive nested table-of-contents entries.                                                      |
-| `showAppearanceSwitcher`        | `true`      | Show light/dark mode toggle in header.                                                                   |
-| `thumbnailAspectRatio`          | `1.5`       | Article card thumbnail aspect ratio preference (decimal or fraction).                                    |
-| `copyright`                     | -           | Copyright text (where `{ year }` is replaced with the current year).                                     |
+| Key                             | Default     | Description                                                           |
+| ------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `defaultAppearance`             | `"light"`   | Default website to `"light"` or `"dark"` mode.                        |
+| `autoSwitchAppearance`          | `true`      | Follow OS dark mode preference, if provided by the browser.           |
+| `enableSearch`                  | `true`      | Enable client-side search bar.                                        |
+| `enableCodeCopy`                | `true`      | Enable copy buttons on code blocks.                                   |
+| `disableImageZoom`              | `false`     | Disable zoom-to-click on images.                                      |
+| `disableTextInHeader`           | `false`     | Hide site title text in the site header.                              |
+| `enableStyledScrollbar`         | `true`      | Enable custom Tailwind scrollbar.                                     |
+| `fingerprintAlgorithm`          | `"sha512"`  | SRI hash algorithm for CSS/JS bundles.                                |
+| `mainSections`                  | `["posts"]` | List of content sections used for recent articles on homepage.        |
+| `description`                   | -           | Site meta description and schema description.                         |
+| `keywords`                      | -           | Site meta keywords and schema keywords.                               |
+| `robots`                        | -           | Site-level robots meta tag.                                           |
+| `smartTOC`                      | `true`      | Use smart table of contents that scrolls with the page.               |
+| `smartTOCHideUnfocusedChildren` | `false`     | Collapse inactive nested table-of-contents entries.                   |
+| `showAppearanceSwitcher`        | `true`      | Show light/dark mode toggle in header.                                |
+| `thumbnailAspectRatio`          | `1.5`       | Article card thumbnail aspect ratio preference (decimal or fraction). |
+| `copyright`                     | -           | Copyright text (where `{ year }` is replaced with the current year).  |
 
 Note: `thumbnailAspectRatio` is a preference, but the thumbnail height can grow taller on list pages when article titles
 or summaries are extremely long (most likely on tablet devices).

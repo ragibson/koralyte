@@ -74,7 +74,6 @@ enableEmoji = true
   autoSwitchAppearance = true
   enableSearch = true
   enableCodeCopy = true
-  disableImageOptimization = true
   disableImageZoom = false
   disableTextInHeader = false
   enableStyledScrollbar = true
