@@ -3,6 +3,8 @@
 An elegant, minimalist Hugo theme for creating clean websites and blogs. It is designed to be simple and have a strong
 focus on clean code, maintainability, and alignment with best practices.
 
+_All_ code is human reviewed or human written.
+
 This theme powers my personal website: <https://ryanagibson.com/>.
 
 ## Features
