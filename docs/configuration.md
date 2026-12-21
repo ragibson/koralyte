@@ -104,7 +104,6 @@ Options marked "Yes" below can be overridden per page in the front matter.
 | Key           | Default | Description                         |
 | ------------- | ------- | ----------------------------------- |
 | `showSummary` | `true`  | Show content summary in list views. |
-| `showCards`   | `true`  | Display list items as cards.        |
 
 ## `[params.taxonomy]`
 
@@ -162,7 +161,6 @@ Each page has optional parameters in the front matter:
 | `hideFeatureImage`  | Hide the page's feature image.                                               |
 | `excludeFromSearch` | Exclude the page from the search index and sitemap.                          |
 | `robots`            | Override the site-level robots meta tag.                                     |
-| `showCards`         | Override whether this page is displayed as a card in lists.                  |
 | `showSummary`       | Override `params.list.showSummary`.                                          |
 | `xml`               | Set to `false` to exclude the page from `sitemap.xml`.                       |
 

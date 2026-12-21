@@ -113,7 +113,6 @@ enableEmoji = true
 
   [params.list]
     showSummary = true
-    showCards = true
 
   [params.sitemap]
     excludedKinds = ["taxonomy", "term"]

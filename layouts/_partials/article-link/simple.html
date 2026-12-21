@@ -1,20 +1,9 @@
-{{ $cardClasses := "flex flex-col md:flex-row relative" }}
-{{ $imgWrapperClasses := "" }}
-{{ $cardContentClasses := "" }}
-
-{{ if partial "functions/page-param.html" (dict "page" . "section" "list" "key" "showCards") }}
-	{{ $cardClasses = printf "%s overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600" $cardClasses }}
-	{{ $cardContentClasses = "p-4" }}
-{{ else }}
-	{{ $imgWrapperClasses = "shadow-thumbnail md:mr-7" }}
-	{{ $cardContentClasses = "mt-3 md:mt-0" }}
-{{ end }}
-
 {{ $featuredURL := partial "helpers/featured-image-url.html" . }}
 
-<article class="article-link--simple {{ $cardClasses }}">
+<article
+	class="article-link--simple flex flex-col md:flex-row relative overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
 	{{ with $featuredURL }}
-		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio) w-full md:w-72 {{ $imgWrapperClasses }}">
+		<div class="flex-none relative overflow-hidden aspect-(--thumbnail-aspect-ratio) w-full md:w-72">
 			<img
 				src="{{ . }}"
 				alt=""
@@ -24,7 +13,7 @@
 				class="nozoom not-prose absolute inset-0 size-full object-cover">
 		</div>
 	{{ end }}
-	<div class="{{ $cardContentClasses }}">
+	<div class="p-4">
 		<header class="items-center text-start text-xl font-semibold">
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a

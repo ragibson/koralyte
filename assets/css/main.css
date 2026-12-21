@@ -10,10 +10,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --shadow-thumbnail: 5px 5px 20px 1px rgb(0 0 0 / 0.3);
-}
-
 @utility kl-border-color {
   @apply border-slate-300 dark:border-slate-700;
 }

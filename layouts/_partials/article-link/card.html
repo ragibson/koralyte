@@ -30,14 +30,14 @@
 					href="{{ $page.RelPermalink }}"
 				{{ end }}
 				class="not-prose before:absolute before:inset-0 decoration-blue-500 dark:text-white text-xl font-bold text-slate-800 hover:underline hover:underline-offset-2">
-				<h2>
+				<h3>
 					{{ $page.Title | emojify }}
 					{{ if $page.Params.externalUrl }}
 						<span class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
 							&#8599;
 						</span>
 					{{ end }}
-				</h2>
+				</h3>
 			</a>
 			{{/* gotmplfmt-ignore-end */}}
 		</header>

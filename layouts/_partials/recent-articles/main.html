@@ -1,15 +1,18 @@
 {{ $showMoreLinkDest := site.Params.homepage.showMoreLinkDest }}
 {{ if site.Params.homepage.showRecent }}
-	<h2 class="mt-8 text-2xl font-extrabold mb-10">{{ i18n "recent.heading" | emojify }}</h2>
+	{{ $recentArticles := first site.Params.homepage.showRecentItems (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+	{{ with $recentArticles }}
+		<h2 class="mt-8 text-2xl font-extrabold mb-10">{{ i18n "recent.heading" | emojify }}</h2>
 
-	{{ partial "recent-articles/cardview.html" . }}
+		{{ partial "recent-articles/cardview.html" . }}
 
-	{{ if site.Params.homepage.showMoreLink }}
-		<div class="mt-10 flex justify-center">
-			<a href="{{ $showMoreLinkDest | relLangURL }}"
-				class="bg-transparent hover:text-blue-500 prose dark:prose-invert font-semibold py-2 px-4 border border-blue-500 hover:border-transparent rounded-sm">
-				{{ i18n "recent.show_more" | markdownify }}
-			</a>
-		</div>
+		{{ if site.Params.homepage.showMoreLink }}
+			<div class="mt-10 flex justify-center">
+				<a href="{{ $showMoreLinkDest | relLangURL }}"
+					class="bg-transparent hover:text-blue-500 prose dark:prose-invert font-semibold py-2 px-4 border border-blue-500 hover:border-transparent rounded-sm">
+					{{ i18n "recent.show_more" | markdownify }}
+				</a>
+			</div>
+		{{ end }}
 	{{ end }}
 {{ end }}
