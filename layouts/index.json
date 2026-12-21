@@ -6,8 +6,10 @@
 {{- range $pages -}}
 	{{- if not .Params.excludeFromSearch -}}
 		{{- $sectionTitle := "" -}}
-		{{- with site.GetPage "section" .Section -}}
-			{{- $sectionTitle = .Title | emojify -}}
+		{{- with .Section -}}
+			{{- with site.GetPage "section" . -}}
+				{{- $sectionTitle = .Title | emojify -}}
+			{{- end -}}
 		{{- end -}}
 		{{- $entry := dict
 			"title" (.Title | emojify)

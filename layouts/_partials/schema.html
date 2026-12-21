@@ -7,7 +7,8 @@
   <script type="application/ld+json">
   {{ $schema | jsonify | safeJS }}
   </script>
-{{ else }}
+{{ else if not (in (slice "taxonomy" "term" "404") .Kind) }}
+	{{- /* Taxonomy/term pages are intentionally kept out of search indexes in head.html. */ -}}
 	{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
 	{{ $schema := dict
 		"@context" "https://schema.org"
@@ -18,7 +19,7 @@
 	{{ if .IsPage }}
 		{{ $schema = merge $schema (dict "@type" "Article" "headline" .Title "mainEntityOfPage" .Permalink "wordCount" .WordCount) }}
 		{{ with site.Params.author.name }}{{ $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) }}{{ end }}
-		{{ with site.GetPage .Section }}{{ $schema = merge $schema (dict "articleSection" .Title) }}{{ end }}
+		{{ with .Section }}{{ with site.GetPage "section" . }}{{ $schema = merge $schema (dict "articleSection" .Title) }}{{ end }}{{ end }}
 	{{ end }}
 	{{ with .Description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
 	{{ with site.Language.Locale }}{{ $schema = merge $schema (dict "inLanguage" .) }}{{ end }}
