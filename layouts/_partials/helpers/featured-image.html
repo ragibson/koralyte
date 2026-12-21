@@ -1,11 +1,7 @@
 {{/* Returns the featured image resource for a page, or empty string if none.
-  Called with the page context (.) or a dict with a "page" key.
-  Respects .Params.hideFeatureImage.
-*/}}
+     Called with the page context (.)
+     Respects .Params.hideFeatureImage. */}}
 {{ $page := . }}
-{{ if reflect.IsMap . }}
-	{{ $page = .page }}
-{{ end }}
 {{ $featured := "" }}
 
 {{ if not $page.Params.hideFeatureImage }}
@@ -19,8 +15,12 @@
 			{{ end }}
 		{{ end }}
 	{{ end }}
+	{{ if and $page.Params.featureimage (not $featured) }}
+		{{ warnf "featured-image: %q missing for %s" $page.Params.featureimage $page.RelPermalink }}
+	{{ end }}
 	{{ if not $featured }}
 		{{ $images := $page.Resources.ByType "image" }}
+		{{/* Final fallback for images named *feature*, *cover*, then *thumbnail* */}}
 		{{ range slice "*feature*" "*cover*" "*thumbnail*" }}
 			{{ if not $featured }}{{ $featured = $images.GetMatch . }}{{ end }}
 		{{ end }}

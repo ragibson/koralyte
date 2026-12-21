@@ -6,15 +6,11 @@
 	{{ else }}
 		{{ $image = resources.Get . }}
 	{{ end }}
+	{{ if not $image }}
+		{{ warnf "author-image: %q missing (params.author.image)" . }}
+	{{ end }}
 	{{ with $image }}
-		{{ $src := . }}
-		{{ $zoom := . }}
-		{{ if not (or site.Params.disableImageOptimization (eq .MediaType.SubType "svg")) }}
-			{{ $src = .Fill $ }}
-			{{ $shortSide := int (math.Min .Width .Height) }}
-			{{ $zoom = .Crop (printf "%dx%d Center" $shortSide $shortSide) }}
-		{{ end }}
-		{{ $urls = dict "src" $src.RelPermalink "zoom" $zoom.RelPermalink }}
+		{{ $urls = dict "src" .RelPermalink "zoom" .RelPermalink }}
 	{{ end }}
 {{ end }}
 {{ return $urls }}
