@@ -52,3 +52,6 @@ search:
 recent:
   heading: "Recent"
   show_more: "Show more"
+
+taxonomy:
+  article_count: "Article count"
