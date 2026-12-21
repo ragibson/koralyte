@@ -2,6 +2,7 @@
 {{/* KaTeX changes heading text during rendering, so we need to fix Hugo's anchors. */}}
 {{ if and (in .Text `\(`) .Position.Filename }}
 	{{ $source := index (split (readFile .Position.Filename) "\n") (sub .Position.LineNumber 1) }}
+	{{/* Heuristic that if the anchor's id is already set by hand (e.g., {#id1} or {id="id2"}), we do nothing. */}}
 	{{ if not (findRE `\{[^{}]*(?:#|\bid\s*=)[^{}]*\}` $source) }}
 		{{/* Recompute anchor from rendered plain text and save mapping for the TOC. */}}
 		{{ $anchor = anchorize (.Text | plainify | htmlUnescape) }}
