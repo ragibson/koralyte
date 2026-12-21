@@ -3,6 +3,7 @@
 	{{ $current := $paginator.PageNumber }}
 	{{ $min := math.Max 1 (sub $current 2) }}
 	{{ $max := math.Min $paginator.TotalPages (add $current 2) }}
+	{{/* showEllipsis will keep track of a range of pages that are not shown in order to render "..." just once. */}}
 	{{ $showEllipsis := false }}
 	<nav aria-label="{{ i18n "nav.pagination" }}">
 		<ul class="flex flex-row mt-8 justify-center">
