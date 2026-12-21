@@ -52,9 +52,9 @@
 		{{ if $showThemeAttribution }}
 			<p class="text-xs text-slate-500 dark:text-slate-400">
 				{{ $hugo := `<a class="hover:underline hover:decoration-blue-400 hover:text-blue-500"
-          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>` }}
+					href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>` }}
 				{{ $theme := `<a class="hover:underline hover:decoration-blue-400 hover:text-blue-500"
-          href="https://github.com/ragibson/koralyte" target="_blank" rel="noopener noreferrer">Koralyte</a>` }}
+					href="https://github.com/ragibson/koralyte" target="_blank" rel="noopener noreferrer">Koralyte</a>` }}
 				{{ i18n "footer.powered_by" (dict "Hugo" $hugo "Theme" $theme) | safeHTML }}
 			</p>
 		{{ end }}

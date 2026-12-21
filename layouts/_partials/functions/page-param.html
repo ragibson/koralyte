@@ -1,5 +1,5 @@
 {{/* Helper to resolve parameters. First, page front matter overrides, then site params, and then a final default.
-	 For example, partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showAuthor") */}}
+	For example, partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showAuthor") */}}
 {{- $key := lower .key -}}
 {{- $value := .default -}}
 {{- if isset .page.Params $key -}}

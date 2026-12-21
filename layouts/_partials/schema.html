@@ -4,9 +4,9 @@
 	{{ with site.Language.Locale }}{{ $schema = merge $schema (dict "inLanguage" .) }}{{ end }}
 	{{ with site.Params.keywords }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
 	{{ with site.Params.author.name }}{{ $schema = merge $schema (dict "publisher" (dict "@type" "Person" "name" .)) }}{{ end }}
-  <script type="application/ld+json">
-  {{ $schema | jsonify | safeJS }}
-  </script>
+	<script type="application/ld+json">
+		{{ $schema | jsonify | safeJS }}
+	</script>
 {{ else if not (in (slice "taxonomy" "term" "404") .Kind) }}
 	{{- /* Taxonomy/term pages are intentionally kept out of search indexes in head.html. */ -}}
 	{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
@@ -28,7 +28,7 @@
 	{{ with .ExpiryDate }}{{ $schema = merge $schema (dict "expires" (.Format $iso8601)) }}{{ end }}
 	{{ with .Lastmod }}{{ $schema = merge $schema (dict "dateModified" (.Format $iso8601)) }}{{ end }}
 	{{ with or .Keywords .Params.tags }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
-  <script type="application/ld+json">
-   {{ $schema | jsonify | safeJS }}
-  </script>
+	<script type="application/ld+json">
+		{{ $schema | jsonify | safeJS }}
+	</script>
 {{ end }}

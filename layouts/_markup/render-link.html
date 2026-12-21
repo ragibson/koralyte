@@ -1,5 +1,5 @@
 {{/* From Hugo, Apache v2 license
-  https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/_markup/render-link.html
+	https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/_markup/render-link.html
 */}}
 {{- $u := urls.Parse .Destination -}}
 {{- $href := $u.String -}}
@@ -23,9 +23,9 @@
 {{- end -}}
 
 {{/* Open external links in a new tab if
-  configured to do so by the page param externalLinkForceNewTab
-  or site param article.externalLinkForceNewTab
-  and the link starts with http: or https:
+	configured to do so by the page param externalLinkForceNewTab
+	or site param article.externalLinkForceNewTab
+	and the link starts with http: or https:
 */}}
 {{- $forceNewTab := partial "functions/page-param.html" (dict "page" .Page "section" "article" "key" "externalLinkForceNewTab") -}}
 {{- $isExternal := partial "functions/is-external.html" .Destination -}}
