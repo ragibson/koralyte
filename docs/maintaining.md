@@ -4,7 +4,7 @@
 
 - Hugo Extended v0.169.0+
 - Node.js 22+
-- pnpm 12.26+ (pinned to 12.29.0 via `packageManager` in `package.json`)
+- pnpm 12.26+
 - Go 1.26+
 
 I currently have `pnpm-workspace.yaml` set to pull dependencies for Linux, macOS, and Windows, but you can drop the
