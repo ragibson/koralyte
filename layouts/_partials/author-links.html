@@ -2,7 +2,7 @@
 	<div class="flex flex-wrap text-slate-400 dark:text-slate-500 gap-2">
 		{{ range $links := . }}
 			{{ range $name, $url := $links }}
-				{{ $isEmail := or (eq $name "email") (eq $name "envelope") (strings.HasPrefix $url "mailto:") }}
+				{{ $isEmail := partial "functions/is-email-link.html" (dict "name" $name "url" $url) }}
 				{{ $iconName := cond (eq $name "email") "envelope" $name }}
 				{{ $label := cond $isEmail "Email" ($name | title) }}
 				<a

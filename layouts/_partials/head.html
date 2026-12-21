@@ -4,7 +4,7 @@
 	{{ with partialCached "helpers/thumbnail-aspect-ratio.html" site site.Language.Lang }}
 		<style>:root { --thumbnail-aspect-ratio: {{ . | safeCSS }}; }</style>
 	{{ end }}
-	{{/* Matching light mode (--color-white: 255, 255, 255) and dark mode (--color-slate-800: 30, 41, 59). */}}
+	{{/* Matching light mode (--color-white: 255, 255, 255). appearance.js will rewrite this for dark mode. */}}
 	<meta name="theme-color" content="#ffffff">
 
 	{{/* Title */}}
@@ -22,6 +22,7 @@
 		<meta name="keywords" content="{{ delimit . ", " }}">
 	{{ end }}
 	{{ $robots := .Params.robots | default site.Params.robots }}
+	{{/* Intentionally keeping all taxonomy/term pages out of search indexes. */}}
 	{{ if in (slice "taxonomy" "term") .Kind }}
 		{{ $robots = "noindex, follow" }}
 	{{ end }}
@@ -40,7 +41,7 @@
 	{{ with site.Params.author.links }}
 		{{ range $links := . }}
 			{{ range $name, $url := $links }}
-				{{ if and (ne $name "email") (ne $name "envelope") (not (strings.HasPrefix $url "mailto:")) }}
+				{{ if not (partial "functions/is-email-link.html" (dict "name" $name "url" $url)) }}
 					<link href="{{ $url }}" rel="me">
 				{{ end }}
 			{{ end }}
@@ -50,9 +51,9 @@
 	{{/* Social */}}
 	{{ partial "opengraph.html" . }}
 	{{ partial "twitter_cards.html" . }}
-	{{ $alg := site.Params.fingerprintAlgorithm }}
 
 	{{/* CSS */}}
+	{{ $alg := site.Params.fingerprintAlgorithm }}
 	{{ $cssResources := slice }}
 	{{ $cssResources = $cssResources | append (resources.Get "css/compiled/main.css") }}
 	{{ with resources.Get "css/custom.css" }}
@@ -70,7 +71,7 @@
 
 	{{/* Inlined JS to avoid render-blocking request. This must run before paint for dark mode */}}
 	{{ $jsAppearance := resources.Get "js/appearance.js" | resources.Minify }}
-  <script>{{ $jsAppearance.Content | safeJS }}</script>
+	<script>{{ $jsAppearance.Content | safeJS }}</script>
 
 	{{/* JS deferred */}}
 	{{ $jsResources := slice }}
@@ -95,16 +96,14 @@
 	{{ $jsResources = $jsResources | append (resources.Get "js/print-support.js") }}
 	{{ $jsResources = $jsResources | append (resources.Get "js/email.js") }}
 	{{ $jsResources = $jsResources | append (resources.Get "js/footnotes.js") }}
-	{{ if $jsResources }}
-		{{ $bundleJS := $jsResources | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint $alg }}
-    <script
-			defer
-			id="script-bundle"
-			src="{{ $bundleJS.RelPermalink }}"
-			integrity="{{ $bundleJS.Data.Integrity }}"
-			data-copy="{{ i18n "code.copy" }}"
-			data-copied="{{ i18n "code.copied" }}"></script>
-	{{ end }}
+	{{ $bundleJS := $jsResources | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint $alg }}
+	<script
+		defer
+		id="script-bundle"
+		src="{{ $bundleJS.RelPermalink }}"
+		integrity="{{ $bundleJS.Data.Integrity }}"
+		data-copy="{{ i18n "code.copy" }}"
+		data-copied="{{ i18n "code.copied" }}"></script>
 
 	{{/* Conditional loaded resources */}}
 	{{ partial "vendor.html" . }}
