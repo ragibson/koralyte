@@ -14,7 +14,7 @@
 		</div>
 	{{ end }}
 	<div class="p-4">
-		<header class="items-center text-start text-xl font-semibold">
+		<header class="text-start text-xl font-semibold">
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a
 				{{ with .Params.externalUrl }}
@@ -26,7 +26,7 @@
 				<h2>
 					{{ .Title | emojify }}
 					{{ if .Params.externalUrl }}
-						<span class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
+						<span aria-hidden="true" class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
 							&#8599;
 						</span>
 					{{ end }}

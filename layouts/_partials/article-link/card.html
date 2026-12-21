@@ -33,7 +33,7 @@
 				<h3>
 					{{ $page.Title | emojify }}
 					{{ if $page.Params.externalUrl }}
-						<span class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
+						<span aria-hidden="true" class="cursor-default align-top text-xs text-slate-400 dark:text-slate-500">
 							&#8599;
 						</span>
 					{{ end }}
