@@ -77,7 +77,7 @@ that greatly weakened my trust in the project, a repository
 [replacing Congo's copyright notice with its own](https://github.com/nunocoracao/blowfish/commit/10bf07a7b7a5c9cac9e7246de179b9edc46ae4e6),
 despite the MIT license requiring the original notice to be preserved.
 
-Both upstream themes are credited in [LICENSE](LICENSE). Based on a code provenance calculation in November 2026:
+Both upstream themes are credited in [LICENSE](LICENSE). Based on a code provenance calculation for v2.0.0:
 
-- ~5% of the codebase is from Blowfish
-- ~3% of the codebase is from Congo
+- ~3.5% of the codebase is from Blowfish
+- ~1.5% of the codebase is from Congo
