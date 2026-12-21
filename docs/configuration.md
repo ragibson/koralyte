@@ -19,6 +19,9 @@ and `menus` shallowly by default. For other categories, you would have to explic
 You can actually set `_merge` at the root of the configuration to apply to all categories, but Hugo's documentation
 warns that this is insecure.
 
+TODO: some theme partials include references to unused configuration variables, so we could reasonably remove those as
+dead code rather than allowing an undocumented override.
+
 ## Root-level site settings
 
 Copy these directly into your site configuration. Hugo will not use them by default.
