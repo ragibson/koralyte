@@ -2,17 +2,17 @@
 	class="{{ if not site.Params.homepage.showRecent }}
 	h-full
 {{ end }} flex flex-col items-center justify-center text-center">
-	<header class="relative px-1 py-1 flex flex-col items-center mb-3 mt-36">
+	<header class="px-1 py-1 flex flex-col items-center mb-3 mt-36">
 		{{ with partial "helpers/author-image.html" }}
 			<img
-				class="mb-2 h-36 w-36 rounded-full"
+				class="mb-2 h-36 w-36 rounded-full object-cover"
 				width="144"
 				height="144"
 				alt="{{ site.Params.author.name | default (i18n "author.byline_title") }}"
 				loading="eager"
 				fetchpriority="high"
-				src="{{ .src }}"
-				data-zoom-src="{{ .zoom }}">
+				decoding="async"
+				src="{{ .src }}">
 		{{ end }}
 		<h1 class="text-4xl font-extrabold">
 			{{ site.Params.author.name | default site.Title }}
@@ -22,12 +22,18 @@
 				{{ . | markdownify }}
 			</h2>
 		{{ end }}
-		<div class="mt-1 text-2xl">
-			{{ partialCached "author-links.html" . }}
-		</div>
+		{{ if site.Params.author.links }}
+			<div class="mt-1 text-2xl">
+				{{ partialCached "author-links.html" . }}
+			</div>
+		{{ end }}
 	</header>
-	<section class="prose dark:prose-invert w-full">{{ .Content }}</section>
+	{{ if .Content }}
+		<section class="prose dark:prose-invert w-full">{{ .Content }}</section>
+	{{ end }}
 </article>
-<section>
-	{{ partial "recent-articles/main.html" . }}
-</section>
+{{ if site.Params.homepage.showRecent }}
+	<section>
+		{{ partial "recent-articles/main.html" . }}
+	</section>
+{{ end }}
