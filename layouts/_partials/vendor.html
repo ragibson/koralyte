@@ -30,6 +30,6 @@
 		src="{{ $katexJS.RelPermalink }}"
 		integrity="{{ $katexJS.Data.Integrity }}"
 		onload="renderMathInElement(document.body)"></script>
-	{{/* Need to explicitly emit the KaTeX fonts used in their CSS. */}}
-	{{ range resources.Match "lib/katex/fonts/*" }}{{ $_ := .Publish }}{{ end }}
+	{{/* Need to explicitly emit the woff2 KaTeX fonts referenced by their CSS (see scripts/vendor-copy.js). */}}
+	{{ range resources.Match "lib/katex/fonts/*.woff2" }}{{ $_ := .Publish }}{{ end }}
 {{ end }}

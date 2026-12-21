@@ -54,7 +54,11 @@
     },
     {
       "from": "node_modules/katex/dist/fonts/",
-      "to": "assets/lib/katex/fonts/"
+      "to": "assets/lib/katex/fonts/",
+      "excludeExtensions": [
+        ".woff",
+        ".ttf"
+      ]
     },
     {
       "from": "node_modules/fuse.js/dist/fuse.min.cjs",
