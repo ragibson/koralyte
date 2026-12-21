@@ -1,9 +1,6 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	{{ with partialCached "helpers/thumbnail-aspect-ratio.html" site site.Language.Lang }}
-		<style>:root { --thumbnail-aspect-ratio: {{ . | safeCSS }}; }</style>
-	{{ end }}
 	{{/* Matching light mode (--color-white: 255, 255, 255). appearance.js will rewrite this for dark mode. */}}
 	<meta name="theme-color" content="#ffffff">
 
@@ -56,6 +53,10 @@
 	{{ $alg := site.Params.fingerprintAlgorithm }}
 	{{ $cssResources := slice }}
 	{{ $cssResources = $cssResources | append (resources.Get "css/compiled/main.css") }}
+	{{ with partialCached "helpers/thumbnail-aspect-ratio.html" site site.Language.Lang }}
+		{{ $themeVars := resources.FromString (printf "css/theme-vars.%s.css" site.Language.Lang) (printf ":root { --thumbnail-aspect-ratio: %s; }" .) }}
+		{{ $cssResources = $cssResources | append $themeVars }}
+	{{ end }}
 	{{ with resources.Get "css/custom.css" }}
 		{{ $cssResources = $cssResources | append . }}
 	{{ end }}

@@ -78,6 +78,8 @@ enableEmoji = true
   mainSections = ["posts"]
   showAppearanceSwitcher = true
   smartTOC = true
+  smartTOCHideUnfocusedChildren = false
+  thumbnailAspectRatio = 1.5
 
   [params.footer]
     showMenu = true

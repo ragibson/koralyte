@@ -52,6 +52,8 @@ Copy these directly into your site configuration. Hugo will not use them by defa
 | `showAppearanceSwitcher`        | `true`      | Show light/dark mode toggle in header.                                |
 | `thumbnailAspectRatio`          | `1.5`       | Article card thumbnail aspect ratio preference (decimal or fraction). |
 | `copyright`                     | -           | Copyright text (where `{ year }` is replaced with the current year).  |
+| `images`                        | -           | Default social image paths or URLs.                                   |
+| `xml`                           | `true`      | Whether to include pages in `sitemap.xml` by default.                 |
 
 Note: `thumbnailAspectRatio` is a preference, but the thumbnail height can grow taller on list pages when article titles
 or summaries are extremely long (most likely on tablet devices).
@@ -103,15 +105,21 @@ Options marked "Yes" below can be overridden per page in the front matter.
 
 ## `[params.taxonomy]`
 
-| Key                      | Default | Description                                     |
-| ------------------------ | ------- | ----------------------------------------------- |
-| `taxonomy.showTermCount` | `true`  | Show number of items per term in taxonomy list. |
+| Key             | Default | Description                                                  |
+| --------------- | ------- | ------------------------------------------------------------ |
+| `showTermCount` | `true`  | Show number of items per term (tag) in taxonomy (tags) list. |
 
 ## `[params.sitemap]`
 
 | Key             | Default                | Description                            |
 | --------------- | ---------------------- | -------------------------------------- |
 | `excludedKinds` | `["taxonomy", "term"]` | Content kinds to exclude from sitemap. |
+
+## `[params.social]`
+
+| Key       | Default | Description                                                   |
+| --------- | ------- | ------------------------------------------------------------- |
+| `twitter` | -       | User handle for the `twitter:site` meta tag (without the `@`. |
 
 ## Author and social links
 
@@ -134,8 +142,8 @@ In your site's configuration, you can also set your personal information to be u
 `links` entries render with the icons in `assets/icons`. You can add more in `assets/icons/`.
 
 Importantly, the `email` setting in the author parameters does NOT get obfuscated since it gets included in RSS feeds
-(managingEditor, webMaster, author). The `envelope` entry in `links` gets obfuscated in the page source so that it
-doesn't appear in the site's plain text to avoid some bot scraping attempts.
+(managingEditor, webMaster, author). The `envelope` (or `email`) entry in `links` gets obfuscated in the page source so
+that it doesn't appear in the site's plain text to avoid some bot scraping attempts.
 
 - **Social:** `bluesky`, `envelope`, `github`, `google-scholar`, `ko-fi`, `linkedin`, `orcid`, `researchgate`, `rss`,
   `x-twitter`, `youtube`
@@ -153,18 +161,55 @@ You can set the following under, e.g., `[languages.en.params]`:
 
 Each page has optional parameters in the front matter:
 
-| Key                 | Description                                                                  |
-| ------------------- | ---------------------------------------------------------------------------- |
-| `externalUrl`       | External link used in lists and search (excludes the page from the sitemap). |
-| `images`            | Featured image paths or URLs, used for cards, RSS, and social metadata.      |
-| `hideFeatureImage`  | Hide the page's feature image.                                               |
-| `excludeFromSearch` | Exclude the page from the search index and sitemap.                          |
-| `robots`            | Override the site-level robots meta tag.                                     |
-| `showSummary`       | Override `params.list.showSummary`.                                          |
-| `xml`               | Set to `false` to exclude the page from `sitemap.xml`.                       |
+| Key                 | Description                                                                      |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `description`       | Meta description and JSON-LD description (would take precedence over `summary`). |
+| `keywords`          | Comma-separated or list of page keywords for JSON-LD metadata.                   |
+| `externalUrl`       | External link used in lists and search (excludes the page from the sitemap).     |
+| `images`            | Featured image paths or URLs, used for cards, RSS, and social metadata.          |
+| `hideFeatureImage`  | Hide the page's feature image.                                                   |
+| `excludeFromSearch` | Exclude the page from the search index and sitemap.                              |
+| `robots`            | Override the site-level robots meta tag.                                         |
+| `showSummary`       | Override `params.list.showSummary`.                                              |
+| `xml`               | Override `params.xml` for `sitemap.xml` per page.                                |
 
 If no `images` is specified, images from the page bundle matching `*feature*`, `*cover*`, or `*thumbnail*` will be used
 instead.
+
+## Menus
+
+Header and footer navigation is configurable in `hugo.toml`.
+- These settings go in the `[[menus.main]]` and `[[menus.footer]]` sections of `hugo.toml`.
+- `pre` lets you use an icon name to render an icon beside the label.
+- `parent` on `menus.main` lets you create nested dropdown menus.Configure header (`[[menus.main]]`) and footer (`[[menus.footer]]`) navigation in your site's `hugo.toml`.
+
+```toml
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  pre = "rss"
+  weight = 10
+
+[[menus.main]]
+  identifier = "more"
+  name = "More"
+  weight = 20
+
+[[menus.main]]
+  name = "Tags"
+  pageRef = "/tags"
+  parent = "more"
+  weight = 10
+```
+
+## Google Analytics
+
+Google Analytics is included automatically in production builds via Hugo's built-in:
+
+```toml
+[services.googleAnalytics]
+  id = "G-XXXXXXXXXX"
+```
 
 ## Extension hooks
 
