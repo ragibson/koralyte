@@ -4,6 +4,7 @@
 	{{ if partial "functions/is-external.html" .entry.URL }} target="_blank" rel="noopener noreferrer" {{ end }}
 {{ end }}
 {{ if not .entry.Name }}
+	{{/* Use icon name by default for screen readers. */}}
 	{{ with .entry.Pre }} aria-label="{{ . }}" {{ end }}
 {{ end }}
 {{ end }}

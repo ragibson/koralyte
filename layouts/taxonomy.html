@@ -1,6 +1,6 @@
 {{ define "main" }}
-<header class="mt-5">
-	{{ partial "header/title.html" (dict "title" .Title "margin" "mt-5") }}
+<header>
+	{{ partial "header/title.html" .Title }}
 </header>
 
 {{ if .Content }}
