@@ -3,7 +3,7 @@
   "version": "1.4.4",
   "private": true,
   "description": "Koralyte - an elegant, minimalist Hugo theme for creating clean websites and blogs.",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22",
     "npm": "please-use-pnpm",
