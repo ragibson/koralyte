@@ -156,12 +156,15 @@ Each page has optional parameters in the front matter:
 | Key                 | Description                                                                  |
 | ------------------- | ---------------------------------------------------------------------------- |
 | `externalUrl`       | External link used in lists and search (excludes the page from the sitemap). |
-| `featureimage`      | Featured image path or URL.                                                  |
+| `images`            | Featured image paths or URLs, used for cards, RSS, and social metadata.      |
 | `hideFeatureImage`  | Hide the page's feature image.                                               |
 | `excludeFromSearch` | Exclude the page from the search index and sitemap.                          |
 | `robots`            | Override the site-level robots meta tag.                                     |
 | `showSummary`       | Override `params.list.showSummary`.                                          |
 | `xml`               | Set to `false` to exclude the page from `sitemap.xml`.                       |
+
+If no `images` is specified, images from the page bundle matching `*feature*`, `*cover*`, or `*thumbnail*` will be used
+instead.
 
 ## Extension hooks
 

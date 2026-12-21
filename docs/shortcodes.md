@@ -32,8 +32,6 @@ parameters:
 - `max-w-65ch` limits the image to 65 characters wide
 - `center-figure` centers the image
 
-TODO: should these be replaced with Tailwind classes instead? `max-w-[65ch]` and `mx-auto`?
-
 ```hugo
 {{< figure src="image.jpg" class="max-w-65ch" figureClass="center-figure" >}}
 ```

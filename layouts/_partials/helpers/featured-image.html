@@ -1,29 +1,33 @@
 {{/* Returns the featured image resource for a page, or empty string if none.
 	Called with the page context (.)
+	Uses Hugo's standard `images` front matter and then falls back to files named *feature*, *cover*, or *thumbnail*.
 	Respects .Params.hideFeatureImage. */}}
 {{ $page := . }}
 {{ $featured := "" }}
 
 {{ if not $page.Params.hideFeatureImage }}
-	{{ with $page.Params.featureimage }}
-		{{ $url := . }}
-		{{ if partial "functions/is-external.html" $url }}
-			{{ with try (resources.GetRemote $url) }}
-				{{ with .Err }}
-					{{ warnf "featured-image: failed to fetch %q for %s: %s" $url $page.RelPermalink . }}
-				{{ else with .Value }}
-					{{ $featured = . }}
-				{{ else }}
-					{{ warnf "featured-image: %q not found for %s" $url $page.RelPermalink }}
+	{{ with $page.Params.images }}
+		{{ with index . 0 }}
+			{{ $url := . }}
+			{{ if partial "functions/is-external.html" $url }}
+				{{ with try (resources.GetRemote $url) }}
+					{{ with .Err }}
+						{{ warnf "featured-image: failed to fetch %q for %s: %s" $url $page.RelPermalink . }}
+					{{ else with .Value }}
+						{{ $featured = . }}
+					{{ else }}
+						{{ warnf "featured-image: %q not found for %s" $url $page.RelPermalink }}
+					{{ end }}
 				{{ end }}
-			{{ end }}
-		{{ else }}
-			{{ $featured = $page.Resources.Get $url }}
-			{{ if not $featured }}
-				{{ $featured = resources.Get $url }}
-			{{ end }}
-			{{ if not $featured }}
-				{{ warnf "featured-image: %q missing for %s" $url $page.RelPermalink }}
+			{{ else }}
+				{{ $path := strings.TrimPrefix "./" $url }}
+				{{ $featured = $page.Resources.Get $path }}
+				{{ if not $featured }}
+					{{ $featured = resources.Get $path }}
+				{{ end }}
+				{{ if not $featured }}
+					{{ warnf "featured-image: %q missing for %s" $url $page.RelPermalink }}
+				{{ end }}
 			{{ end }}
 		{{ end }}
 	{{ end }}
