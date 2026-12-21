@@ -179,9 +179,11 @@ instead.
 ## Menus
 
 Header and footer navigation is configurable in `hugo.toml`.
+
 - These settings go in the `[[menus.main]]` and `[[menus.footer]]` sections of `hugo.toml`.
 - `pre` lets you use an icon name to render an icon beside the label.
-- `parent` on `menus.main` lets you create nested dropdown menus.Configure header (`[[menus.main]]`) and footer (`[[menus.footer]]`) navigation in your site's `hugo.toml`.
+- `parent` on `menus.main` lets you create nested dropdown menus.Configure header (`[[menus.main]]`) and footer
+  (`[[menus.footer]]`) navigation in your site's `hugo.toml`.
 
 ```toml
 [[menus.main]]

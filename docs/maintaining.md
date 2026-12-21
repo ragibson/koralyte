@@ -172,3 +172,26 @@ koralyte/
 ├── .prettierrc            # Prettier formatting config
 ├── .prettierignore        # Prettier formatting ignore rules
 ```
+
+## Planned/potential improvements (or TODOs/HACKs)
+
+There are some larger improvements that we noted in the review for v2.0.0, but I did not want to focus on fixing them
+immediately.
+
+- The `scroll-margin-top: 150px` CSS for `.heading-anchor-target` (later read in `toc.js`) doesn't seem to work in all
+  cases (try clicking on a mobile table of contents entry).
+- In the figure helper classes, should we replace `max-w-65ch` and `center-figure` with Tailwind classes (`max-w-[65ch]`
+  and `mx-auto`)? We have `main.css` using `source(none)` so any utility not present in `layouts/` would need a special
+  `@source inline(...)`.
+- Without adding an example site, can we expand `.github/workflows/build.yaml` to generate and test more theme features
+  (posts, tags, menus, code blocks, math headings, images, shortcodes) and run with `--panicOnWarning`?
+- Render KaTeX at build time via `transform.ToMath` in `render-passthrough.html`, then remove the vendored
+  `katex.min.js`, `auto-render.min.js`, and the `{{< katex >}}` shortcode. This will require tweaks to the math
+  detection in `render-heading.html`.
+- Improve math heading anchor rewriting in `render-heading.html` by keeping track of rewritten anchors in `.Page.Store`
+  to prevent duplicate IDs and removing the hacky `readFile`/regex heuristic we currently use.
+- Lazy-load search JavaScript by splitting `search.js` and `fuse.js` out of the main bundle and loading them when search
+  is first opened.
+- Replace the global `{{ define }}` blocks in `layouts/_partials/header/components/` with partials.
+- Remove the vendored `figure-default.html` Hugo fork.
+- Remove any other features hidden behind non-default options that are not reasonably going to be used.
