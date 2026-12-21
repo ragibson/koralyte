@@ -8,7 +8,7 @@
 		integrity="{{ $youtubeLiteCSS.Data.Integrity }}">
 	{{ $youtubeLiteLib := resources.Get "lib/lite-youtube-embed/lite-yt-embed.js" }}
 	{{ $youtubeLiteLib = $youtubeLiteLib | resources.Minify | resources.Fingerprint site.Params.fingerprintAlgorithm }}
-  <script
+	<script
 		defer
 		src="{{ $youtubeLiteLib.RelPermalink }}"
 		integrity="{{ $youtubeLiteLib.Data.Integrity }}"></script>
@@ -25,10 +25,11 @@
 	{{ $katexLib := resources.Get "lib/katex/katex.min.js" }}
 	{{ $katexRenderLib := resources.Get "lib/katex/auto-render.min.js" }}
 	{{ $katexJS := slice $katexLib $katexRenderLib | resources.Concat "js/katex.bundle.js" | resources.Fingerprint site.Params.fingerprintAlgorithm }}
-  <script
+	<script
 		defer
 		src="{{ $katexJS.RelPermalink }}"
 		integrity="{{ $katexJS.Data.Integrity }}"
 		onload="renderMathInElement(document.body)"></script>
+	{{/* Need to explicitly emit the KaTeX fonts used in their CSS. */}}
 	{{ range resources.Match "lib/katex/fonts/*" }}{{ $_ := .Publish }}{{ end }}
 {{ end }}
