@@ -12,15 +12,12 @@ and `menus` shallowly by default. For other categories, you would have to explic
 [markup]
   _merge = "deep"
 
-[imaging]
+[outputs]
   _merge = "shallow"
 ```
 
 You can actually set `_merge` at the root of the configuration to apply to all categories, but Hugo's documentation
 warns that this is insecure.
-
-TODO: some theme partials include references to unused configuration variables, so we could reasonably remove those as
-dead code rather than allowing an undocumented override.
 
 ## Root-level site settings
 
@@ -150,7 +147,6 @@ You can set the following under, e.g., `[languages.en.params]`:
 
 | Key          | Description                             |
 | ------------ | --------------------------------------- |
-| `htmlCode`   | HTML language code.                     |
 | `dateFormat` | Date format (defaults to `:date_long`). |
 
 ## Front matter

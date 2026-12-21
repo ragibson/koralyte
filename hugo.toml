@@ -13,9 +13,6 @@ enableEmoji = true
 [pagination]
   pagerSize = 10
 
-[imaging]
-  anchor = "Center"
-
 [taxonomies]
   tag = "tags"
 
