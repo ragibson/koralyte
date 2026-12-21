@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article>
-	<header id="single_header" class="max-w-article">
+	<header class="max-w-article">
 		{{ partial "header/title.html" .Title }}
 		<div class="mt-1 mb-6 text-base text-slate-500 dark:text-slate-400 print:hidden">
 			{{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
@@ -8,7 +8,6 @@
 		{{ $showAuthor := partial "functions/page-param.html" (dict "page" . "section" "article" "key" "showAuthor") }}
 		{{ if $showAuthor }}
 			{{ partialCached "author.html" . "author" site.Language.Lang }}
-			<div class="mb-5"></div>
 		{{ end }}
 	</header>
 
@@ -31,7 +30,7 @@
 		</div>
 	</section>
 
-	<footer class="pt-8 max-w-article print:hidden">
+	<footer class="max-w-article print:hidden">
 		{{ partial "article-pagination.html" . }}
 	</footer>
 </article>

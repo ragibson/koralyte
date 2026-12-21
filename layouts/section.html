@@ -3,9 +3,11 @@
 	{{ partial "header/title.html" .Title }}
 </header>
 
-<section class="mt-0 mb-10 prose max-w-article dark:prose-invert">
-	{{ .Content }}
-</section>
+{{ if .Content }}
+	<section class="mt-0 mb-10 prose max-w-article dark:prose-invert">
+		{{ .Content }}
+	</section>
+{{ end }}
 
 {{ if gt .Pages 0 }}
 	<section class="space-y-10 w-full">
