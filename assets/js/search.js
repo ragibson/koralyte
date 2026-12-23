@@ -128,7 +128,8 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
       buildIndex();
       return;
     }
-    const results = fuse.search(term);
+    // Treat blank searches as no results. Fuse actually returns everything otherwise.
+    const results = term.trim() === "" ? [] : fuse.search(term);
     let resultsHTML = "";
 
     if (results.length > 0) {
