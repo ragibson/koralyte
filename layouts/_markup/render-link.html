@@ -22,17 +22,16 @@
 	{{- end -}}
 {{- end -}}
 
-{{/* Open external links in a new tab if
-	configured to do so by the page param externalLinkForceNewTab
-	or site param article.externalLinkForceNewTab
-	and the link starts with http: or https:
+{{/* Open external links in a new tab if externalLinkForceNewTab is on (as a page param or site param)
+	 and the link starts with http: or https:. The aria-describedby tag tells screenreaders that the
+	 link opens in a new tab (but does not get added to the link text or article summaries).
 */}}
 {{- $forceNewTab := partial "functions/page-param.html" (dict "page" .Page "section" "article" "key" "externalLinkForceNewTab") -}}
 {{- $isExternal := partial "functions/is-external.html" .Destination -}}
 {{- $newTab := and $forceNewTab $isExternal -}}
 
 <a href="{{ $href }}" {{ with .Title }}title="{{ . }}"{{ end }}
-	{{- if $newTab }} target="_blank" rel="noreferrer"{{ end }}>
+	{{- if $newTab }} target="_blank" rel="noreferrer" aria-describedby="new-tab-note"{{ end }}>
 	{{- .Text | safeHTML -}}
 </a>
 {{- /* Trim EOF */ -}}

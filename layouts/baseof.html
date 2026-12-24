@@ -21,6 +21,8 @@
 				{{ i18n "nav.skip_to_main" }}
 			</a>
 		</div>
+		{{/* Links with target="_blank" explain this to screenreaders with aria-describedby. */}}
+		<span id="new-tab-note" hidden>{{ i18n "nav.opens_new_tab" }}</span>
 		{{ partialCached "header/basic.html" . "header" site.Language.Lang }}
 		<div class="relative flex flex-col grow">
 			<main id="main-content" class="grow">

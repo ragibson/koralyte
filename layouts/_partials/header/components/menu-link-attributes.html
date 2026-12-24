@@ -1,7 +1,9 @@
 {{ define "menu-link-attributes" }}
 {{ if not .button }}
 	href="{{ .entry.URL }}"
-	{{ if partial "functions/is-external.html" .entry.URL }} target="_blank" rel="noopener noreferrer" {{ end }}
+	{{ if partial "functions/is-external.html" .entry.URL }}
+		target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note"
+	{{ end }}
 {{ end }}
 {{ if not .entry.Name }}
 	{{/* Use icon name by default for screen readers. */}}

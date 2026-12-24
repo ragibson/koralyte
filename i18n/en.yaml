@@ -37,6 +37,7 @@ nav:
   close_menu: "Close menu"
   main_menu: "Main menu"
   mobile_menu: "Mobile menu"
+  opens_new_tab: "Opens in a new tab"
   pagination: "Pagination"
   previous_page: "Previous page"
   next_page: "Next page"

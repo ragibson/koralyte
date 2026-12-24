@@ -27,7 +27,7 @@
 	{{- end -}}
 
 	<figure{{ with $figureClass }} class="{{ . }}"{{ end }}>
-		{{- with $href }}<a href="{{ . }}" target="{{ $target }}"{{ if eq $target "_blank" }} rel="noopener noreferrer"{{ end }} class="inline-block">{{ end -}}
+		{{- with $href }}<a href="{{ . }}" target="{{ $target }}"{{ if eq $target "_blank" }} rel="noopener noreferrer" aria-describedby="new-tab-note"{{ end }} class="inline-block">{{ end -}}
 		<img
 			class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
 			src="{{ $src }}"

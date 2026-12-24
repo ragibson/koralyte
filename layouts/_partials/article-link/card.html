@@ -25,7 +25,7 @@
 			{{/* gotmplfmt-ignore-start: formatter breaks multi-line <a> tag by closing early. */}}
 			<a
 				{{ with $page.Params.externalUrl }}
-					href="{{ . }}" target="_blank" rel="external noopener noreferrer"
+					href="{{ . }}" target="_blank" rel="external noopener noreferrer" aria-describedby="new-tab-note"
 				{{ else }}
 					href="{{ $page.RelPermalink }}"
 				{{ end }}

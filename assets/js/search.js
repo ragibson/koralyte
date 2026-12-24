@@ -146,7 +146,9 @@ import Fuse from "../lib/fuse/fuse.min.cjs";
             "</span>"
           : escapeHTML(item.title);
         const linkconfig = externalUrl
-          ? 'target="_blank" rel="noopener noreferrer" href="' + externalUrl + '"'
+          ? 'target="_blank" rel="noopener noreferrer" aria-describedby="search-new-tab-note" href="' +
+            externalUrl +
+            '"'
           : 'href="' + escapeHTML(item.permalink) + '"';
         resultsHTML =
           resultsHTML +
