@@ -69,7 +69,8 @@ see [docs/maintaining.md](docs/maintaining.md).
 ## Background
 
 This theme was visually inspired by the Blowfish Hugo theme (which is itself a fork of Congo), but Koralyte's repository
-is >200x smaller on disk and generates smaller, faster pages.
+is >200x smaller on disk and generates smaller, faster pages. As of v2.0.0, Koralyte also fixes ~70 Blowfish bugs,
+despite Koralyte having a smaller set of features.
 
 I migrated away from Blowfish after frequently experiencing broken features, declining code quality from AI rewrites
 that greatly weakened my trust in the project, a repository
